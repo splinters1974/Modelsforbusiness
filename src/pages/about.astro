@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const principles = [
+  ['Business outcome first', 'You are buying a better decision, a faster process or a protected margin. The technology is how we get there, not the point.'],
+  ['Practical over clever', 'If a simpler tool solves the problem, we build the simpler tool. If a spreadsheet is the right answer, we say so.'],
+  ['Transparent calculations', 'Every tool explains its method. You should be able to check any number it gives you.'],
+  ['Honest pricing', 'Published starting prices and a fixed price in writing before work starts.'],
+  ['Your data stays yours', 'Our public tools run in your browser and store nothing. Bespoke work follows a written data agreement.'],
+  ['Direct relationship', 'You deal with the people who understand your requirement and build your tool.'],
+];
+---
+<Base
+  title="About Models for Business"
+  description="Models for Business combines more than 30 years of sales, commercial and business performance experience with modern development to build practical business tools."
+  breadcrumbs={[{ label: 'About' }]}
+>
+  <PageHero eyebrow="About" title="Commercial experience, turned into practical tools" lede="Models for Business designs and builds affordable digital tools that help organisations improve commercial performance, simplify processes and make better-informed decisions." />
+
+  <section class="section">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="01" label="Why we exist" />
+        <h2>The gap between a spreadsheet and a software project</h2>
+      </div>
+      <div class="prose">
+        <p>Most businesses run important decisions through spreadsheets: pricing, commission, forecasts, investment cases. They work until they become critical, shared and fragile.</p>
+        <p>The usual alternatives are an off-the-shelf product that almost fits, or a software project that costs more than the problem. We sit between the two: tools built around your process and your calculations, at a price that makes sense for a business of 10 to 250 people.</p>
+        <p>We bring more than 30 years of experience in sales, commercial management and business performance. That shapes everything we build: we know which numbers a sales director needs on a Monday morning, how margin leaks out of a quote, and what a board will challenge in an investment case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <Eyebrow idx="02" label="How we work" />
+      <h2>Six principles</h2>
+      <div class="ruled ruled--3 mt-6">
+        {principles.map(([t, d]) => <div><h3 class="pr">{t}</h3><p class="pr-d">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="03" label="Who we work with" />
+        <h2>Built for UK businesses</h2>
+      </div>
+      <div class="prose">
+        <p>Our core clients are UK small and medium-sized businesses: owners, managing directors, and commercial, sales, finance and operations leaders. We also work with professional services firms, consultants and accountants who want tools for their own clients, and with larger and public sector organisations that need something specific built quickly.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .split2 { display: grid; gap: var(--s6); }
+  @media (min-width: 60rem) { .split2 { grid-template-columns: 1fr 1.2fr; gap: var(--s8); } }
+  .pr { font-size: 1.05rem; margin-bottom: var(--s2); }
+  .pr-d { margin: 0; font-size: 0.94rem; color: var(--ink-2); }
+</style>

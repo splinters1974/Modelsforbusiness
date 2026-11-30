@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import ToolCard from '../components/ToolCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SpreadsheetCompare from '../components/SpreadsheetCompare.astro';
+import HeroDemo from '../components/HeroDemo';
+import '../styles/tools.css';
+import { categoryUrl, liveCategories, liveTools, toolsIn, toolUrl } from '../data/catalogue';
+import { developmentPrices, formatGBP0, site } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const featured = liveTools.filter((t) => t.featured).sort((a, b) => a.rank - b.rank).slice(0, 6);
+const insights = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+
+const problems = [
+  { title: 'Complicated spreadsheets', problem: 'Critical workbooks with broken links, hidden tabs and formulas nobody dares touch.', fix: 'One browser tool with protected logic and clear inputs.' },
+  { title: 'Manual, repetitive reporting', problem: 'Hours each month copying figures into the same management report.', fix: 'A dashboard that produces the report the moment the numbers are in.' },
+  { title: 'Inconsistent pricing', problem: 'Every salesperson calculates margin differently, and some quotes lose money.', fix: 'A pricing tool that applies the same method and flags low-margin quotes.' },
+  { title: 'Poor visibility of performance', problem: 'You find out you missed the quarter after it has ended.', fix: 'Targets, actuals and forecast on one page, with honest status.' },
+  { title: 'Slow financial forecasting', problem: 'Every "what if" means rebuilding the model.', fix: 'A model where assumptions are inputs, and scenarios take seconds.' },
+  { title: 'Disconnected processes', problem: 'Approvals by email, versions everywhere, no audit trail.', fix: 'A simple application built around how you already work.' },
+];
+---
+<Base
+  title="Models for Business: Bespoke Business Calculators, Models and Dashboards"
+  brandTitle={false}
+  description={site.description}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]}
+>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Business tools for UK organisations</p>
+        <h1>Practical tools.<br />Better business decisions.</h1>
+        <p class="lede">We design and build bespoke business calculators, financial models, dashboards and digital applications that help organisations improve performance, save time and simplify the way they work.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+          <a class="btn btn--secondary" href="/business-tools/">Explore Free Tools</a>
+        </div>
+        <ul class="hero-proof">
+          <li><Icon name="check" size={18} /> Over 30 years of commercial experience</li>
+          <li><Icon name="check" size={18} /> Published starting prices</li>
+          <li><Icon name="check" size={18} /> {liveTools.length} free tools, no sign-up</li>
+        </ul>
+      </div>
+      <div class="hero-demo">
+        <HeroDemo client:load />
+        <p class="hero-demo-cap">Try it. This is a working tool, built the same way as the ones we build for clients.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Problems -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="01" label="Problems we solve" />
+          <h2>Most business problems don't need a software project. They need a better tool.</h2>
+        </div>
+        <p class="lede">If any of these sound familiar, a tailored digital tool is often quicker and cheaper to put right than you'd expect.</p>
+      </div>
+      <div class="ruled ruled--3">
+        {problems.map((p) => (
+          <div class="problem">
+            <h3>{p.title}</h3>
+            <p class="problem-now">{p.problem}</p>
+            <p class="problem-fix"><span>Better tool</span>{p.fix}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Categories -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="02" label="Business tools" />
+          <h2>Free tools for everyday commercial decisions</h2>
+        </div>
+        <p class="lede">Every tool runs in your browser, explains its method and can be adapted to your business.</p>
+      </div>
+      <div class="cat-grid">
+        {liveCategories.map((c) => (
+          <a class="cat" href={categoryUrl(c.id)}>
+            <span class="cat-icon"><Icon name={c.icon} /></span>
+            <span class="cat-body">
+              <h3>{c.name}</h3>
+              <p>{c.short}</p>
+              <span class="cat-list">{toolsIn(c.id).map((t) => t.name).join(' · ')}</span>
+            </span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured tools -->
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="03" label="Featured tools" />
+          <h2>Open one and use it now</h2>
+        </div>
+        <p><a class="arrow-link" href="/business-tools/">See all {liveTools.length} tools</a></p>
+      </div>
+      <div class="grid grid--3">{featured.map((t) => <ToolCard tool={t} />)}</div>
+    </div>
+  </section>
+
+  <!-- 5. Spreadsheet transformation -->
+  <section class="section section--navy">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="04" label="Spreadsheet transformation" />
+          <h2>From spreadsheet to business application</h2>
+        </div>
+        <p class="lede lede--on-dark">The spreadsheet your business depends on, rebuilt as a clear, protected browser tool. Same logic, written down and tested, without the risk.</p>
+      </div>
+      <SpreadsheetCompare />
+      <div class="btn-row mt-6">
+        <a class="btn btn--primary" href="/contact/?type=spreadsheet">Transform Your Spreadsheet</a>
+        <a class="btn btn--secondary" href="/spreadsheet-transformation/">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bespoke -->
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <Eyebrow idx="05" label="Bespoke solutions" />
+        <h2>Your business. Your processes. Your tools.</h2>
+        <p class="lede">Start from one of our existing tools or from a blank page. Either way, it is built around the way you already work, not the other way round.</p>
+        <a class="arrow-link" href="/bespoke-solutions/">What we build</a>
+      </div>
+      <ul class="benefits">
+        <li><strong>Built around existing processes.</strong> We learn how you work before we design anything.</li>
+        <li><strong>Your calculations.</strong> Your pricing rules, commission plan or approval thresholds, exactly.</li>
+        <li><strong>Your branding.</strong> Logo, colours and report design, for internal or customer use.</li>
+        <li><strong>Interactive reporting.</strong> Charts, scenarios and print-ready reports included.</li>
+        <li><strong>Flexible functionality.</strong> Start simple and add to it as the business needs.</li>
+        <li><strong>Optional hosting and support.</strong> We can run it for you, or hand it over.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. How it works -->
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <Eyebrow idx="06" label="How it works" />
+      <h2>Four stages, no surprises</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Understand</h3><p>We learn the business requirement and how you handle it today.</p></li>
+        <li><span class="step-n">2</span><h3>Agree</h3><p>Scope, functionality and a fixed price, in writing, before we start.</p></li>
+        <li><span class="step-n">3</span><h3>Build and test</h3><p>You review a working prototype. Calculations are checked against your own examples.</p></li>
+        <li><span class="step-n">4</span><h3>Launch and support</h3><p>We launch the tool and, if you want it, host and maintain it.</p></li>
+      </ol>
+      <a class="arrow-link" href="/how-it-works/">More on how we work</a>
+    </div>
+  </section>
+
+  <!-- 8. Pricing -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="07" label="Indicative pricing" />
+          <h2>Clear starting prices</h2>
+        </div>
+        <p class="lede">These are starting points. We'll give you a fixed price once we understand what you need.</p>
+      </div>
+      <div class="price-table" role="table" aria-label="Indicative starting prices">
+        {developmentPrices.slice(0, 5).map((p) => (
+          <div class="price-row" role="row">
+            <span role="cell" class="price-name">{p.service}</span>
+            <span role="cell" class="price-detail">{p.detail}</span>
+            <span role="cell" class="price-from num"><small>from</small> {formatGBP0(p.from)}</span>
+          </div>
+        ))}
+      </div>
+      <p class="price-foot">Prices exclude VAT. Databases, integrations, user accounts and advanced security are quoted separately. <a href="/pricing/">Full pricing</a></p>
+    </div>
+  </section>
+
+  <!-- 9. Experience -->
+  <section class="section section--paper">
+    <div class="wrap split">
+      <div>
+        <Eyebrow idx="08" label="Commercial experience" />
+        <h2>Built by people who have run the numbers for real</h2>
+      </div>
+      <div>
+        <p class="lede">Models for Business combines more than 30 years of experience in sales, commercial management and business performance with modern development.</p>
+        <p>That matters because the hard part of a business tool is rarely the code. It is knowing which number a sales director actually needs, how a margin should be protected, and what a board will challenge. We start there.</p>
+        <a class="arrow-link" href="/about/">About us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Insights -->
+  {insights.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <Eyebrow idx="09" label="Insights" />
+            <h2>Practical guidance</h2>
+          </div>
+          <p><a class="arrow-link" href="/insights/">All insights</a></p>
+        </div>
+        <div class="ruled ruled--3">
+          {insights.map((a) => (
+            <a class="insight" href={`/insights/${a.id}/`}>
+              <span class="insight-topic">{a.data.topic}</span>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 11. Final CTA -->
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding: var(--s8) 0; border-bottom: 1px solid var(--rule);
+    background-image: linear-gradient(#eef2f5 1px, transparent 1px); background-size: 100% 2.5rem; background-position: 0 -1px; }
+  .hero-grid { display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 62rem) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+  .hero-kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--teal-dark); margin-bottom: var(--s4); }
+  .hero h1 { margin-bottom: var(--s5); }
+  .hero .lede { margin-bottom: var(--s6); }
+  .hero-proof { list-style: none; padding: 0; margin: var(--s6) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); font-size: 0.88rem; color: var(--ink-2); }
+  .hero-proof li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+  .hero-proof :global(.icon) { color: var(--teal); }
+  .hero-demo-cap { font-size: 0.82rem; color: var(--ink-3); margin: var(--s5) 0 0; }
+
+  .problem h3 { font-size: 1.1rem; }
+  .problem-now { color: var(--ink-2); font-size: 0.94rem; }
+  .problem-fix { font-size: 0.94rem; margin: 0; padding-top: var(--s3); border-top: 1px dashed var(--rule); }
+  .problem-fix span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); margin-bottom: 0.2rem; }
+
+  .cat-grid { display: grid; border-top: 1px solid var(--rule); }
+  @media (min-width: 56rem) { .cat-grid { grid-template-columns: 1fr 1fr; column-gap: var(--s7); } }
+  .cat { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s4); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; align-items: start; }
+  .cat-icon { width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid var(--rule-strong); color: var(--navy); }
+  .cat h3 { margin-bottom: 0.25rem; }
+  .cat p { margin: 0 0 var(--s2); color: var(--ink-2); }
+  .cat-list { font-size: 0.82rem; color: var(--ink-3); }
+  .cat-arrow { color: var(--teal); font-size: 1.3rem; transition: transform .15s; }
+  .cat:hover h3 { color: var(--teal-dark); }
+  .cat:hover .cat-arrow { transform: translateX(4px); }
+  .cat:hover .cat-icon { border-color: var(--teal); color: var(--teal); }
+
+  .split { display: grid; gap: var(--s6); }
+  @media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.1fr; gap: var(--s8); } }
+  .benefits { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .benefits li { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); margin: 0; color: var(--ink-2); }
+  .benefits strong { color: var(--navy); font-family: var(--font-display); }
+
+  .steps { list-style: none; padding: 0; margin: var(--s6) 0; display: grid; gap: 0; counter-reset: s; border-top: 2px solid var(--navy); }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { margin: 0; padding: var(--s5) var(--s5) var(--s5) 0; position: relative; }
+  .step-n { font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--teal-dark); display: block; margin-bottom: var(--s2); }
+  .step-n::before { content: '0'; }
+  .steps h3 { font-size: 1.15rem; margin-bottom: var(--s2); }
+  .steps p { font-size: 0.94rem; color: var(--ink-2); margin: 0; }
+
+  .price-table { border-top: 2px solid var(--navy); }
+  .price-row { display: grid; gap: var(--s2) var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  @media (min-width: 48rem) { .price-row { grid-template-columns: 17rem 1fr 8rem; } .price-from { text-align: right; } }
+  .price-name { font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .price-detail { color: var(--ink-2); font-size: 0.94rem; }
+  .price-from { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--navy); white-space: nowrap; }
+  .price-from small { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+  .price-foot { font-size: 0.88rem; color: var(--ink-2); margin-top: var(--s4); }
+
+  .insight { text-decoration: none; color: inherit; display: block; }
+  .insight:hover h3 { color: var(--teal-dark); }
+  .insight-topic { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }
+  .insight h3 { margin: var(--s2) 0; font-size: 1.12rem; }
+  .insight p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+</style>

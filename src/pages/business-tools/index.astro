@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ToolLibrary from '../../components/ToolLibrary';
+import ToolFinder from '../../components/ToolFinder';
+import '../../styles/tools.css';
+import { categoryById, liveCategories, liveTools, toolUrl } from '../../data/catalogue';
+
+const items = liveTools
+  .map((t) => ({
+    slug: t.slug, name: t.name, summary: t.summary, url: toolUrl(t), category: t.category,
+    categoryName: categoryById(t.category).name, type: t.type, access: t.access, rank: t.rank, keywords: t.keywords,
+  }))
+  .sort((a, b) => a.rank - b.rank);
+const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
+---
+<Base
+  title="Free Business Tools and Calculators"
+  description="Free online business calculators, financial models and dashboards for UK businesses: margin, commission, pipeline, NPV, break-even, cash flow, employee cost and more."
+  breadcrumbs={[{ label: 'Business Tools' }]}
+  jsonLd={[{
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Business tools',
+    itemListElement: items.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(t.url, 'https://modelsforbusiness.co.uk').href, name: t.name })),
+  }]}
+>
+  <section class="section section--tight pt-4">
+    <div class="wrap">
+      <Eyebrow label="Business tools library" />
+      <h1>Free business tools</h1>
+      <p class="lede">Practical calculators, models and dashboards for everyday commercial decisions. No registration. Everything runs in your browser, and every tool explains exactly how it calculates.</p>
+    </div>
+  </section>
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <ToolLibrary client:load items={items} categories={cats} />
+      <div class="finder-wrap" id="finder">
+        <h2>Find the right tool for your business</h2>
+        <p class="lede">Four quick questions. We'll point you to the free tools and services most likely to help.</p>
+        <ToolFinder client:visible />
+      </div>
+      <div class="lib-browse">
+        <h2>Browse by category</h2>
+        <ul>
+          {liveCategories.map((c) => <li><a href={`/business-tools/${c.id}/`}>{c.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Need a tool that isn't here?" text="Most of our bespoke work starts from a problem like yours. Tell us what you need to calculate, track or report." primary={{ label: 'Build Your Own Calculator', href: '/contact/' }} secondary={{ label: 'See bespoke solutions', href: '/bespoke-solutions/' }} />
+</Base>
+<style is:global>
+  .lib-controls { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+  @media (min-width: 48rem) { .lib-controls { grid-template-columns: 2fr 1fr 1fr; } }
+  .lib-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+  .chip { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.8rem; border: 1px solid var(--rule-strong); background: var(--white); color: var(--ink-2); border-radius: 2px; cursor: pointer; }
+  .chip:hover { border-color: var(--navy); color: var(--navy); }
+  .chip.is-on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .lib-count { font-size: 0.85rem; color: var(--ink-3); margin-bottom: var(--s3); }
+  .lib-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); background: var(--white); }
+  .lib-list li { margin: 0; border-bottom: 1px solid var(--rule); }
+  .lib-item { display: grid; gap: 0.2rem var(--s5); padding: var(--s4) var(--s5); text-decoration: none; color: inherit; }
+  @media (min-width: 56rem) { .lib-item { grid-template-columns: 18rem 1fr auto; align-items: baseline; } }
+  .lib-item:hover { background: #fbfcfd; }
+  .lib-item:hover .lib-name { color: var(--teal-dark); }
+  .lib-name { font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .lib-sum { color: var(--ink-2); font-size: 0.92rem; }
+  .lib-meta { font-size: 0.8rem; color: var(--ink-3); white-space: nowrap; }
+  .lib-browse { margin-top: var(--s7); }
+  .finder-wrap { margin-top: var(--s8); background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--navy); padding: var(--s6); }
+  .finder-wrap h2 { font-size: var(--step-3); }
+  .finder-progress { display: flex; gap: 4px; margin: var(--s4) 0 var(--s5); }
+  .finder-progress i { flex: 1; height: 4px; background: var(--rule); }
+  .finder-progress i.on { background: var(--teal); }
+  .finder-q { border: 0; padding: 0; margin: 0; }
+  .finder-q legend { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: var(--step-2); margin-bottom: var(--s4); padding: 0; }
+  .finder-n { display: block; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s2); }
+  .finder-opts { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .finder-opts .chip { padding: 0.65rem 1rem; font-size: 0.92rem; }
+  .finder-back { margin-top: var(--s4); background: none; border: 0; color: var(--teal-dark); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+  .finder-h { font-family: var(--font-display); font-weight: 700; color: var(--ink-3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .finder-result h3 { font-size: var(--step-2); }
+  .lib-browse h2 { font-size: var(--step-2); }
+  .lib-browse ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); list-style: none; padding: 0; }
+</style>

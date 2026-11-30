@@ -1,0 +1,115 @@
+---
+// Before/after illustration: a fictional commission spreadsheet versus the
+// same logic as a browser tool. Labelled as a demonstration.
+const cols = ['A', 'B', 'C', 'D', 'E', 'F'];
+const rows = [
+  ['Rep', 'Q3 Rev', 'Target', 'Att%', 'Rate', 'Comm'],
+  ['J. Ellis', '412,880', '400,000', '103%', '=IF(D2>', '#REF!'],
+  ['P. Okafor', '298,100', '350,000', '85%', '0.8', '11,924'],
+  ['S. Marsh', '501,240', '400,000', '125.3%', '1.5', '#VALUE!'],
+  ['TOTAL', '', '', '', '', '=SUM(F2:F3)'],
+];
+---
+<div class="compare">
+  <figure class="cmp cmp--before">
+    <figcaption><span class="cmp-label">Before</span> Commission_FINAL_v7 (2).xlsx</figcaption>
+    <div class="xl" aria-hidden="true">
+      <div class="xl-formula"><span>fx</span><code>=IF(D2&gt;1,E2*B2*1.5,IF(D2&gt;0.8,E2*B2,0))+'Q2 adj'!F9</code></div>
+      <table>
+        <thead><tr><th></th>{cols.map((c) => <th>{c}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr>
+              <th>{i + 1}</th>
+              {r.map((c, j) => <td class:list={[{ err: c.startsWith('#'), f: c.startsWith('='), hl: i === 2 && j === 4, b: i === 0 || i === 4 }]}>{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="xl-tabs"><span>Q3 calc</span><span class="on">Q3 calc (Dave)</span><span>Q2 adj</span><span>OLD DO NOT USE</span><span>Rates</span><span>+</span></div>
+    </div>
+    <ul class="cmp-list">
+      <li>Formulas anyone can overwrite</li>
+      <li>Logic spread across hidden tabs</li>
+      <li>Several versions in circulation</li>
+      <li>Only one person really understands it</li>
+    </ul>
+  </figure>
+
+  <div class="cmp-arrow" aria-hidden="true">→</div>
+
+  <figure class="cmp cmp--after">
+    <figcaption><span class="cmp-label cmp-label--after">After</span> Commission Calculator</figcaption>
+    <div class="app" aria-hidden="true">
+      <div class="app-side">
+        <div class="app-field"><span>Revenue achieved</span><b>£412,880</b></div>
+        <div class="app-field"><span>Target</span><b>£400,000</b></div>
+        <div class="app-field"><span>Plan</span><b>Standard 2027</b></div>
+      </div>
+      <div class="app-main">
+        <div class="app-stat"><span>Commission payable</span><b>£18,410</b></div>
+        <svg class="app-bars" viewBox="0 0 100 40" preserveAspectRatio="none">
+          {[62, 78, 92, 103, 88].map((h, i) => <rect x={i * 20 + 2} y={40 - h * 0.36} width="16" height={h * 0.36} fill={i === 3 ? '#008F83' : '#263F57'} />)}
+          <line x1="0" x2="100" y1="39.5" y2="39.5" stroke="#B7C2CD" stroke-width="1" />
+        </svg>
+        <div class="app-foot"><span class="app-ok">✓ Calculation locked</span><span>Export PDF</span></div>
+      </div>
+    </div>
+    <ul class="cmp-list cmp-list--after">
+      <li>Clear inputs, protected calculations</li>
+      <li>One version, in a browser</li>
+      <li>Charts and reports built in</li>
+      <li>Methodology written down</li>
+    </ul>
+  </figure>
+</div>
+<p class="cmp-note">Illustrative demonstration using fictional data, not a customer project.</p>
+
+<style>
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  @media (min-width: 60rem) { .compare { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }
+  .cmp { margin: 0; }
+  .cmp figcaption { font-family: var(--font-display); font-weight: 700; color: var(--white); font-size: 0.92rem; margin-bottom: var(--s3); display: flex; gap: var(--s3); align-items: center; }
+  .cmp-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.45rem; background: #4b5f72; color: #fff; border-radius: 2px; }
+  .cmp-label--after { background: var(--teal); }
+  .cmp-arrow { color: #5fd0c5; font-size: 2rem; align-self: center; text-align: center; }
+  @media (max-width: 60rem) { .cmp-arrow { transform: rotate(90deg); } }
+
+  .xl { overflow-x: auto; background: #fff; border: 1px solid #8c9aa7; font-family: 'Calibri', 'Arial', sans-serif; font-size: 0.74rem; color: #111; overflow: hidden; }
+  .xl-formula { display: flex; gap: 0.5rem; padding: 0.3rem 0.5rem; border-bottom: 1px solid #c6c6c6; background: #f7f7f7; white-space: nowrap; overflow: hidden; }
+  .xl-formula span { font-style: italic; color: #666; }
+  .xl-formula code { font-size: 0.72rem; color: #333; overflow: hidden; text-overflow: ellipsis; }
+  .xl table { border-collapse: collapse; width: 100%; min-width: 30rem; table-layout: fixed; }
+  .xl th { background: #efefef; color: #555; font-weight: 400; border: 1px solid #d4d4d4; padding: 0.15rem; font-size: 0.68rem; }
+  .xl tbody th { width: 1.6rem; }
+  .xl td { border: 1px solid #e0e0e0; padding: 0.2rem 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xl td.err { color: #c00; font-weight: 700; }
+  .xl td.f { color: #333; font-family: monospace; font-size: 0.66rem; }
+  .xl td.hl { background: #fff2a8; }
+  .xl td.b { font-weight: 700; }
+  .xl-tabs { display: flex; gap: 1px; background: #d9d9d9; border-top: 1px solid #bbb; overflow: hidden; }
+  .xl-tabs span { background: #f0f0f0; padding: 0.2rem 0.5rem; white-space: nowrap; font-size: 0.68rem; }
+  .xl-tabs span.on { background: #fff; color: #1d6f42; font-weight: 700; border-bottom: 2px solid #1d6f42; }
+
+  .app { background: #fff; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); min-height: 10.5rem; border: 1px solid #3b5470; }
+  .app-side { background: #fbfcfd; border-right: 1px solid var(--rule); padding: 0.75rem; display: grid; gap: 0.5rem; align-content: start; }
+  .app-field { display: grid; gap: 0.1rem; }
+  .app-field span { font-size: 0.66rem; color: var(--ink-3); font-weight: 600; }
+  .app-field b { font-size: 0.78rem; color: var(--navy); border: 1px solid var(--rule-strong); padding: 0.2rem 0.35rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .app-main { padding: 0.75rem; display: grid; gap: 0.5rem; }
+  .app-stat { background: var(--navy); color: #fff; padding: 0.5rem 0.6rem; display: grid; }
+  .app-stat span { font-size: 0.62rem; color: #a9bccd; text-transform: uppercase; letter-spacing: 0.05em; }
+  .app-stat b { font-family: var(--font-display); font-size: 1.2rem; }
+  .app-bars { width: 100%; height: 3.2rem; display: block; }
+  .app-foot { display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--ink-2); }
+  .app-ok { color: var(--good); font-weight: 700; }
+
+  .cmp-list { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: var(--s2); font-size: 0.9rem; color: #c7d3de; }
+  .cmp-list li { margin: 0; padding-left: 1.4rem; position: relative; }
+  .cmp-list li::before { content: '×'; position: absolute; left: 0; color: #e48a8a; font-weight: 700; }
+  .cmp-list--after li::before { content: '✓'; color: #5fd0c5; }
+  .cmp-note { font-size: 0.8rem; color: #8fa3b6; margin: var(--s5) 0 0; }
+</style>
+<style>
+  .xl thead th:first-child { width: 1.6rem; }
+</style>

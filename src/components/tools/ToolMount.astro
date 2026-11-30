@@ -1,0 +1,27 @@
+---
+// Astro can only hydrate components it can see imported in the template,
+// so each tool is mounted explicitly. Add a line here when adding a tool.
+import Commission from './Commission';
+import Pipeline from './Pipeline';
+import GrossMargin from './GrossMargin';
+import ProjectPricing from './ProjectPricing';
+import RevenueDashboard from './RevenueDashboard';
+import Investment from './Investment';
+import BreakEven from './BreakEven';
+import CashFlow from './CashFlow';
+import EmployeeCost from './EmployeeCost';
+import Budget from './Budget';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+{slug === 'sales-commission-calculator' && <Commission client:load />}
+{slug === 'sales-pipeline-forecast' && <Pipeline client:load />}
+{slug === 'gross-profit-margin-calculator' && <GrossMargin client:load />}
+{slug === 'project-pricing-calculator' && <ProjectPricing client:load />}
+{slug === 'revenue-performance-dashboard' && <RevenueDashboard client:load />}
+{slug === 'business-investment-calculator' && <Investment client:load />}
+{slug === 'break-even-calculator' && <BreakEven client:load />}
+{slug === 'cash-flow-forecast' && <CashFlow client:load />}
+{slug === 'employee-cost-calculator' && <EmployeeCost client:load />}
+{slug === 'business-budget-planner' && <Budget client:load />}

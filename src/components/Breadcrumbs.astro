@@ -1,0 +1,17 @@
+---
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    {items.map((i) => <li>{i.href ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
+  </ol>
+</nav>
+<style>
+  .breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0; margin: 0 0 var(--s5); font-size: 0.84rem; color: var(--ink-3); }
+  .breadcrumbs li { margin: 0; }
+  .breadcrumbs li + li::before { content: '/'; margin-right: 0.35rem; color: var(--rule-strong); }
+  .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+  .breadcrumbs a:hover { color: var(--teal-dark); text-decoration: underline; }
+</style>

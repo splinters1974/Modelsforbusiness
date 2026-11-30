@@ -1,0 +1,18 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props { eyebrow?: string; title: string; lede?: string }
+const { eyebrow, title, lede } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    {eyebrow && <Eyebrow label={eyebrow} />}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { padding: 0 0 var(--s7); border-bottom: 1px solid var(--rule); }
+  .page-hero h1 { max-width: 22ch; }
+  .page-hero .lede { margin-bottom: var(--s5); }
+</style>

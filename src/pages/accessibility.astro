@@ -1,0 +1,19 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Accessibility" description="Our commitment to making the Models for Business website and tools accessible." updated="30 November 2026">
+  <p>We want everyone to be able to use our website and tools. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li>Every input has a visible label, and errors are announced to screen readers.</li>
+    <li>Every chart has a "View data" table alternative.</li>
+    <li>Red, amber and green status always comes with words, never colour alone.</li>
+    <li>The site works with a keyboard and respects reduced-motion settings.</li>
+    <li>Text and controls meet colour contrast requirements.</li>
+  </ul>
+  <h2>Known limitations</h2>
+  <p>Some larger tools with editable tables (such as the pipeline forecast and budget planner) are easier to use on a larger screen. [Update after independent accessibility testing.]</p>
+  <h2>Tell us about a problem</h2>
+  <p>If you find something difficult to use, email <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond and look to fix it.</p>
+</Legal>

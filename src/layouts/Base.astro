@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { footerNav, primaryNav, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Append " | Models for Business" to the title (default true). */
+  brandTitle?: boolean;
+  ogImage?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, brandTitle = true, ogImage = '/og-default.png', breadcrumbs, jsonLd = [], noindex = false } = Astro.props;
+const fullTitle = brandTitle ? `${title} | ${site.name}` : title;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/brand/mark-512.png`,
+  email: site.email,
+  areaServed: 'GB',
+};
+const crumbLd = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.label,
+    ...(b.href || i === breadcrumbs.length ? { item: new URL(b.href ?? path, site.url).href } : {}),
+  })),
+};
+const ld = [orgLd, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/mark-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#14283F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site.url).href} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="/" class="brand" aria-label={`${site.name} home`}><Logo size={36} /></a>
+        <nav class="nav" aria-label="Main">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+            <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+          </button>
+          <ul id="nav-list" class="nav-list">
+            {primaryNav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+            <li class="nav-cta"><a class="btn btn--primary btn--small" href="/contact/">Discuss Your Project</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {breadcrumbs && <div class="wrap crumb-wrap"><Breadcrumbs items={breadcrumbs} /></div>}
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <Logo reverse size={40} />
+          <p>{site.strapline}</p>
+          <p class="footer-small">Practical calculators, financial models, dashboards and business applications for UK organisations.</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        {Object.entries(footerNav).map(([group, links]) => (
+          <div>
+            <h2 class="footer-h">{group}</h2>
+            <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="wrap footer-base">
+        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+        <span>Free tools run in your browser. We don't store what you enter.</span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const list = document.getElementById('nav-list');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        list?.classList.toggle('is-open', !open);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 50; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 4.25rem; }
+  .brand { text-decoration: none; }
+  .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.15rem; }
+  .nav-list li { margin: 0; }
+  .nav-list a:not(.btn) {
+    display: block; padding: 0.5rem 0.6rem; text-decoration: none; color: var(--ink);
+    font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; letter-spacing: -0.01em;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-list a:not(.btn):hover { color: var(--teal-dark); }
+  .nav-list a[aria-current='page'] { border-bottom-color: var(--teal); color: var(--navy); }
+  .nav-cta { margin-left: var(--s3) !important; }
+  .nav-toggle { display: none; }
+
+  @media (max-width: 72rem) {
+    .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+      background: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); cursor: pointer;
+    }
+    .bars, .bars::before, .bars::after { display: block; width: 1.1rem; height: 2px; background: var(--navy); position: relative; }
+    .bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+    .bars::before { top: -6px; } .bars::after { top: 6px; }
+    .nav-list {
+      display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--white);
+      flex-direction: column; align-items: stretch; padding: var(--s3) 1.25rem var(--s5); border-bottom: 1px solid var(--rule);
+      box-shadow: 0 12px 24px rgba(20, 40, 63, 0.08);
+    }
+    .nav-list.is-open { display: flex; }
+    .nav-list a:not(.btn) { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    .nav-cta { margin: var(--s4) 0 0 !important; }
+    .nav-cta .btn { width: 100%; padding: 0.8rem; }
+  }
+
+  .crumb-wrap { padding-top: var(--s5); }
+
+  .site-footer { background: var(--navy); color: #a9bccd; padding-top: var(--s8); font-size: 0.92rem; }
+  .site-footer a { color: #dbe3ea; text-decoration: none; }
+  .site-footer a:hover { color: var(--white); text-decoration: underline; }
+  .footer-grid { display: grid; gap: var(--s6); padding-bottom: var(--s7); }
+  @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.6fr repeat(3, 1fr); } }
+  .footer-brand p { margin: var(--s4) 0 0; max-width: 22rem; }
+  .footer-small { font-size: 0.85rem; }
+  .footer-h { color: var(--white); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--s4); }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; }
+  .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); border-top: 1px solid var(--navy-2); padding-block: var(--s5); font-size: 0.82rem; }
+</style>

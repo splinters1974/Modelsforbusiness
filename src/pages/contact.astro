@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const sectors = ['Construction', 'Engineering', 'Energy', 'Professional services', 'Recruitment', 'Manufacturing', 'Retail', 'Property', 'Facilities management', 'Hospitality', 'Technology', 'Business consultancy', 'Public sector', 'Other'];
+const toolTypes = [
+  ['bespoke', 'A bespoke calculator or tool'],
+  ['spreadsheet', 'Transform an existing spreadsheet'],
+  ['dashboard', 'A management dashboard'],
+  ['model', 'A financial or commercial model'],
+  ['customer', 'A customer-facing calculator for our website'],
+  ['whitelabel', 'White-labelled tools for my clients'],
+  ['customise', 'Customise one of your free tools'],
+  ['estimate', 'Following up my cost estimate'],
+  ['other', 'Not sure yet'],
+];
+const budgets = ['Under £500', '£500 to £1,500', '£1,500 to £3,000', '£3,000 to £7,500', 'Over £7,500', 'Not sure yet'];
+---
+<Base
+  title="Contact Us: Discuss Your Project"
+  description="Tell us about the business problem you want to solve. We'll reply with questions, an indicative price and, where it makes sense, a proposal."
+  breadcrumbs={[{ label: 'Contact' }]}
+>
+  <PageHero eyebrow="Contact" title="Discuss your project" lede="Tell us what you're trying to calculate, track or improve. A few sentences is enough to start. We'll reply with questions and an honest view of whether a tool is the right answer." />
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" class="enq" id="enquiry-form">
+        <input type="hidden" name="form-name" value="enquiry" />
+        <input type="hidden" name="tool" id="f-tool" />
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+
+        <fieldset class="enq-set">
+          <legend>About you</legend>
+          <div class="grid grid--2">
+            <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="f-company">Company name</label><input class="input" id="f-company" name="company" required autocomplete="organization" /></div>
+            <div class="field"><label for="f-email">Email address</label><input class="input" id="f-email" type="email" name="email" required autocomplete="email" /></div>
+            <div class="field"><label for="f-phone">Telephone <span class="opt">(optional)</span></label><input class="input" id="f-phone" type="tel" name="phone" autocomplete="tel" /></div>
+          </div>
+          <div class="field">
+            <label for="f-sector">Business sector</label>
+            <select class="select" id="f-sector" name="sector" required>
+              <option value="">Choose a sector</option>
+              {sectors.map((s) => <option>{s}</option>)}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="enq-set">
+          <legend>Your requirement</legend>
+          <div class="field">
+            <label for="f-type">What kind of tool do you need?</label>
+            <select class="select" id="f-type" name="tool_type" required>
+              <option value="">Choose one</option>
+              {toolTypes.map(([v, l]) => <option value={v}>{l}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-challenge">Describe the business challenge</label>
+            <span class="hint" id="h-challenge">What are you trying to calculate, track or decide? Who will use it?</span>
+            <textarea class="textarea" id="f-challenge" name="challenge" required aria-describedby="h-challenge"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-current">Existing spreadsheet or process <span class="opt">(optional)</span></label>
+            <span class="hint" id="h-current">Describe it briefly: what it does, how many tabs, who maintains it. Please don't paste confidential data. If we need the file, we'll arrange secure transfer.</span>
+            <textarea class="textarea textarea--sm" id="f-current" name="current_process" aria-describedby="h-current"></textarea>
+          </div>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="f-budget">Indicative budget</label>
+              <select class="select" id="f-budget" name="budget"><option value="">Choose a range</option>{budgets.map((b) => <option>{b}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="f-date">Preferred completion date <span class="opt">(optional)</span></label>
+              <input class="input" id="f-date" type="month" name="completion" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-extra">Additional requirements <span class="opt">(optional)</span></label>
+            <textarea class="textarea textarea--sm" id="f-extra" name="additional"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="enq-set">
+          <legend>Consent</legend>
+          <p class="hint">We'll use your details to respond to this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <label class="check"><input type="checkbox" name="marketing_consent" value="yes" /> <span>I'd also like occasional emails about new tools and articles. You can unsubscribe at any time. (Optional)</span></label>
+        </fieldset>
+
+        <button class="btn btn--primary" type="submit">Send enquiry</button>
+      </form>
+
+      <aside class="contact-aside">
+        <h2>What happens next</h2>
+        <ol>
+          <li>We read your enquiry and reply by email, usually with a few questions.</li>
+          <li>If it helps, we arrange a short call to understand the requirement.</li>
+          <li>You receive an indicative price, or a written proposal with a fixed price.</li>
+        </ol>
+        <p>No obligation, and if a spreadsheet or an off-the-shelf product would serve you better, we'll say so.</p>
+        <hr />
+        <p>Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="hint">Not sure what you need? <a href="/business-tools/#finder">Find the right tool</a> or <a href="/pricing/#estimator">estimate the cost</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Prefill from links such as /contact/?type=spreadsheet or ?tool=slug or the cost estimator.
+  // Values only populate visible fields the user can review before sending.
+  const q = new URLSearchParams(location.search);
+  const typeSel = document.getElementById('f-type') as HTMLSelectElement | null;
+  const extra = document.getElementById('f-extra') as HTMLTextAreaElement | null;
+  const toolField = document.getElementById('f-tool') as HTMLInputElement | null;
+  const type = q.get('type');
+  const tool = q.get('tool');
+  if (typeSel && type && [...typeSel.options].some((o) => o.value === type)) typeSel.value = type;
+  if (tool && /^[a-z0-9-]{3,60}$/.test(tool)) {
+    if (typeSel) typeSel.value = 'customise';
+    if (toolField) toolField.value = tool;
+    if (extra) extra.value = `I'd like to discuss customising the ${tool.replace(/-/g, ' ')}.`;
+  }
+  const est = q.get('estimate');
+  const spec = q.get('spec');
+  if (extra && est && spec) {
+    extra.value = `Cost estimator: ${est.slice(0, 120)}\nRequirements: ${spec.slice(0, 600)}`;
+  }
+</script>
+
+<style>
+  .contact-grid { display: grid; gap: var(--s7); }
+  @media (min-width: 60rem) { .contact-grid { grid-template-columns: 1.6fr 1fr; } }
+  .enq-set { border: 0; padding: 0; margin: 0 0 var(--s6); }
+  .enq-set legend { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: 1.15rem; padding: 0; margin-bottom: var(--s4); }
+  .opt { font-weight: 400; color: var(--ink-3); }
+  .textarea--sm { min-height: 5rem; }
+  .hp { position: absolute; left: -10000px; }
+  .contact-aside { background: var(--paper); padding: var(--s6); border-top: 3px solid var(--teal); align-self: start; }
+  .contact-aside h2 { font-size: var(--step-2); }
+  .contact-aside ol { padding-left: 1.2em; color: var(--ink-2); }
+</style>

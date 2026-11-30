@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CostEstimator from '../components/CostEstimator';
+import '../styles/tools.css';
+import { developmentPrices, formatGBP0, supportPlans } from '../data/site';
+---
+<Base
+  title="Pricing: Bespoke Business Tools from £295"
+  description="Transparent starting prices for bespoke business calculators (from £295), financial models, dashboards and applications, plus hosting and support from £19 a month."
+  breadcrumbs={[{ label: 'Pricing' }]}
+>
+  <PageHero eyebrow="Pricing" title="Clear starting prices" lede="Every project is different, so these are starting points rather than fixed prices. Once we understand what you need, you get a written scope and a fixed price before any work starts." />
+
+  <section class="section">
+    <div class="wrap">
+      <Eyebrow idx="01" label="Development" />
+      <h2>One-off development</h2>
+      <table class="data-table price-tbl mt-5">
+        <thead><tr><th scope="col">Service</th><th scope="col">What it typically includes</th><th scope="col" class="r">Starting price</th></tr></thead>
+        <tbody>
+          {developmentPrices.map((p) => <tr><th scope="row">{p.service}</th><td>{p.detail}</td><td class="r num"><strong>from {formatGBP0(p.from)}</strong></td></tr>)}
+        </tbody>
+      </table>
+      <ul class="small-print">
+        <li>All prices exclude VAT.</li>
+        <li>Applications needing databases, integrations, complex calculations, customer sign-in or advanced security are quoted separately.</li>
+        <li>Timescales are agreed in each proposal. We don't publish guaranteed turnaround times.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="estimator">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="02" label="Cost estimator" />
+          <h2>Estimate your project</h2>
+        </div>
+        <p class="lede">Answer a few questions for an indicative price range. It's a guide, not a quotation.</p>
+      </div>
+      <CostEstimator client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Eyebrow idx="03" label="Hosting and support" />
+      <h2>Ongoing hosting and support</h2>
+      <p class="lede">Optional. We can host and maintain your tool for a monthly fee, or hand it over for you to run.</p>
+      <div class="ruled ruled--3 mt-6">
+        {supportPlans.map((p) => (
+          <div class="plan">
+            <h3>{p.name}</h3>
+            <p class="plan-price num">from {formatGBP0(p.from)}<span>/month</span></p>
+            <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="note mt-5"><strong>What these plans don't include:</strong> unlimited development, unlimited support or guaranteed response times. Exact inclusions, response targets and notice periods are set out in your agreement. Prices exclude VAT.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <Eyebrow idx="04" label="Premium tools" />
+      <h2>Professional tools and subscriptions</h2>
+      <p class="lede">All our public tools are free. We plan to offer more advanced professional applications on subscription in future. If that would interest you, <a href="/contact/?type=premium">let us know</a> what you'd use.</p>
+    </div>
+  </section>
+
+  <CtaBand heading="Want an exact price?" text="Tell us what you need. We'll reply with questions and, where it makes sense, a written proposal with a fixed price." primary={{ label: 'Request a Quote', href: '/contact/' }} secondary={{ label: 'How it works', href: '/how-it-works/' }} />
+</Base>
+<style>
+  .price-tbl th[scope='row'] { font-family: var(--font-display); color: var(--navy); background: none; white-space: nowrap; }
+  .price-tbl td, .price-tbl th { padding: var(--s4) var(--s3); font-size: 0.95rem; }
+  .price-tbl strong { font-family: var(--font-display); color: var(--navy); font-size: 1.1rem; white-space: nowrap; }
+  .small-print { font-size: 0.88rem; color: var(--ink-2); margin-top: var(--s4); }
+  .plan h3 { font-size: 1.1rem; }
+  .plan-price { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--navy); }
+  .plan-price span { font-size: 0.9rem; font-weight: 600; color: var(--ink-3); }
+  .plan ul { font-size: 0.92rem; color: var(--ink-2); }
+  @media (max-width: 40rem) { .price-tbl th[scope='row'] { white-space: normal; } }
+</style>
