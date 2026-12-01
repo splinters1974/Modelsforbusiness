@@ -10,7 +10,7 @@ import { developmentPrices, formatGBP0, site } from '../data/site';
 import { solutions, solutionUrl } from '../data/solutions';
 
 const bySlug = (s: string) => liveTools.find((t) => t.slug === s)!;
-const tryTools = ['sales-commission-calculator', 'gross-profit-margin-calculator', 'sales-pipeline-forecast'].map(bySlug);
+const tryTools = ['sales-commission-calculator', 'business-investment-calculator', 'revenue-performance-dashboard'].map(bySlug);
 const moreTools = liveTools.filter((t) => !tryTools.includes(t)).sort((a, b) => a.rank - b.rank);
 
 const problems = [
