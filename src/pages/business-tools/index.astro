@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Eyebrow from '../../components/Eyebrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import GuideArt from '../../components/GuideArt.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ToolLibrary from '../../components/ToolLibrary';
 import ToolFinder from '../../components/ToolFinder';
@@ -25,14 +26,19 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }
     itemListElement: items.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(withBase(t.url), Astro.site).href, name: t.name })),
   }]}
 >
-  <section class="section section--tight pt-4">
-    <div class="wrap">
-      <Eyebrow label="Business tools library" />
-      <h1>Free business tools</h1>
-      <p class="lede">Free calculators, models and dashboards for everyday commercial decisions, from pricing a job to costing a new hire. There's no sign-up, everything runs in your browser, and every tool shows exactly how it reaches its answer.</p>
-    </div>
-  </section>
-  <section class="section section--sky section--tight">
+  <PageHero tone="sky" eyebrow="Business tools library" title="Free business tools" lede="Free calculators, models and dashboards for everyday commercial decisions, from pricing a job to costing a new hire. There's no sign-up, everything runs in your browser, and every tool shows exactly how it reaches its answer.">
+    <div class="btn-row"><a class="btn btn--primary" href="#library">Browse the tools</a><a class="btn btn--secondary" href="#finder">Help me choose</a></div>
+    <Fragment slot="aside">
+      <figure class="lib-art">
+        <GuideArt topic="Pricing" />
+      </figure>
+      <p class="lib-tag"><b>{liveTools.length} free tools</b><span>No sign-up. Nothing leaves your browser.</span></p>
+      <div class="lib-chips">
+        {cats.map((c) => <a class={`lib-chip tone-${c.tone}`} href={`/business-tools/${c.id}/`}>{c.name}</a>)}
+      </div>
+    </Fragment>
+  </PageHero>
+  <section class="section section--sky section--tight" id="library">
     <div class="wrap">
       <ToolLibrary client:load items={items} categories={cats} />
       <div class="finder-wrap" id="finder">
@@ -51,6 +57,15 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }
   <CtaBand heading="Need a tool that isn't here?" text="Tell us what you need to work out, track or report. If it would help other businesses too, we may even add it here." primary={{ label: 'Ask us to build one', href: '/contact/' }} secondary={{ label: 'What we can build', href: '/bespoke-solutions/' }} />
 </Base>
 <style is:global>
+  .lib-art { margin: calc(-1 * clamp(1.1rem, 2.5vw, 1.75rem)) calc(-1 * clamp(1.1rem, 2.5vw, 1.75rem)) 0; position: relative; }
+  .lib-art .ga { border-radius: 14px 14px 0 0; }
+  .lib-tag { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; padding-left: 0.75rem; border-left: 4px solid var(--tone-600); }
+  .lib-tag b { font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+  .lib-tag span { font-size: 0.8rem; color: var(--ink-2); }
+  .lib-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+  .lib-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--tone-50); color: var(--tone-600); border: 1px solid var(--tone-100); text-decoration: none; }
+  .lib-chip::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tone-600); }
+  .lib-chip:hover { background: var(--tone-100); }
   .lib-controls { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
   @media (min-width: 48rem) { .lib-controls { grid-template-columns: 2fr 1fr 1fr; } }
   .lib-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
