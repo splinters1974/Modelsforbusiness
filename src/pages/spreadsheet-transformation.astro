@@ -34,6 +34,8 @@ const examples = [
   ['Financial model', 'Investment modeller', 'NPV, IRR and payback with sensitivity analysis and a printable report.', '/business-tools/finance-investment/business-investment-calculator/'],
   ['Project approval spreadsheet', 'Governance application', 'Risk scoring, margin limits and approval routes, with a record of who signed off.', null],
 ];
+import { Image } from 'astro:assets';
+import spreadsheetModel from '../assets/models/spreadsheet-model.png';
 ---
 <Base
   title="Turn Excel Spreadsheets into Web Apps: Spreadsheet Replacement"
@@ -47,28 +49,11 @@ const examples = [
   <PageHero tone="slate" eyebrow="Spreadsheet transformation" title="Your most important spreadsheets, rebuilt as tools the whole business can rely on" lede={`Most businesses have one: the workbook that prices the jobs, pays the commission or runs the forecast, which only one person really understands. We rebuild it as a simple web app with protected calculations, tested against your own figures and written up in plain English. Rebuilds start from ${fromPrice} plus VAT.`}>
     <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=spreadsheet">Tell us about your spreadsheet</a><a class="btn btn--secondary" href="#examples">See examples</a></div>
     <Fragment slot="aside">
-      <div class="ba" aria-hidden="true">
-        <div class="ba-sheet">
-          <p class="ph-k">Before: Pricing v7 FINAL (2).xlsx</p>
-          <div class="ba-grid">
-            <span>Labour</span><span>12,400</span><span class="ba-f">=B4*1.12</span>
-            <span>Materials</span><span>17,600</span><span class="ba-f ba-err">#REF!</span>
-            <span>Overheads</span><span>3,600</span><span class="ba-f">=SUM(B2:B3)</span>
-            <span>Price</span><span>44,100</span><span class="ba-f">=B6*1.25</span>
-          </div>
-        </div>
-        <div class="ba-arrow">↓</div>
-        <div class="ba-tool">
-          <p class="ph-k">After: Project pricing tool</p>
-          <ul class="ph-rows">
-            <li><span>Total cost</span><b>£35,280</b></li>
-            <li><span>Target margin</span><b>25%</b></li>
-            <li><span>Price to quote</span><b>£47,040</b></li>
-          </ul>
-          <p class="ph-note">Calculations protected and tested against worked examples</p>
-        </div>
-      </div>
-      <p class="ph-note">Illustration. Figures are made up.</p>
+      <figure class="ph-model">
+        <Image src={spreadsheetModel} alt="Illustrative spreadsheet import and validation model, flagging missing data and duplicates. Figures are made up." widths={[600, 900, 1300]} sizes="(min-width: 62rem) 40vw, 100vw" format="webp" quality={82} loading="eager" />
+        <figcaption class="ph-tag"><b>3 issues found</b><span>before they reach a quote or a forecast</span></figcaption>
+      </figure>
+      <p class="ph-cap">Illustrative example. Figures are made up.</p>
     </Fragment>
   </PageHero>
 
@@ -166,4 +151,12 @@ const examples = [
   .ba-err { color: var(--bad); font-weight: 700; background: #fbeeee !important; }
   .ba-arrow { text-align: center; color: var(--tone-600); font-size: 1.3rem; line-height: 1; }
   .ba-tool { border: 1px solid var(--tone-100); border-top: 4px solid var(--tone-600); border-radius: 8px; padding: var(--s3) var(--s4); }
+
+  .ph-model { margin: calc(-1 * clamp(1.1rem, 2.5vw, 1.75rem)); position: relative; }
+  .ph-model img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .ph-tag { position: absolute; left: -0.75rem; bottom: -1.1rem; background: var(--white); border-radius: 12px; padding: 0.65rem 0.9rem; box-shadow: 0 16px 32px -18px rgba(20, 40, 63, 0.55); border-left: 4px solid var(--tone-600); }
+  .ph-tag b { display: block; font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+  .ph-tag span { font-size: 0.8rem; color: var(--ink-2); }
+  .ph-cap { font-size: 0.75rem; color: var(--ink-3); margin: 1.6rem 0 0; text-align: right; }
+  @media (max-width: 40rem) { .ph-tag { left: 0.5rem; } }
 </style>

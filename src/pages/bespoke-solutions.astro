@@ -40,6 +40,8 @@ const process = [
   ['Sign it off', 'We check every calculation against your own examples and write up the method in plain English.'],
   ['Decide who runs it', 'We can host and look after it for a monthly fee, or hand it over to your team.'],
 ];
+import { Image } from 'astro:assets';
+import pricingModel from '../assets/models/pricing-model.png';
 ---
 <Base
   title="Custom Business Calculators and Tools for UK Businesses"
@@ -53,18 +55,11 @@ const process = [
   <PageHero tone="mint" eyebrow="Bespoke tools" title="Commercial models and decision tools, built around how your business makes money" lede={`We build custom calculators, commission tools, dashboards and financial models for UK businesses, using your own rules and figures. We get to know your business first, then build. A focused tool starts from ${price('Focused decision tool')} plus VAT, and you'll have a fixed price before we begin.`}>
     <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=bespoke">Talk to us about your tool</a><a class="btn btn--secondary" href="/pricing/">See pricing</a></div>
     <Fragment slot="aside">
-      <p class="ph-k">At a glance</p>
-      <p class="ph-big">from {price('Focused decision tool')}</p>
-      <p class="ph-sub">plus VAT, for a focused tool built on your rules</p>
-      <ul class="ph-ticks">
-        <li>Fixed price in writing before we start</li>
-        <li>A working prototype you can test early</li>
-        <li>Every calculation checked against your own examples</li>
-        <li>Hosted by us, or handed over to your team</li>
-      </ul>
-      <div class="ph-chips">
-        <span class="ph-chip tone-mint">Commission</span><span class="ph-chip tone-sand">Pricing</span><span class="ph-chip tone-sky">Investment cases</span><span class="ph-chip tone-slate">Dashboards</span><span class="ph-chip tone-clay">Quote tools</span>
-      </div>
+      <figure class="ph-model">
+        <Image src={pricingModel} alt="Illustrative pricing and margin model, the kind of tool we build. Figures are made up." widths={[600, 900, 1300]} sizes="(min-width: 62rem) 40vw, 100vw" format="webp" quality={82} loading="eager" />
+        <figcaption class="ph-tag"><b>from {price('Focused decision tool')}</b><span>Fixed price, built on your rules</span></figcaption>
+      </figure>
+      <p class="ph-cap">Illustrative example. Figures are made up.</p>
     </Fragment>
   </PageHero>
 
@@ -154,4 +149,12 @@ const process = [
   .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
   .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
   .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
+
+  .ph-model { margin: calc(-1 * clamp(1.1rem, 2.5vw, 1.75rem)); position: relative; }
+  .ph-model img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .ph-tag { position: absolute; left: -0.75rem; bottom: -1.1rem; background: var(--white); border-radius: 12px; padding: 0.65rem 0.9rem; box-shadow: 0 16px 32px -18px rgba(20, 40, 63, 0.55); border-left: 4px solid var(--tone-600); }
+  .ph-tag b { display: block; font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+  .ph-tag span { font-size: 0.8rem; color: var(--ink-2); }
+  .ph-cap { font-size: 0.75rem; color: var(--ink-3); margin: 1.6rem 0 0; text-align: right; }
+  @media (max-width: 40rem) { .ph-tag { left: 0.5rem; } }
 </style>

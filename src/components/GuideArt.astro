@@ -1,0 +1,154 @@
+---
+/**
+ * Illustrations for guide topics, drawn as inline SVG so text stays sharp and
+ * every figure is correct. Based on the "new model images" concepts in Drive,
+ * with the arithmetic fixed. All figures are fictional examples.
+ */
+interface Props { topic: string; class?: string }
+const { topic, class: cls = '' } = Astro.props;
+const label: Record<string, string> = {
+  Commission: 'Illustration: a tiered commission plan with rates rising from 4% to a 12% accelerator',
+  Pricing: 'Illustration: a margin waterfall from a £70,400 quote to £17,600 profit, a 25% margin',
+  Spreadsheets: 'Illustration: three separate spreadsheets combined into one protected model',
+  'Buying a tool': 'Illustration: a simple custom tool with inputs, a result and a fixed price agreed first',
+  'People costs': 'Illustration: a £40,000 salary costing £46,263 once employer National Insurance and pension are added',
+  Forecasting: 'Illustration: a weighted sales pipeline funnel worth £798,000 plus £248,000 already won',
+};
+---
+<svg class={`ga ${cls}`} viewBox="0 0 640 400" role="img" aria-label={label[topic] ?? 'Illustration'} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id={`bg-${topic.replace(/\s/g, '')}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14283f" />
+      <stop offset="1" stop-color="#1f4a63" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="18" fill={`url(#bg-${topic.replace(/\s/g, '')})`} />
+  <circle cx="590" cy="40" r="120" fill="#5fd0c5" opacity="0.18" />
+  <circle cx="30" cy="390" r="140" fill="#7b8cff" opacity="0.16" />
+  <path d="M0 330 C 160 270, 300 380, 640 300 L640 400 L0 400 Z" fill="#008f83" opacity="0.35" />
+
+  {topic === 'Commission' && (
+    <g>
+      <rect x="40" y="40" width="560" height="320" rx="14" fill="#ffffff" />
+      <text x="68" y="80" class="t-h">Commission rate by sales band</text>
+      <g class="t-ax">
+        <text x="78" y="300" text-anchor="end">0%</text><text x="78" y="250" text-anchor="end">4%</text><text x="78" y="200" text-anchor="end">8%</text><text x="78" y="150" text-anchor="end">12%</text>
+        <text x="90" y="328">£0</text><text x="200" y="328">£0.5m</text><text x="318" y="328">£1.0m</text><text x="436" y="328">£1.5m</text><text x="548" y="328">£2.0m</text>
+      </g>
+      <line x1="90" y1="296" x2="570" y2="296" stroke="#d6dde4" />
+      <rect x="90" y="246" width="118" height="50" fill="#cdeae2" /><rect x="208" y="221" width="118" height="75" fill="#9fd9cd" /><rect x="326" y="196" width="118" height="100" fill="#5fd0c5" /><rect x="444" y="146" width="126" height="150" fill="#7b61ff" />
+      <path d="M90 246 H208 V221 H326 V196 H444 V146 H570" fill="none" stroke="#14283f" stroke-width="3" />
+      <g class="t-badge"><rect x="118" y="212" width="62" height="26" rx="13" fill="#14283f" /><text x="149" y="230" text-anchor="middle" fill="#fff">4%</text>
+      <rect x="236" y="187" width="62" height="26" rx="13" fill="#14283f" /><text x="267" y="205" text-anchor="middle" fill="#fff">6%</text>
+      <rect x="354" y="162" width="62" height="26" rx="13" fill="#14283f" /><text x="385" y="180" text-anchor="middle" fill="#fff">8%</text>
+      <rect x="452" y="100" width="110" height="38" rx="10" fill="#f5b638" /><text x="507" y="124" text-anchor="middle" fill="#14283f">12% accelerator</text></g>
+    </g>
+  )}
+
+  {topic === 'Pricing' && (
+    <g>
+      <rect x="150" y="40" width="450" height="320" rx="14" fill="#ffffff" />
+      <text x="178" y="80" class="t-h">Margin waterfall</text>
+      <line x1="178" y1="316" x2="578" y2="316" stroke="#d6dde4" />
+      <rect x="190" y="112" width="74" height="204" rx="4" fill="#14283f" /><text x="227" y="104" text-anchor="middle" class="t-v">£70.4k</text>
+      <rect x="290" y="112" width="74" height="130" rx="4" fill="#7b8cff" /><text x="327" y="182" text-anchor="middle" class="t-v" fill="#fff">(£44.8k)</text>
+      <rect x="390" y="242" width="74" height="23" rx="4" fill="#5fd0c5" /><text x="427" y="234" text-anchor="middle" class="t-v">(£8.0k)</text>
+      <rect x="490" y="265" width="74" height="51" rx="4" fill="#f5b638" /><text x="527" y="257" text-anchor="middle" class="t-v">£17.6k</text>
+      <g stroke="#9aa7b4" stroke-dasharray="4 4"><line x1="264" y1="112" x2="290" y2="112" /><line x1="364" y1="242" x2="390" y2="242" /><line x1="464" y1="265" x2="490" y2="265" /></g>
+      <g class="t-ax"><text x="227" y="338" text-anchor="middle">Quote</text><text x="327" y="338" text-anchor="middle">Cost</text><text x="427" y="338" text-anchor="middle">Overheads</text><text x="527" y="338" text-anchor="middle">Profit</text></g>
+      <rect x="40" y="200" width="170" height="120" rx="14" fill="#ffffff" stroke="#e2e8ee" />
+      <text x="62" y="234" class="t-ax">Quote</text><text x="62" y="268" class="t-big">£70,400</text>
+      <rect x="62" y="282" width="116" height="26" rx="13" fill="#fbf3e3" /><text x="120" y="300" text-anchor="middle" class="t-v">Margin 25%</text>
+    </g>
+  )}
+
+  {topic === 'Spreadsheets' && (
+    <g>
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(${44 + i * 26} ${70 + i * 70}) rotate(${-4 + i * 3})`}>
+          <rect width="210" height="96" rx="10" fill="#ffffff" stroke="#e2e8ee" />
+          <rect x="14" y="14" width="22" height="22" rx="4" fill="#1d7a45" /><text x="25" y="30" text-anchor="middle" fill="#fff" class="t-v">X</text>
+          <text x="46" y="31" class="t-v">{['Prices.xlsx', 'Assumptions.xlsx', 'Forecast.xlsx'][i]}</text>
+          <g stroke="#e2e8ee"><line x1="14" y1="52" x2="196" y2="52" /><line x1="14" y1="68" x2="196" y2="68" /><line x1="14" y1="84" x2="196" y2="84" /><line x1="80" y1="44" x2="80" y2="92" /><line x1="140" y1="44" x2="140" y2="92" /></g>
+        </g>
+      ))}
+      <path d="M320 205 C 345 205, 345 205, 370 205" stroke="#5fd0c5" stroke-width="10" fill="none" stroke-linecap="round" />
+      <path d="M362 190 L388 205 L362 220 Z" fill="#5fd0c5" />
+      <rect x="398" y="80" width="204" height="250" rx="14" fill="#ffffff" />
+      <rect x="398" y="80" width="204" height="54" rx="14" fill="#14283f" /><rect x="398" y="118" width="204" height="16" fill="#14283f" />
+      <text x="500" y="114" text-anchor="middle" fill="#fff" class="t-v">Protected model</text>
+      {['Single source', 'Controlled inputs', 'Checked calculations', 'Always up to date'].map((t, i) => (
+        <g transform={`translate(418 ${160 + i * 42})`}>
+          <rect width="24" height="24" rx="6" fill="#cdeae2" /><path d="M6 12 l5 5 l8 -10" stroke="#00705f" stroke-width="3" fill="none" />
+          <text x="36" y="17" class="t-ax2">{t}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {topic === 'Buying a tool' && (
+    <g>
+      <rect x="40" y="48" width="360" height="300" rx="14" fill="#ffffff" />
+      <text x="66" y="88" class="t-h">Your pricing tool</text>
+      {[['Direct costs', '£30,000'], ['Overheads', '12%'], ['Target margin', '25%']].map(([k, v], i) => (
+        <g transform={`translate(66 ${110 + i * 52})`}>
+          <text y="16" class="t-ax2">{k}</text>
+          <rect x="150" width="158" height="30" rx="7" fill="#f4f6f8" stroke="#d6dde4" /><text x="296" y="20" text-anchor="end" class="t-v">{v}</text>
+        </g>
+      ))}
+      <rect x="66" y="272" width="308" height="52" rx="10" fill="#e9f6f2" />
+      <text x="84" y="304" class="t-ax2">Price to quote</text><text x="356" y="305" text-anchor="end" class="t-big2">£44,800</text>
+      <rect x="420" y="70" width="180" height="112" rx="14" fill="#f5b638" />
+      <text x="440" y="104" class="t-ax2" fill="#14283f">Fixed price</text><text x="440" y="140" class="t-big2" fill="#14283f">from £1,250</text><text x="440" y="164" class="t-ax2" fill="#14283f">agreed before we start</text>
+      <rect x="420" y="200" width="180" height="128" rx="14" fill="#ffffff" />
+      {['Scope', 'Prototype', 'Launch'].map((t, i) => (
+        <g transform={`translate(444 ${226 + i * 36})`}><circle r="9" fill={['#7b8cff', '#5fd0c5', '#008f83'][i]} /><text x="20" y="5" class="t-ax2">{t}</text></g>
+      ))}
+    </g>
+  )}
+
+  {topic === 'People costs' && (
+    <g>
+      <rect x="40" y="48" width="560" height="300" rx="14" fill="#ffffff" />
+      <text x="68" y="90" class="t-h">What a £40,000 salary really costs</text>
+      <rect x="68" y="120" width="438" height="56" rx="6" fill="#14283f" /><rect x="506" y="120" width="57" height="56" fill="#f07a5a" /><rect x="563" y="120" width="11" height="56" rx="0" fill="#f5b638" />
+      <text x="84" y="154" fill="#fff" class="t-v">Salary £40,000</text>
+      <g class="t-ax2">
+        <rect x="68" y="206" width="14" height="14" rx="3" fill="#14283f" /><text x="92" y="218">Salary</text><text x="574" y="218" text-anchor="end">£40,000</text>
+        <rect x="68" y="236" width="14" height="14" rx="3" fill="#f07a5a" /><text x="92" y="248">Employer National Insurance</text><text x="574" y="248" text-anchor="end">£5,250</text>
+        <rect x="68" y="266" width="14" height="14" rx="3" fill="#f5b638" /><text x="92" y="278">Pension (3% of qualifying earnings)</text><text x="574" y="278" text-anchor="end">£1,013</text>
+      </g>
+      <line x1="68" y1="296" x2="574" y2="296" stroke="#d6dde4" />
+      <text x="68" y="326" class="t-v">Total cost</text><text x="574" y="328" text-anchor="end" class="t-big2">£46,263</text>
+    </g>
+  )}
+
+  {topic === 'Forecasting' && (
+    <g>
+      {[[0, '£1.2m', '20%', '#008f83'], [1, '£620k', '50%', '#3f7fd1'], [2, '£310k', '80%', '#7b61ff'], [3, '£248k', 'Won', '#f5b638']].map(([i, v, p, c]) => {
+        const n = i as number; const w = 300 - n * 52; const x = 200 - w / 2;
+        return (<g><rect x={x} y={56 + n * 72} width={w} height="58" rx="18" fill={c as string} /><text x="168" y={92 + n * 72} text-anchor="end" fill={n === 3 ? '#14283f' : '#fff'} class="t-v">{v}</text><text x="232" y={92 + n * 72} fill={n === 3 ? '#14283f' : '#fff'} class="t-v">{p}</text></g>);
+      })}
+      <rect x="380" y="70" width="220" height="250" rx="14" fill="#ffffff" />
+      <text x="402" y="108" class="t-ax2">Weighted pipeline</text>
+      <text x="402" y="150" class="t-big">£798k</text>
+      <text x="402" y="176" class="t-ax2">plus £248k already won</text>
+      <line x1="402" y1="196" x2="578" y2="196" stroke="#e2e8ee" />
+      <text x="402" y="226" class="t-ax2">Forecast</text>
+      <text x="402" y="262" class="t-big2">£1.05m</text>
+      <text x="402" y="296" class="t-ax">£798k + £248k</text>
+    </g>
+  )}
+</svg>
+<style>
+  .ga { display: block; width: 100%; height: auto; border-radius: 18px; font-family: var(--font-body); }
+  .ga :global(text:not([fill])) { fill: #14283f; }
+  .ga :global(.t-h) { font-size: 19px; font-weight: 700; }
+  .ga :global(.t-ax) { font-size: 13px; }
+  .ga :global(.t-ax:not([fill])), .ga :global(.t-ax text:not([fill])) { fill: #5c6b78; }
+  .ga :global(.t-ax2) { font-size: 15px; }
+  .ga :global(.t-v) { font-size: 15px; font-weight: 700; }
+  .ga :global(.t-badge text) { font-size: 14px; font-weight: 700; }
+  .ga :global(.t-big) { font-size: 32px; font-weight: 700; }
+  .ga :global(.t-big2) { font-size: 26px; font-weight: 700; }
+</style>

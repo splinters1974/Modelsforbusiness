@@ -4,6 +4,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { guideTopics } from '../../content.config';
 import { site } from '../../data/site';
+import GuideArt from '../../components/GuideArt.astro';
 
 const posts = (await getCollection('guides')).sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
 const featured = posts.find((p) => p.data.featured) ?? posts[0];
@@ -44,6 +45,7 @@ const blurb: Record<string, string> = {
           <p>{featured.data.answer}</p>
           <span class="gi-go">Read the guide →</span>
         </div>
+        <div class="gi-feat-art"><GuideArt topic={featured.data.topic} /></div>
       </a>
     </div>
   </section>
@@ -56,6 +58,7 @@ const blurb: Record<string, string> = {
           <p>{blurb[t]}</p>
         </div>
         <ul class="gi-grid">
+          <li class="gi-art" aria-hidden="true"><GuideArt topic={t} /></li>
           {posts.filter((p) => p.data.topic === t).map((p) => (
             <li>
               <a href={`/guides/${p.id}/`}>
@@ -81,7 +84,12 @@ const blurb: Record<string, string> = {
   .gi-topics a:hover { background: var(--tone-100); }
   .gi-feat { display: block; position: relative; overflow: hidden; isolation: isolate; background: var(--tone-100); border-radius: 14px; padding: clamp(1.5rem, 4vw, 3rem); text-decoration: none; color: var(--ink); }
   .gi-feat::before { content: ''; position: absolute; z-index: -1; width: 26rem; aspect-ratio: 1; border-radius: 50%; background: var(--tone-50); right: -8rem; top: -10rem; }
-  .gi-feat > div { max-width: 46rem; }
+  .gi-feat { display: grid; gap: var(--s6); align-items: center; }
+  @media (min-width: 62rem) { .gi-feat { grid-template-columns: 1.15fr 1fr; } }
+  .gi-feat-art { filter: drop-shadow(0 22px 30px rgba(20, 40, 63, 0.25)); }
+  .gi-art { display: flex; align-items: center; }
+  .gi-art :global(.ga) { box-shadow: 0 18px 32px -20px rgba(20, 40, 63, 0.5); }
+  @media (max-width: 47.99rem) { .gi-art { display: none; } }
   .gi-feat h2 { font-size: var(--step-4); margin: var(--s3) 0; color: var(--navy); }
   .gi-feat p { font-size: var(--step-1); color: var(--ink-2); }
   .gi-k { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); }
@@ -96,7 +104,7 @@ const blurb: Record<string, string> = {
   @media (min-width: 48rem) { .gi-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 72rem) { .gi-grid { grid-template-columns: repeat(3, 1fr); } }
   .gi-grid li { margin: 0; }
-  .gi-grid a { display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s5); background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--tone-600); border-radius: 8px; text-decoration: none; color: inherit; transition: box-shadow .15s; }
+  .gi-grid a { display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s5); overflow: hidden; background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--tone-600); border-radius: 8px; text-decoration: none; color: inherit; transition: box-shadow .15s; }
   .gi-grid a:hover { box-shadow: 0 14px 28px -18px rgba(20, 40, 63, 0.45); }
   .gi-t { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--navy); }
   .gi-d { font-size: 0.92rem; color: var(--ink-2); flex: 1; }
