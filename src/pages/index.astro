@@ -9,6 +9,7 @@ import { liveTools, toolUrl } from '../data/catalogue';
 import { developmentPrices, formatGBP0, site } from '../data/site';
 import { solutions, solutionUrl } from '../data/solutions';
 
+const focusedFrom = formatGBP0(developmentPrices.find((p) => p.service === 'Focused decision tool')!.from as number);
 const bySlug = (s: string) => liveTools.find((t) => t.slug === s)!;
 const tryTools = ['sales-commission-calculator', 'business-investment-calculator', 'revenue-performance-dashboard'].map(bySlug);
 const moreTools = liveTools.filter((t) => !tryTools.includes(t)).sort((a, b) => a.rank - b.rank);
@@ -37,18 +38,18 @@ const steps = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Practical tools.<br />Better business decisions.</h1>
-        <p class="lede hero-lede">Use our free calculators for pricing, commission, forecasting and investment decisions. Or we can build one around the way your business prices, pays, forecasts and invests.</p>
+        <h1>Stop pricing jobs, paying commission and forecasting in fragile spreadsheets.</h1>
+        <p class="lede hero-lede">We build custom tools around your own rules, so every quote, commission run and forecast is worked out the same way and nobody can break it. Fixed price from {focusedFrom}, built by people who've run sales and commercial teams. Or start with a free calculator.</p>
         <div class="paths">
-          <a class="path path--free" href="/business-tools/">
-            <span class="path-k">Use now, free</span>
-            <span class="path-t">Explore free tools <span aria-hidden="true">→</span></span>
-            <span class="path-d">{liveTools.length} calculators and dashboards, no sign-up needed.</span>
-          </a>
-          <a class="path path--build" href="/contact/?type=bespoke">
+          <a class="path path--free" href="/contact/?type=bespoke">
             <span class="path-k">Built for you</span>
-            <span class="path-t">Discuss a bespoke tool <span aria-hidden="true">→</span></span>
-            <span class="path-d">Built on your rules and data, in your branding, at a fixed price.</span>
+            <span class="path-t">Talk to us about your tool <span aria-hidden="true">→</span></span>
+            <span class="path-d">Your rules and data, in your branding, at a fixed price.</span>
+          </a>
+          <a class="path path--build" href="/business-tools/">
+            <span class="path-k">Use now, free</span>
+            <span class="path-t">Try a free calculator <span aria-hidden="true">→</span></span>
+            <span class="path-d">{liveTools.length} calculators and dashboards, no sign-up needed.</span>
           </a>
         </div>
       </div>
@@ -58,7 +59,7 @@ const steps = [
             <HeroDemo client:load />
           </div>
         </div>
-        <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>This is a working tool. Try changing the figures and watch the quote update.</p>
+        <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>That £4,400 gap is the kind of mistake our tools stop. This is a working tool, so try changing the numbers.</p>
       </div>
     </div>
   </section>
@@ -197,7 +198,7 @@ const steps = [
   @media (max-width: 40rem) { .hero-stage::before { inset: 8% -0.5rem -0.75rem 8%; } .hero-stage::after { display: none; } }
   .hero-grid { display: grid; gap: var(--s7); align-items: center; }
   @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s8); } }
-  .hero h1 { margin-bottom: var(--s5); }
+  .hero h1 { margin-bottom: var(--s5); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); max-width: 18ch; }
   .hero-lede { margin-bottom: var(--s6); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
   .paths { display: grid; gap: var(--s3); }
   @media (min-width: 36rem) { .paths { grid-template-columns: 1fr 1fr; } }
