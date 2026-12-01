@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import { guideTopics } from '../../content.config';
 import { liveTools, toolUrl, categoryById } from '../../data/catalogue';
 import { site } from '../../data/site';
+import GuideArt from '../../components/GuideArt.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('guides');
@@ -33,10 +34,13 @@ if (d.faqs.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQ
 ---
 <Base title={d.title} description={d.description} breadcrumbs={[{ label: 'Guides', href: '/guides/' }, { label: d.title }]} jsonLd={jsonLd}>
   <header class={`g-head tone-${tone}`}>
-    <div class="wrap--narrow">
+    <div class="wrap g-head-grid">
+      <div>
       <a class="g-topic" href={`/guides/#${d.topic.toLowerCase().replace(/\s+/g, '-')}`}>{d.topic}</a>
       <h1>{d.title}</h1>
       <p class="g-meta">{d.updated ? `Updated ${fmt(d.updated)}` : `Published ${fmt(d.date)}`} · {minutes} min read · By the Models for Business team</p>
+      </div>
+      <div class="g-head-art"><GuideArt topic={d.topic} /></div>
     </div>
   </header>
 
@@ -98,6 +102,10 @@ if (d.faqs.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQ
   .g-head { background: var(--tone-50); padding: var(--s6) 0 var(--s6); position: relative; overflow: hidden; isolation: isolate; }
   .g-head::before { content: ''; position: absolute; z-index: -1; width: 20rem; aspect-ratio: 1; border-radius: 50%; background: var(--tone-100); right: -6rem; top: -8rem; }
   .g-head h1 { font-size: var(--step-4); margin: var(--s3) 0; max-width: 24ch; }
+  .g-head-grid { display: grid; gap: var(--s6); align-items: center; }
+  @media (min-width: 62rem) { .g-head-grid { grid-template-columns: 1.3fr 1fr; } }
+  .g-head-art { max-width: 30rem; filter: drop-shadow(0 22px 30px rgba(20, 40, 63, 0.25)); }
+  @media (max-width: 40rem) { .g-head-art { display: none; } }
   .g-topic { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tone-600); background: var(--white); border: 1px solid var(--tone-100); border-radius: 999px; padding: 0.25rem 0.7rem; text-decoration: none; }
   .g-meta { font-size: 0.85rem; color: var(--ink-2); margin: 0; }
   .g-answer { background: var(--tone-50); border-left: 4px solid var(--tone-600); border-radius: 0 10px 10px 0; padding: var(--s5); margin-bottom: var(--s6); }

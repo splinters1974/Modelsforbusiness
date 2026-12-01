@@ -10,9 +10,9 @@ import { mountedTools } from '../../../components/tools/registry';
 import ToolMount from '../../../components/tools/ToolMount.astro';
 import { site } from '../../../data/site';
 import { withBase } from '../../../lib/paths';
-import projectCosts from '../../../assets/scenes/project-costs.jpg';
-import revenueReview from '../../../assets/scenes/revenue-review.jpg';
-import pipelineReview from '../../../assets/scenes/pipeline-review.jpg';
+import pricingModel from '../../../assets/models/pricing-model.png';
+import forecastModel from '../../../assets/models/forecast-model.png';
+import GuideArt from '../../../components/GuideArt.astro';
 
 export function getStaticPaths() {
   return liveTools.map((t) => ({ params: { category: t.category, tool: t.slug }, props: { tool: t } }));
@@ -28,13 +28,14 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
 
 // Illustrative scene for the "built for you" panel, only where it helps explain the use.
-const scenes: Record<string, { src: ImageMetadata; alt: string }> = {
-  'project-pricing-calculator': { src: projectCosts, alt: 'Three colleagues around a laptop discussing project costs (illustrative photo).' },
-  'gross-profit-margin-calculator': { src: projectCosts, alt: 'Three colleagues around a laptop discussing costs and margins (illustrative photo).' },
-  'revenue-performance-dashboard': { src: revenueReview, alt: 'Two colleagues reviewing printed revenue charts at a meeting table (illustrative photo).' },
-  'sales-commission-calculator': { src: revenueReview, alt: 'Two colleagues reviewing printed performance figures at a meeting table (illustrative photo).' },
-  'sales-pipeline-forecast': { src: pipelineReview, alt: 'A manager pointing at a printed forecast table during a review (illustrative photo).' },
-};
+const scenes: Record<string, { src?: ImageMetadata; art?: string; alt: string }> = {
+  'project-pricing-calculator': { src: pricingModel, alt: 'Illustrative pricing and margin model built for a business. Figures are made up.' },
+  'gross-profit-margin-calculator': { src: pricingModel, alt: 'Illustrative pricing and margin model built for a business. Figures are made up.' },
+  'revenue-performance-dashboard': { src: forecastModel, alt: 'Illustrative sales forecasting model with pipeline and scenarios. Figures are made up.' },
+  'sales-pipeline-forecast': { src: forecastModel, alt: 'Illustrative sales forecasting model with pipeline and scenarios. Figures are made up.' },
+  'sales-commission-calculator': { art: 'Commission', alt: '' },
+  'employee-cost-calculator': { art: 'People costs', alt: '' },
+}
 const scene = scenes[tool.slug];
 ---
 <Base
@@ -86,8 +87,8 @@ const scene = scenes[tool.slug];
         </div>
         <aside class={`built tone-${cat.tone}`}>
           {scene && (
-            <figure class="photo built-photo">
-              <Image src={scene.src} alt={scene.alt} widths={[480, 800]} sizes="(min-width: 62rem) 34vw, 100vw" format="webp" quality={78} loading="lazy" />
+            <figure class="built-photo built-model">
+              {scene.src ? <Image src={scene.src} alt={scene.alt} widths={[480, 800, 1200]} sizes="(min-width: 62rem) 34vw, 100vw" format="webp" quality={80} loading="lazy" /> : <GuideArt topic={scene.art!} />}
             </figure>
           )}
           <div class="built-body">
@@ -184,4 +185,6 @@ const scene = scenes[tool.slug];
   .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); font-size: 0.95rem; }
   .rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); margin-bottom: var(--s5); }
   .rel-head h2 { margin: 0; }
+  .built-model { margin: 0; aspect-ratio: auto; padding: var(--s4); background: var(--tone-100); }
+  .built-model :global(img) { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 14px 30px -18px rgba(20, 40, 63, 0.5); }
 </style>

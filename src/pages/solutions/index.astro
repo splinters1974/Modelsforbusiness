@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { solutions, solutionUrl } from '../../data/solutions';
 import { formatGBP0 } from '../../data/site';
+import { Image } from 'astro:assets';
+import forecastModel from '../../assets/models/forecast-model.png';
 ---
 <Base
   title="Commission, Quote Approval, Dashboard and Investment Tools"
@@ -12,11 +14,11 @@ import { formatGBP0 } from '../../data/site';
 >
   <PageHero tone="mint" eyebrow="Solutions" title="Tools for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small mistakes cost the most. These four tools help directors get them right. Each starts from a tested core that we shape around your own rules, so you're not paying to build from scratch." >
     <Fragment slot="aside">
-      <p class="ph-k">Four ready-to-configure tools</p>
-      <ul class="ph-rows">
-        {solutions.map((x, n) => <li><a href={solutionUrl(x)}><span class={`ph-chip tone-${['mint', 'sand', 'sky', 'slate'][n % 4]}`}>{x.name}</span></a><b>from {formatGBP0(x.priceFrom)}</b></li>)}
-      </ul>
-      <p class="ph-note">Each starts from a tested core, shaped around your rules.</p>
+      <figure class="ph-model">
+        <Image src={forecastModel} alt="Illustrative sales forecasting model with pipeline, scenarios and forecast against plan. Figures are made up." widths={[600, 900, 1300]} sizes="(min-width: 62rem) 40vw, 100vw" format="webp" quality={82} loading="eager" />
+        <figcaption class="ph-tag"><b>Four tools</b><span>from {formatGBP0(Math.min(...solutions.map((x) => x.priceFrom)))}, built around your rules</span></figcaption>
+      </figure>
+      <p class="ph-cap">Illustrative example. Figures are made up.</p>
     </Fragment>
   </PageHero>
   <section class="section">
@@ -55,4 +57,12 @@ import { formatGBP0 } from '../../data/site';
   .sol-for { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
   .sol-meta { display: grid; gap: var(--s2); justify-items: start; }
   .sol-price { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: 1.2rem; }
+
+  .ph-model { margin: calc(-1 * clamp(1.1rem, 2.5vw, 1.75rem)); position: relative; }
+  .ph-model img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .ph-tag { position: absolute; left: -0.75rem; bottom: -1.1rem; background: var(--white); border-radius: 12px; padding: 0.65rem 0.9rem; box-shadow: 0 16px 32px -18px rgba(20, 40, 63, 0.55); border-left: 4px solid var(--tone-600); }
+  .ph-tag b { display: block; font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+  .ph-tag span { font-size: 0.8rem; color: var(--ink-2); }
+  .ph-cap { font-size: 0.75rem; color: var(--ink-3); margin: 1.6rem 0 0; text-align: right; }
+  @media (max-width: 40rem) { .ph-tag { left: 0.5rem; } }
 </style>
