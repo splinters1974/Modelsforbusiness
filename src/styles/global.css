@@ -37,6 +37,17 @@
   --warn-text: #8a5c06;
   --bad: #c44040;
 
+  /* Colour fields. Soft tints that sit around the navy and teal, one family per
+     subject area. 50 = background field, 100 = stronger field or shape,
+     600 = text, rules and accents on the field (all 600s pass 4.5:1 on their 50).
+     Red, amber and green stay reserved for data status. */
+  --mint-50: #e9f6f2;  --mint-100: #cdeae2;  --mint-600: #00705f;
+  --sky-50: #eaf2fb;   --sky-100: #d3e3f4;   --sky-600: #2b5b8c;
+  --sand-50: #fbf3e3;  --sand-100: #f3e0b8;  --sand-600: #85570a;
+  --clay-50: #fbede7;  --clay-100: #f3d5c8;  --clay-600: #9c452c;
+  --sage-50: #edf4e8;  --sage-100: #d6e6cb;  --sage-600: #436b36;
+  --slate-50: #eef0f6; --slate-100: #dbe0ec; --slate-600: #455372;
+
   /* Type */
   --font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-display: 'IBM Plex Sans', system-ui, sans-serif; /* interface labels, buttons, figures */
@@ -288,8 +299,24 @@ td.neg { color: var(--bad); }
 td.strong { font-weight: 600; }
 
 /* ---------- Product stage: a tinted panel that holds a working tool or screenshot ---------- */
-.stage { background: linear-gradient(160deg, #e9f1f4 0%, #dbe7ed 100%); border-radius: var(--radius-lg); padding: clamp(1rem, 3vw, 2.5rem); position: relative; }
-.stage--grid { background-image: linear-gradient(rgba(20,40,63,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(20,40,63,.05) 1px, transparent 1px), linear-gradient(160deg, #e9f1f4 0%, #dbe7ed 100%); background-size: 28px 28px, 28px 28px, auto; }
+.stage {
+  --_a: var(--tone-50, var(--sky-50)); --_b: var(--tone-100, var(--sky-100));
+  background: radial-gradient(120% 90% at 100% 0%, var(--_b) 0%, transparent 60%), linear-gradient(160deg, var(--_a) 0%, var(--_b) 100%);
+  border-radius: var(--radius-lg); padding: clamp(1rem, 3vw, 2.5rem); position: relative;
+}
+.stage--grid { background-image: linear-gradient(rgba(20,40,63,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(20,40,63,.05) 1px, transparent 1px), radial-gradient(120% 90% at 100% 0%, var(--_b) 0%, transparent 60%), linear-gradient(160deg, var(--_a) 0%, var(--_b) 100%); background-size: 28px 28px, 28px 28px, auto, auto; }
+
+/* Tone families: set on any element, children read --tone-50/100/600 */
+.tone-mint  { --tone-50: var(--mint-50);  --tone-100: var(--mint-100);  --tone-600: var(--mint-600); }
+.tone-sky   { --tone-50: var(--sky-50);   --tone-100: var(--sky-100);   --tone-600: var(--sky-600); }
+.tone-sand  { --tone-50: var(--sand-50);  --tone-100: var(--sand-100);  --tone-600: var(--sand-600); }
+.tone-clay  { --tone-50: var(--clay-50);  --tone-100: var(--clay-100);  --tone-600: var(--clay-600); }
+.tone-sage  { --tone-50: var(--sage-50);  --tone-100: var(--sage-100);  --tone-600: var(--sage-600); }
+.tone-slate { --tone-50: var(--slate-50); --tone-100: var(--slate-100); --tone-600: var(--slate-600); }
+.section--tone { background: var(--tone-50); }
+.section--mint { background: var(--mint-50); }
+.section--sky { background: var(--sky-50); }
+.section--sand { background: var(--sand-50); }
 .stage-cap { display: flex; align-items: center; gap: var(--s2); font-size: 0.82rem; color: var(--ink-2); margin: var(--s4) 0 0; }
 .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(0,143,131,.18); flex: none; }
 .photo { border-radius: var(--radius-lg); overflow: hidden; margin: 0; }

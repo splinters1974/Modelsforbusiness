@@ -194,3 +194,12 @@ brand tokens in `global.css` and the logo component; the tools themselves don't 
 | 8 | Contact mailbox `enquiries@modelsforbusiness.co.uk` and Netlify form notifications | Set up before launch |
 | 9 | Merge `stage-1-foundation` into `main` (triggers Netlify deploy if connected) | Only after 2, 5 and 8 |
 | 10 | Provide brief sections 24 to 35 if they exist | Needed before stage 2 scoping |
+
+## Colour system (December 2026)
+
+Lattice was used as a reference for *how* colour is used, not which colours. The principles taken: soft colour fields behind product screenshots, one colour family per subject area, and alternating tinted bands so long pages have rhythm. Lattice's own palette, shapes and illustrations were not copied.
+
+- Six tint families sit around the navy and teal: mint, sky, sand, clay, sage, slate (`global.css`). Each has a 50 (field), 100 (shape) and 600 (text and rules, 4.5:1 or better on its 50).
+- Each tool category has a tone (`catalogue.ts`): Sales and commercial = mint, Finance = sky, Business performance = sand, People = clay, Projects = sage, Procurement = slate. Cards, chips, tool page headers and the method band follow it.
+- Each built example has its own tone (`examples.ts`).
+- Red, amber and green stay reserved for data status. Navy and teal stay the brand and button colours.

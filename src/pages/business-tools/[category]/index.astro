@@ -16,14 +16,14 @@ const tools = toolsIn(category.id);
   description={`${category.description} Free online tools for UK businesses, no sign-up.`}
   breadcrumbs={[{ label: 'Business Tools', href: '/business-tools/' }, { label: category.name }]}
 >
-  <section class="section section--tight pt-4">
+  <section class={`section section--tight pt-4 section--tone cat-head tone-${category.tone}`}>
     <div class="wrap">
       <Eyebrow label="Business tools" />
       <h1>{category.name} tools</h1>
       <p class="lede">{category.description}</p>
     </div>
   </section>
-  <section class="section section--paper section--tight">
+  <section class="section section--tight">
     <div class="wrap">
       <div class="grid grid--3">{tools.map((t) => <ToolCard tool={t} headingLevel="h2" />)}</div>
     </div>

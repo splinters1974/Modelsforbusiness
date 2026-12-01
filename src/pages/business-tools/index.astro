@@ -11,10 +11,10 @@ import { categoryById, liveCategories, liveTools, toolUrl } from '../../data/cat
 const items = liveTools
   .map((t) => ({
     slug: t.slug, name: t.name, summary: t.summary, url: toolUrl(t), category: t.category,
-    categoryName: categoryById(t.category).name, type: t.type, access: t.access, rank: t.rank, keywords: t.keywords,
+    categoryName: categoryById(t.category).name, tone: categoryById(t.category).tone, type: t.type, access: t.access, rank: t.rank, keywords: t.keywords,
   }))
   .sort((a, b) => a.rank - b.rank);
-const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
+const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }));
 ---
 <Base
   title="Free Business Tools and Calculators"
@@ -32,7 +32,7 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
       <p class="lede">Practical calculators, models and dashboards for everyday commercial decisions. No registration. Everything runs in your browser, and every tool explains exactly how it calculates.</p>
     </div>
   </section>
-  <section class="section section--paper section--tight">
+  <section class="section section--sky section--tight">
     <div class="wrap">
       <ToolLibrary client:load items={items} categories={cats} />
       <div class="finder-wrap" id="finder">
@@ -43,7 +43,7 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
       <div class="lib-browse">
         <h2>Browse by category</h2>
         <ul>
-          {liveCategories.map((c) => <li><a href={`/business-tools/${c.id}/`}>{c.name}</a></li>)}
+          {liveCategories.map((c) => <li class={`tone-${c.tone}`}><a href={`/business-tools/${c.id}/`}>{c.name}</a></li>)}
         </ul>
       </div>
     </div>
@@ -57,6 +57,12 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
   .chip { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.8rem; border: 1px solid var(--rule-strong); background: var(--white); color: var(--ink-2); border-radius: 2px; cursor: pointer; }
   .chip:hover { border-color: var(--navy); color: var(--navy); }
   .chip.is-on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .chip[class*='tone-']::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--tone-600); margin-right: 0.4rem; }
+  .chip[class*='tone-'].is-on { background: var(--tone-600); border-color: var(--tone-600); }
+  .chip[class*='tone-'].is-on::before { background: var(--white); }
+  .lib-item { border-left: 4px solid var(--tone-600, transparent); }
+  .lib-item:hover { background: var(--tone-50, #fbfcfd) !important; }
+  .lib-cat { color: var(--tone-600); font-weight: 700; }
   .lib-count { font-size: 0.85rem; color: var(--ink-3); margin-bottom: var(--s3); }
   .lib-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); background: var(--white); }
   .lib-list li { margin: 0; border-bottom: 1px solid var(--rule); }
@@ -82,5 +88,8 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
   .finder-h { font-family: var(--font-display); font-weight: 700; color: var(--ink-3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
   .finder-result h3 { font-size: var(--step-2); }
   .lib-browse h2 { font-size: var(--step-2); }
-  .lib-browse ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); list-style: none; padding: 0; }
+  .lib-browse ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); list-style: none; padding: 0; }
+  .lib-browse li { margin: 0; }
+  .lib-browse li a { display: inline-block; padding: 0.5rem 0.9rem; border-radius: 999px; background: var(--tone-50); border: 1px solid var(--tone-100); color: var(--tone-600); font-weight: 700; text-decoration: none; }
+  .lib-browse li a:hover { background: var(--tone-100); }
 </style>

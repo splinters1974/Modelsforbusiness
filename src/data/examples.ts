@@ -12,6 +12,7 @@ import commission from '../assets/examples/commission.png';
 export const examples = [
   {
     id: 'solar',
+    tone: 'sand',
     name: 'UK Solar Calculator',
     short: 'Solar calculator',
     image: solar,
@@ -22,6 +23,7 @@ export const examples = [
   },
   {
     id: 'energy',
+    tone: 'sky',
     name: 'Energy analysis',
     short: 'Energy analysis',
     image: energy,
@@ -32,6 +34,7 @@ export const examples = [
   },
   {
     id: 'revenue',
+    tone: 'mint',
     name: 'Revenue dashboard',
     short: 'Revenue dashboard',
     image: revenue,
@@ -42,6 +45,7 @@ export const examples = [
   },
   {
     id: 'pipeline',
+    tone: 'slate',
     name: 'Pipeline analysis',
     short: 'Pipeline analysis',
     image: pipeline,
@@ -52,6 +56,7 @@ export const examples = [
   },
   {
     id: 'commission',
+    tone: 'clay',
     name: 'Commission calculator',
     short: 'Commission calculator',
     image: commission,

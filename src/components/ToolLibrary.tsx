@@ -9,6 +9,7 @@ export interface LibraryItem {
   url: string;
   category: string;
   categoryName: string;
+  tone: string;
   type: string;
   access: string;
   rank: number;
@@ -19,7 +20,7 @@ export interface LibraryItem {
  * Server-rendered by Astro, so the full list is in the static HTML for search
  * engines and no-JS visitors. Once hydrated it adds search, filters and sort.
  */
-export default function ToolLibrary({ items, categories }: { items: LibraryItem[]; categories: { id: string; name: string }[] }) {
+export default function ToolLibrary({ items, categories }: { items: LibraryItem[]; categories: { id: string; name: string; tone?: string }[] }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
   const [type, setType] = useState('all');
@@ -59,7 +60,7 @@ export default function ToolLibrary({ items, categories }: { items: LibraryItem[
       </div>
       <div class="lib-chips" role="group" aria-label="Filter by category">
         {[{ id: 'all', name: 'All' }, ...categories].map((c) => (
-          <button type="button" class={`chip ${cat === c.id ? 'is-on' : ''}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.name}</button>
+          <button type="button" class={`chip ${'tone' in c && c.tone ? `tone-${c.tone}` : ''} ${cat === c.id ? 'is-on' : ''}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.name}</button>
         ))}
       </div>
       <p class="lib-count" role="status">{shown.length} tool{shown.length === 1 ? '' : 's'}</p>
@@ -68,11 +69,11 @@ export default function ToolLibrary({ items, categories }: { items: LibraryItem[
       ) : (
         <ul class="lib-list">
           {shown.map((i) => (
-            <li>
+            <li class={`tone-${i.tone}`}>
               <a href={withBase(i.url)} class="lib-item">
                 <span class="lib-name">{i.name}</span>
                 <span class="lib-sum">{i.summary}</span>
-                <span class="lib-meta"><span class="tag tag--free">{i.access === 'free' ? 'Free' : 'Premium'}</span> {i.type} · {i.categoryName}</span>
+                <span class="lib-meta"><span class="tag tag--free">{i.access === 'free' ? 'Free' : 'Premium'}</span> {i.type} · <span class="lib-cat">{i.categoryName}</span></span>
               </a>
             </li>
           ))}
