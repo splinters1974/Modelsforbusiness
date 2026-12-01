@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Logo from '../../../components/Logo.astro';
 import ToolCard from '../../../components/ToolCard.astro';
@@ -9,6 +10,9 @@ import { mountedTools } from '../../../components/tools/registry';
 import ToolMount from '../../../components/tools/ToolMount.astro';
 import { site } from '../../../data/site';
 import { withBase } from '../../../lib/paths';
+import projectCosts from '../../../assets/scenes/project-costs.jpg';
+import revenueReview from '../../../assets/scenes/revenue-review.jpg';
+import pipelineReview from '../../../assets/scenes/pipeline-review.jpg';
 
 export function getStaticPaths() {
   return liveTools.map((t) => ({ params: { category: t.category, tool: t.slug }, props: { tool: t } }));
@@ -22,38 +26,51 @@ const related = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice
 const others = related.length < 3 ? liveTools.filter((t) => t.category !== tool.category && t.featured).slice(0, 3 - related.length) : [];
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
+
+// Illustrative scene for the "built for you" panel, only where it helps explain the use.
+const scenes: Record<string, { src: ImageMetadata; alt: string }> = {
+  'project-pricing-calculator': { src: projectCosts, alt: 'Three colleagues around a laptop discussing project costs (illustrative photo).' },
+  'gross-profit-margin-calculator': { src: projectCosts, alt: 'Three colleagues around a laptop discussing costs and margins (illustrative photo).' },
+  'revenue-performance-dashboard': { src: revenueReview, alt: 'Two colleagues reviewing printed revenue charts at a meeting table (illustrative photo).' },
+  'sales-commission-calculator': { src: revenueReview, alt: 'Two colleagues reviewing printed performance figures at a meeting table (illustrative photo).' },
+  'sales-pipeline-forecast': { src: pipelineReview, alt: 'A manager pointing at a printed forecast table during a review (illustrative photo).' },
+};
+const scene = scenes[tool.slug];
 ---
 <Base
   title={content.title}
   description={content.description}
-  breadcrumbs={[{ label: 'Business Tools', href: '/business-tools/' }, { label: cat.name, href: categoryUrl(tool.category) }, { label: tool.name }]}
+  breadcrumbs={[{ label: 'Free Tools', href: '/business-tools/' }, { label: cat.name, href: categoryUrl(tool.category) }, { label: tool.name }]}
   jsonLd={[
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, description: content.description },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: content.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
   ]}
 >
-  <section class="tool-hero">
+  <section class="th">
     <div class="wrap">
       <div class="print-head">
         <Logo size={34} />
         <div class="meta"><strong>{tool.name}</strong><br />Report date: {today}<br />{site.url.replace('https://', '')}</div>
       </div>
-      <div class="tool-hero-grid no-print">
+      <div class="th-grid no-print">
         <div>
-          <div class="tool-tags"><span class="tag tag--free">Free tool</span><span class="tag">{tool.type}</span><span class="tag tag--demo">Example figures loaded</span></div>
+          <p class="th-tags"><span class="tag tag--free">Free tool</span><span>{tool.type}</span><span aria-hidden="true">·</span><span>Runs in your browser</span></p>
           <h1>{tool.name}</h1>
-          <p class="lede">{content.intro}</p>
+          {tool.decision && <p class="th-decision">Helps you decide: <strong>{tool.decision}</strong></p>}
         </div>
-        <aside class="tool-aside">
-          <p><strong>Who it's for:</strong> {content.whoFor}</p>
-          <a class="arrow-link" href="#method">How it calculates</a>
-        </aside>
+        <nav class="th-jump" aria-label="On this page">
+          <a href="#tool">Use the tool</a>
+          <a href="#method">How it calculates</a>
+          <a href="#assumptions">Assumptions and limits</a>
+          <a href="#questions">Questions</a>
+        </nav>
       </div>
     </div>
   </section>
 
-  <section class="tool-section">
+  <section class="tool-section" id="tool">
     <div class="wrap">
+      <p class="th-loaded no-print">Example figures are loaded. Replace them with your own; Reset brings them back.</p>
       <ToolMount slug={tool.slug} />
       <p class="print-disclaimer">Produced with the free {tool.name} at {site.url.replace('https://', '')}. Results are estimates based on the figures entered and the stated assumptions. They are not financial, tax or legal advice. See {site.url.replace('https://', '')}/calculator-disclaimer/</p>
     </div>
@@ -61,24 +78,37 @@ const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
 
   <div class="tool-page-rest">
     <section class="section section--tight">
-      <div class="wrap customise">
-        <div>
-          <h2>Customise this tool</h2>
-          <p>{content.customise}</p>
+      <div class="wrap about-grid">
+        <div class="about-intro">
+          <h2>What this tool is for</h2>
+          <p class="lede">{content.intro}</p>
+          <p><strong>Who it's for:</strong> {content.whoFor}</p>
         </div>
-        <div class="btn-row">
-          <a class="btn btn--primary" href={`/contact/?tool=${tool.slug}`}>Customise This Tool</a>
-          <a class="btn btn--secondary" href="/bespoke-solutions/">Build your own</a>
-        </div>
+        <aside class="built">
+          {scene && (
+            <figure class="photo built-photo">
+              <Image src={scene.src} alt={scene.alt} widths={[480, 800]} sizes="(min-width: 62rem) 34vw, 100vw" format="webp" quality={78} loading="lazy" />
+            </figure>
+          )}
+          <div class="built-body">
+            <p class="built-k">Free tool or built for you</p>
+            <h2 class="built-h">Need it built around your business?</h2>
+            <p>{content.customise}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={`/contact/?tool=${tool.slug}`}>Customise this tool</a>
+              <a class="btn btn--ghost" href="/bespoke-solutions/">How bespoke works</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="section section--paper" id="method">
+    <section class="section section--paper">
       <div class="wrap method-grid">
         <div class="method prose">
-          <h2>How this calculator works</h2>
+          <h2 id="method">How this calculator works</h2>
           {content.method.map((m) => <><h3>{m.heading}</h3><p set:html={m.body} /></>)}
-          <h3>Assumptions and limits</h3>
+          <h2 id="assumptions" class="h-sm">Assumptions and limits</h2>
           <ul>{content.assumptions.map((a) => <li>{a}</li>)}</ul>
           {content.sources && (
             <>
@@ -89,7 +119,7 @@ const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
           <p class="note">Your data stays on your device. Calculations run in your browser; nothing you type is sent to us or stored. Results are estimates, not financial, tax or legal advice. <a href="/calculator-disclaimer/">Calculator disclaimer</a>.</p>
         </div>
         <div class="faq">
-          <h2>Questions</h2>
+          <h2 id="questions">Questions</h2>
           {content.faqs.map((f) => (
             <details>
               <summary>{f.q}</summary>
@@ -104,9 +134,11 @@ const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
     {(related.length + others.length) > 0 && (
       <section class="section section--tight">
         <div class="wrap">
-          <h2 class="h-sm">Related tools</h2>
+          <div class="rel-head">
+            <h2 class="h-sm">Related free tools</h2>
+            <a class="arrow-link" href="/business-tools/">All free tools</a>
+          </div>
           <div class="grid grid--3">{[...related, ...others].map((t) => <ToolCard tool={t} />)}</div>
-          <p class="mt-5"><a class="arrow-link" href="/business-tools/">Explore More Business Tools</a></p>
         </div>
       </section>
     )}
@@ -114,24 +146,38 @@ const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
 </Base>
 
 <style>
-  .tool-hero { padding: 0 0 var(--s5); }
-  .tool-hero-grid { display: grid; gap: var(--s5); }
-  @media (min-width: 62rem) { .tool-hero-grid { grid-template-columns: 1.7fr 1fr; align-items: end; } }
-  .tool-tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
-  .tool-hero h1 { font-size: var(--step-4); }
-  .tool-hero .lede { margin: 0; }
-  .tool-aside { border-left: 3px solid var(--teal); padding-left: var(--s4); font-size: 0.92rem; color: var(--ink-2); }
-  .tool-section { padding-bottom: var(--s7); }
-  .customise { display: grid; gap: var(--s5); align-items: center; border: 1px solid var(--rule); padding: var(--s6); border-left: 4px solid var(--teal); }
-  @media (min-width: 56rem) { .customise { grid-template-columns: 1.6fr 1fr; } .customise .btn-row { justify-content: flex-end; } }
-  .customise h2 { font-size: var(--step-3); margin-bottom: var(--s2); }
-  .customise p { margin: 0; color: var(--ink-2); }
+  .th { padding: 0 0 var(--s5); }
+  .th-grid { display: grid; gap: var(--s5); }
+  @media (min-width: 62rem) { .th-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .th-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: var(--ink-3); font-weight: 600; margin-bottom: var(--s3); }
+  .th h1 { font-size: var(--step-4); margin-bottom: var(--s2); }
+  .th-decision { font-size: var(--step-1); color: var(--ink-2); margin: 0; }
+  .th-decision strong { color: var(--navy); font-family: var(--font-display); }
+  .th-jump { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .th-jump a { font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--ink-2); padding: 0.4rem 0.75rem; border: 1px solid var(--rule-strong); border-radius: 999px; }
+  .th-jump a:hover { border-color: var(--navy); color: var(--navy); }
+  .th-loaded { font-size: 0.85rem; color: var(--ink-3); margin-bottom: var(--s3); }
+  .tool-section { padding-bottom: var(--s7); scroll-margin-top: 5rem; }
+
+  .about-grid { display: grid; gap: var(--s7); align-items: start; }
+  @media (min-width: 62rem) { .about-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+  .about-intro h2 { font-size: var(--step-3); }
+  .built { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
+  .built-photo { border-radius: 0; aspect-ratio: 16 / 8; }
+  .built-body { padding: var(--s5) var(--s6) var(--s6); border-top: 4px solid var(--teal); }
+  .built-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: var(--s2); }
+  .built-h { font-size: var(--step-2); margin-bottom: var(--s2); }
+  .built-body p { color: var(--ink-2); }
+
   .method-grid { display: grid; gap: var(--s7); }
   @media (min-width: 62rem) { .method-grid { grid-template-columns: 1.4fr 1fr; } }
-  .method h2, .faq h2 { font-size: var(--step-3); margin-top: 0; }
+  .method h2, .faq h2 { font-size: var(--step-3); margin-top: 0; scroll-margin-top: 6rem; }
+  .method h2.h-sm { margin-top: var(--s7); }
   .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
   .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: var(--s4); }
   .faq summary::after { content: '+'; color: var(--teal); font-size: 1.3rem; line-height: 1; }
   .faq details[open] summary::after { content: '−'; }
   .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); font-size: 0.95rem; }
+  .rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); margin-bottom: var(--s5); }
+  .rel-head h2 { margin: 0; }
 </style>

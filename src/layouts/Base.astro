@@ -82,7 +82,7 @@ const ld = [orgLd, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
             {primaryNav.map((n) => (
               <li><a href={n.href} aria-current={path.startsWith(withBase(n.href)) ? 'page' : undefined}>{n.label}</a></li>
             ))}
-            <li class="nav-cta"><a class="btn btn--primary btn--small" href="/contact/">Discuss Your Project</a></li>
+            <li class="nav-cta"><a class="btn btn--primary btn--small" href="/contact/?type=bespoke">Discuss a bespoke tool</a></li>
           </ul>
         </nav>
       </div>
@@ -127,8 +127,8 @@ const ld = [orgLd, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
 </html>
 
 <style>
-  .site-header { border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 50; }
-  .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 4.25rem; }
+  .site-header { border-bottom: 1px solid var(--rule); background: rgba(255,255,255,0.94); backdrop-filter: saturate(1.4) blur(8px); position: sticky; top: 0; z-index: 50; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 4.5rem; }
   .brand { text-decoration: none; }
   .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.15rem; }
   .nav-list li { margin: 0; }

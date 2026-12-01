@@ -1,30 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import Eyebrow from '../components/Eyebrow.astro';
-import Icon from '../components/Icon.astro';
-import CtaBand from '../components/CtaBand.astro';
-import SpreadsheetCompare from '../components/SpreadsheetCompare.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ToolCard from '../components/ToolCard.astro';
+import ExampleTabs from '../components/ExampleTabs.astro';
 import HeroDemo from '../components/HeroDemo';
 import '../styles/tools.css';
 import { liveTools, toolUrl } from '../data/catalogue';
 import { developmentPrices, formatGBP0, site } from '../data/site';
 import { solutions, solutionUrl } from '../data/solutions';
-import { getCollection } from 'astro:content';
 
-const featured = liveTools.filter((t) => t.featured).sort((a, b) => a.rank - b.rank).slice(0, 6);
-const insights = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const bySlug = (s: string) => liveTools.find((t) => t.slug === s)!;
+const tryTools = ['sales-commission-calculator', 'gross-profit-margin-calculator', 'sales-pipeline-forecast'].map(bySlug);
+const moreTools = liveTools.filter((t) => !tryTools.includes(t)).sort((a, b) => a.rank - b.rank);
 
 const problems = [
-  { title: 'Complicated spreadsheets', problem: 'Critical workbooks with broken links, hidden tabs and formulas nobody dares touch.', fix: 'One browser tool with protected logic and clear inputs.' },
-  { title: 'Manual, repetitive reporting', problem: 'Hours each month copying figures into the same management report.', fix: 'A dashboard that produces the report the moment the numbers are in.' },
-  { title: 'Inconsistent pricing', problem: 'Every salesperson calculates margin differently, and some quotes lose money.', fix: 'A pricing tool that applies the same method and flags low-margin quotes.' },
-  { title: 'Poor visibility of performance', problem: 'You find out you missed the quarter after it has ended.', fix: 'Targets, actuals and forecast on one page, with honest status.' },
-  { title: 'Slow financial forecasting', problem: 'Every "what if" means rebuilding the model.', fix: 'A model where assumptions are inputs, and scenarios take seconds.' },
-  { title: 'Disconnected processes', problem: 'Approvals by email, versions everywhere, no audit trail.', fix: 'A simple application built around how you already work.' },
+  { title: 'Inconsistent pricing', text: 'Every quote is worked out differently, and some lose money because margin was added to cost.', fix: 'Price every job the same way', href: toolUrl(bySlug('project-pricing-calculator')) },
+  { title: 'Fragile spreadsheets', text: 'The workbook the business depends on has hidden tabs, broken links and one person who understands it.', fix: 'Turn it into a protected tool', href: '/spreadsheet-transformation/' },
+  { title: 'Slow forecasts', text: 'Every "what if" means rebuilding the model, and won work is mixed up with hoped-for work.', fix: 'Forecast from your pipeline', href: toolUrl(bySlug('sales-pipeline-forecast')) },
+  { title: 'Manual reporting', text: 'Hours each month copying figures into the same report, which arrives after the quarter has gone.', fix: 'See plan against actual', href: toolUrl(bySlug('revenue-performance-dashboard')) },
+];
+
+const steps = [
+  { n: '01', title: 'Understand', text: 'We learn the decision the tool supports and how you handle it today.' },
+  { n: '02', title: 'Agree', text: 'Scope, functionality and a fixed price, in writing, before we start.' },
+  { n: '03', title: 'Build and test', text: 'You try a working prototype. Calculations are checked against your own examples.' },
+  { n: '04', title: 'Launch and support', text: 'We launch the tool and, if you want, host and maintain it.' },
 ];
 ---
 <Base
-  title="Models for Business: Commercial Decision Applications for UK Businesses"
+  title="Models for Business: Practical Business Tools, Free and Bespoke"
   brandTitle={false}
   description={site.description}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]}
@@ -33,280 +37,237 @@ const problems = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">Commercial decision applications for UK businesses</p>
         <h1>Practical tools.<br />Better business decisions.</h1>
-        <p class="lede">We build the tools directors use to price, pay, forecast and invest: commission plans, quote approvals, performance dashboards and investment cases, built around your rules by people who have run commercial teams.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
-          <a class="btn btn--secondary" href="/solutions/">See the solutions</a>
+        <p class="lede hero-lede">Try a free tool now, or have one built around the way your business prices, pays, forecasts and invests.</p>
+        <div class="paths">
+          <a class="path path--free" href="/business-tools/">
+            <span class="path-k">Use now, free</span>
+            <span class="path-t">Explore free tools <span aria-hidden="true">→</span></span>
+            <span class="path-d">{liveTools.length} calculators and dashboards. No sign-up.</span>
+          </a>
+          <a class="path path--build" href="/contact/?type=bespoke">
+            <span class="path-k">Built for you</span>
+            <span class="path-t">Discuss a bespoke tool <span aria-hidden="true">→</span></span>
+            <span class="path-d">Your rules, your data, your branding. Fixed price.</span>
+          </a>
         </div>
-        <ul class="hero-proof">
-          <li><Icon name="check" size={18} /> 30+ years running commercial teams</li>
-          <li><Icon name="check" size={18} /> Fixed price before work starts</li>
-          <li><Icon name="check" size={18} /> Working demos, not mock-ups</li>
-        </ul>
       </div>
-      <div class="hero-demo">
-        <HeroDemo client:load />
-        <p class="hero-demo-cap">Try it. This is a working tool, built the same way as the ones we build for clients.</p>
+      <div class="hero-visual">
+        <div class="stage stage--grid">
+          <HeroDemo client:load />
+        </div>
+        <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>This is a working tool. Change the figures and the quote updates.</p>
       </div>
     </div>
   </section>
 
-  <!-- 2. Flagship solutions -->
-  <section class="section section--tight">
+  <!-- 2. What we help with -->
+  <section class="section">
     <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <Eyebrow idx="01" label="Solutions" />
-          <h2>Built for the decisions that make or lose money</h2>
-        </div>
-        <p class="lede">Each starts from a tested core and is shaped around your plans, thresholds and reporting. Try the working demos with fictional data.</p>
-      </div>
-      <div class="ruled ruled--2 sol-grid">
-        {solutions.map((x) => (
-          <a class="sol-card" href={solutionUrl(x)}>
-            <span class="sol-card-tag">{x.demo ? 'Working demo' : 'Core models live'}</span>
-            <h3>{x.name}</h3>
-            <p>{x.short}</p>
-            <span class="sol-card-foot"><span class="num">from {formatGBP0(x.priceFrom)}</span><span class="arrow-link">{x.demo ? 'Try the demo' : 'See the solution'}</span></span>
+      <SectionHead eyebrow="What we help with" title="Four problems that cost businesses money" lede="Each has a better answer than another spreadsheet." />
+      <div class="probs">
+        {problems.map((p) => (
+          <a class="prob" href={p.href}>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <span class="prob-fix">{p.fix} <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 3. Bespoke -->
-  <section class="section section--rule">
-    <div class="wrap split">
-      <div>
-        <Eyebrow idx="02" label="Bespoke solutions" />
-        <h2>Your business. Your processes. Your tools.</h2>
-        <p class="lede">Start from one of our existing tools or from a blank page. Either way, it is built around the way you already work, not the other way round.</p>
-        <a class="arrow-link" href="/bespoke-solutions/">What we build</a>
-      </div>
-      <ul class="benefits">
-        <li><strong>Built around existing processes.</strong> We learn how you work before we design anything.</li>
-        <li><strong>Your calculations.</strong> Your pricing rules, commission plan or approval thresholds, exactly.</li>
-        <li><strong>Your branding.</strong> Logo, colours and report design, for internal or customer use.</li>
-        <li><strong>Interactive reporting.</strong> Charts, scenarios and print-ready reports included.</li>
-        <li><strong>Flexible functionality.</strong> Start simple and add to it as the business needs.</li>
-        <li><strong>Optional hosting and support.</strong> We can run it for you, or hand it over.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4. Problems -->
+  <!-- 3. Tools you can try -->
   <section class="section section--paper">
     <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <Eyebrow idx="03" label="Problems we solve" />
-          <h2>Most business problems don't need a software project. They need a better tool.</h2>
-        </div>
-        <p class="lede">If any of these sound familiar, a tailored digital tool is often quicker and cheaper to put right than you'd expect.</p>
-      </div>
-      <div class="ruled ruled--3">
-        {problems.map((p) => (
-          <div class="problem">
-            <h3>{p.title}</h3>
-            <p class="problem-now">{p.problem}</p>
-            <p class="problem-fix"><span>Better tool</span>{p.fix}</p>
-          </div>
-        ))}
+      <SectionHead eyebrow="Free tools" title="Tools you can use right now" lede="No sign-up, and nothing you enter leaves your browser. Each one explains exactly how it calculates." action={{ label: `All ${liveTools.length} free tools`, href: '/business-tools/' }} />
+      <div class="grid grid--3">{tryTools.map((t) => <ToolCard tool={t} />)}</div>
+      <div class="more-tools">
+        <span>Also free:</span>
+        <ul>{moreTools.map((t) => <li><a href={toolUrl(t)}>{t.name}</a></li>)}</ul>
       </div>
     </div>
   </section>
 
-  <!-- 5. Spreadsheet transformation -->
-  <section class="section section--navy">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <Eyebrow idx="04" label="Spreadsheet transformation" />
-          <h2>From spreadsheet to business application</h2>
-        </div>
-        <p class="lede lede--on-dark">The spreadsheet your business depends on, rebuilt as a clear, protected browser tool. Same logic, written down and tested, without the risk.</p>
-      </div>
-      <SpreadsheetCompare />
-      <div class="btn-row mt-6">
-        <a class="btn btn--primary" href="/contact/?type=spreadsheet">Transform Your Spreadsheet</a>
-        <a class="btn btn--secondary" href="/spreadsheet-transformation/">How it works</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. How it works -->
-  <section class="section section--paper section--tight">
-    <div class="wrap">
-      <Eyebrow idx="05" label="How it works" />
-      <h2>Four stages, no surprises</h2>
-      <ol class="steps">
-        <li><span class="step-n">1</span><h3>Understand</h3><p>We learn the business requirement and how you handle it today.</p></li>
-        <li><span class="step-n">2</span><h3>Agree</h3><p>Scope, functionality and a fixed price, in writing, before we start.</p></li>
-        <li><span class="step-n">3</span><h3>Build and test</h3><p>You review a working prototype. Calculations are checked against your own examples.</p></li>
-        <li><span class="step-n">4</span><h3>Launch and support</h3><p>We launch the tool and, if you want it, host and maintain it.</p></li>
-      </ol>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/commercial-model-review/">Start with a Commercial Model Review</a>
-        <a class="btn btn--ghost" href="/how-it-works/">More on how we work</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Pricing -->
+  <!-- 4. Examples of tools built -->
   <section class="section">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <SectionHead eyebrow="Tools we've built" title="Examples of tools built around a real job" lede="Each one replaces a spreadsheet or manual process with a tool people can use without breaking it." action={{ label: 'Discuss a bespoke tool', href: '/contact/?type=bespoke' }} />
+      <ExampleTabs />
+    </div>
+  </section>
+
+  <!-- 5. Bespoke work -->
+  <section class="section section--navy">
+    <div class="wrap">
+      <SectionHead dark eyebrow="Bespoke tools" title="From your spreadsheet to your own tool" lede="Bring the spreadsheet or process you use today. We keep the logic that works, fix what doesn't, and give it a clear, protected interface in your branding." />
+      <ol class="flow">
+        <li class="flow-step">
+          <div class="flow-vis flow-vis--sheet" aria-hidden="true">
+            <span class="fs-row"><i></i><i></i><i class="err">#REF!</i></span>
+            <span class="fs-row"><i></i><i class="hl"></i><i></i></span>
+            <span class="fs-row"><i></i><i></i><i></i></span>
+            <span class="fs-tabs"><b>v7 FINAL</b><b>OLD</b><b>Dave</b></span>
+          </div>
+          <h3>Your spreadsheet or process</h3>
+          <p>We work through what it really calculates, including the rules nobody remembers adding.</p>
+        </li>
+        <li class="flow-step">
+          <div class="flow-vis flow-vis--rules" aria-hidden="true">
+            <span>Margin floor <b>12%</b></span>
+            <span>Accelerator <b>1.5×</b></span>
+            <span>Approve over <b>£100k</b></span>
+          </div>
+          <h3>Your rules, written down</h3>
+          <p>Pricing, commission and approval rules become clear settings, tested against your own worked examples.</p>
+        </li>
+        <li class="flow-step">
+          <div class="flow-vis flow-vis--tool" aria-hidden="true">
+            <span class="ft-bar"><i></i>Your logo</span>
+            <span class="ft-out">£48,250</span>
+            <span class="ft-bars"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <h3>Your tool, your branding</h3>
+          <p>A browser tool with protected calculations, charts and print-ready reports, hosted by us or by you.</p>
+        </li>
+      </ol>
+      <div class="bespoke-foot">
         <div>
-          <Eyebrow idx="06" label="Indicative pricing" />
-          <h2>Clear starting prices</h2>
+          <p class="bf-k">Or start from one of our applications</p>
+          <ul class="bf-list">{solutions.map((s) => <li><a href={solutionUrl(s)}>{s.name}</a></li>)}</ul>
         </div>
-        <p class="lede">These are starting points. We'll give you a fixed price once we understand what you need.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/?type=bespoke">Discuss a bespoke tool</a>
+          <a class="btn btn--secondary" href="/bespoke-solutions/">What we build</a>
+        </div>
       </div>
-      <div class="price-table" role="table" aria-label="Indicative starting prices">
-        {developmentPrices.slice(0, 5).map((p) => p.from !== null && (
-          <div class="price-row" role="row">
-            <span role="cell" class="price-name">{p.service}</span>
-            <span role="cell" class="price-detail">{p.detail}</span>
-            <span role="cell" class="price-from num">{p.service === 'Commercial Model Review' ? '' : <small>from</small>} {formatGBP0(p.from as number)}</span>
-          </div>
-        ))}
-      </div>
-      <p class="price-foot">Prices exclude VAT. Multi-user tools, data storage, sign-in and integrations are quoted after a review. Hosting and support from £39 a month. <a href="/pricing/">Full pricing</a></p>
+      <p class="bespoke-exp">Built by people with more than 30 years in sales, commercial management and business performance.</p>
     </div>
   </section>
 
-  <!-- 9. Experience -->
+  <!-- 6. How it works -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="How it works" title="Four stages, no surprises" action={{ label: 'The full process', href: '/how-it-works/' }} />
+      <ol class="steps">
+        {steps.map((s) => <li><span class="step-n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Pricing and final action -->
   <section class="section section--paper">
-    <div class="wrap split">
+    <div class="wrap price-wrap">
       <div>
-        <Eyebrow idx="07" label="Commercial experience" />
-        <h2>Built by people who have run the numbers for real</h2>
-      </div>
-      <div>
-        <p class="lede">Models for Business combines more than 30 years of experience in sales, commercial management and business performance with modern development.</p>
-        <p>That matters because the hard part of a business tool is rarely the code. It is knowing which number a sales director actually needs, how a margin should be protected, and what a board will challenge. We start there.</p>
-        <a class="arrow-link" href="/about/">About us</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Free tools (small) -->
-  <section class="section section--paper section--tight">
-    <div class="wrap free-strip">
-      <div>
-        <Eyebrow idx="08" label="Free tools" />
-        <h2 class="h-sm">Free calculators for commercial teams</h2>
-        <p>Margin, pricing, commission, pipeline, investment and more. No sign-up, and nothing you enter leaves your browser.</p>
-        <a class="arrow-link" href="/business-tools/">All {liveTools.length} free tools</a>
-      </div>
-      <ul class="free-list">
-        {featured.map((t) => <li><a href={toolUrl(t)}>{t.name}</a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 11. Insights -->
-  {insights.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <Eyebrow idx="09" label="Insights" />
-            <h2>Practical guidance</h2>
+        <SectionHead eyebrow="Pricing" title="Clear starting prices" lede="Starting points, not fixed prices. You get a fixed price in writing before any build starts." />
+        <div class="cta-card">
+          <h3>Have a business problem that needs a better tool?</h3>
+          <p>Tell us what you're trying to calculate, track or decide. A few sentences is enough to start.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/contact/">Discuss your project</a>
+            <a class="btn btn--ghost" href="/business-tools/">Explore free tools</a>
           </div>
-          <p><a class="arrow-link" href="/insights/">All insights</a></p>
         </div>
-        <div class="ruled ruled--3">
-          {insights.map((a) => (
-            <a class="insight" href={`/insights/${a.id}/`}>
-              <span class="insight-topic">{a.data.topic}</span>
-              <h3>{a.data.title}</h3>
-              <p>{a.data.description}</p>
-            </a>
+      </div>
+      <div>
+        <div class="price-table" role="table" aria-label="Indicative starting prices">
+          {developmentPrices.filter((p) => p.from !== null).map((p) => (
+            <div class="price-row" role="row">
+              <span role="cell" class="price-name">{p.service}</span>
+              <span role="cell" class="price-from num">{p.service === 'Commercial Model Review' ? '' : <small>from</small>} {formatGBP0(p.from as number)}</span>
+            </div>
           ))}
         </div>
+        <p class="price-foot">Prices exclude VAT. Multi-user tools, data storage, sign-in and integrations are quoted after a review. Hosting and support from £39 a month. <a href="/pricing/">Full pricing and estimator</a></p>
       </div>
-    </section>
-  )}
-
-  <!-- 12. Final CTA -->
-  <CtaBand />
+    </div>
+  </section>
 </Base>
 
 <style>
-  .hero { padding: var(--s8) 0; border-bottom: 1px solid var(--rule);
-    background-image: linear-gradient(#eef2f5 1px, transparent 1px); background-size: 100% 2.5rem; background-position: 0 -1px; }
+  .hero { padding: var(--s7) 0 var(--s8); }
   .hero-grid { display: grid; gap: var(--s7); align-items: center; }
-  @media (min-width: 62rem) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
-  .hero-kicker { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--teal-dark); margin-bottom: var(--s4); }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s8); } }
   .hero h1 { margin-bottom: var(--s5); }
-  .hero .lede { margin-bottom: var(--s6); }
-  .hero-proof { list-style: none; padding: 0; margin: var(--s6) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); font-size: 0.88rem; color: var(--ink-2); }
-  .hero-proof li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
-  .hero-proof :global(.icon) { color: var(--teal); }
-  .hero-demo-cap { font-size: 0.82rem; color: var(--ink-3); margin: var(--s5) 0 0; }
+  .hero-lede { margin-bottom: var(--s6); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
+  .paths { display: grid; gap: var(--s3); }
+  @media (min-width: 36rem) { .paths { grid-template-columns: 1fr 1fr; } }
+  .path { display: grid; gap: 0.25rem; padding: var(--s4) var(--s5); border-radius: 8px; text-decoration: none; border: 1px solid; transition: transform .15s ease, box-shadow .15s ease; }
+  .path:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(20, 40, 63, 0.5); }
+  .path--free { background: var(--teal); border-color: var(--teal); color: var(--white); }
+  .path--build { background: var(--white); border-color: var(--navy); color: var(--navy); }
+  .path-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .path-t { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+  .path-d { font-size: 0.85rem; opacity: 0.9; }
+  .path--free:hover { color: var(--white); background: var(--teal-dark); }
+  .path--build:hover { color: var(--navy); }
+  @media (prefers-reduced-motion: reduce) { .path:hover { transform: none; } }
 
-  .problem h3 { font-size: 1.1rem; }
-  .problem-now { color: var(--ink-2); font-size: 0.94rem; }
-  .problem-fix { font-size: 0.94rem; margin: 0; padding-top: var(--s3); border-top: 1px dashed var(--rule); }
-  .problem-fix span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); margin-bottom: 0.2rem; }
+  .probs { display: grid; gap: var(--s4); }
+  @media (min-width: 40rem) { .probs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .probs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .prob { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s5); border-top: 3px solid var(--navy); background: var(--paper); text-decoration: none; color: inherit; border-radius: 0 0 8px 8px; }
+  .prob h3 { font-size: 1.15rem; margin: 0; }
+  .prob p { color: var(--ink-2); font-size: 0.94rem; margin: 0; flex: 1; }
+  .prob-fix { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--teal-dark); }
+  .prob:hover { border-top-color: var(--teal); }
+  .prob:hover h3 { color: var(--teal-dark); }
 
-  .cat-grid { display: grid; border-top: 1px solid var(--rule); }
-  @media (min-width: 56rem) { .cat-grid { grid-template-columns: 1fr 1fr; column-gap: var(--s7); } }
-  .cat { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s4); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; align-items: start; }
-  .cat-icon { width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid var(--rule-strong); color: var(--navy); }
-  .cat h3 { margin-bottom: 0.25rem; }
-  .cat p { margin: 0 0 var(--s2); color: var(--ink-2); }
-  .cat-list { font-size: 0.82rem; color: var(--ink-3); }
-  .cat-arrow { color: var(--teal); font-size: 1.3rem; transition: transform .15s; }
-  .cat:hover h3 { color: var(--teal-dark); }
-  .cat:hover .cat-arrow { transform: translateX(4px); }
-  .cat:hover .cat-icon { border-color: var(--teal); color: var(--teal); }
+  .more-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-top: var(--s6); font-size: 0.92rem; }
+  .more-tools > span { font-weight: 700; color: var(--ink-3); }
+  .more-tools ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+  .more-tools li { margin: 0; }
+  .more-tools a { font-weight: 600; }
 
-  .split { display: grid; gap: var(--s6); }
-  @media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.1fr; gap: var(--s8); } }
-  .benefits { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
-  .benefits li { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); margin: 0; color: var(--ink-2); }
-  .benefits strong { color: var(--navy); font-family: var(--font-display); }
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s6); }
+  @media (min-width: 56rem) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); } }
+  .flow-step { margin: 0; }
+  .flow-step h3 { color: var(--white); font-size: 1.15rem; margin: var(--s4) 0 var(--s2); }
+  .flow-step p { color: #c7d3de; font-size: 0.94rem; margin: 0; }
+  .flow-vis { height: 9rem; border-radius: 8px; padding: var(--s4); display: grid; align-content: center; gap: 0.45rem; }
+  .flow-vis--sheet { background: #fff; font-family: 'Calibri', Arial, sans-serif; }
+  .fs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; }
+  .fs-row i { height: 1.1rem; background: #eef0f2; font-style: normal; font-size: 0.7rem; display: flex; align-items: center; padding-left: 4px; }
+  .fs-row i.err { color: #c00; font-weight: 700; background: #fff3f3; }
+  .fs-row i.hl { background: #fff2a8; }
+  .fs-tabs { display: flex; gap: 2px; margin-top: 0.3rem; }
+  .fs-tabs b { font-size: 0.62rem; background: #e7e7e7; padding: 0.1rem 0.4rem; color: #444; }
+  .flow-vis--rules { background: #1d3550; border: 1px solid #3b5470; }
+  .flow-vis--rules span { display: flex; justify-content: space-between; color: #c7d3de; font-size: 0.86rem; padding: 0.4rem 0.6rem; background: rgba(255,255,255,0.05); border-radius: 4px; }
+  .flow-vis--rules b { color: #5fd0c5; font-variant-numeric: tabular-nums; }
+  .flow-vis--tool { background: var(--white); }
+  .ft-bar { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; color: var(--ink-3); }
+  .ft-bar i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--teal); }
+  .ft-out { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--navy); }
+  .ft-bars { display: flex; align-items: flex-end; gap: 4px; height: 2rem; }
+  .ft-bars i { flex: 1; background: var(--teal); border-radius: 2px 2px 0 0; }
+  .ft-bars i:nth-child(1) { height: 40%; } .ft-bars i:nth-child(2) { height: 65%; } .ft-bars i:nth-child(3) { height: 55%; } .ft-bars i:nth-child(4) { height: 90%; }
+  .bespoke-foot { display: grid; gap: var(--s5); margin-top: var(--s7); padding-top: var(--s6); border-top: 1px solid #2f4a66; align-items: center; }
+  @media (min-width: 56rem) { .bespoke-foot { grid-template-columns: 1fr auto; } }
+  .bf-k { color: #8fa3b6; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--s2); }
+  .bf-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+  .bf-list li { margin: 0; }
+  .bf-list a { color: var(--white); font-weight: 600; }
+  .bf-list a:hover { color: #5fd0c5; }
+  .bespoke-exp { color: #8fa3b6; font-size: 0.88rem; margin: var(--s5) 0 0; }
 
-  .steps { list-style: none; padding: 0; margin: var(--s6) 0; display: grid; gap: 0; counter-reset: s; border-top: 2px solid var(--navy); }
-  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
-  .steps li { margin: 0; padding: var(--s5) var(--s5) var(--s5) 0; position: relative; }
-  .step-n { font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--teal-dark); display: block; margin-bottom: var(--s2); }
-  .step-n::before { content: '0'; }
-  .steps h3 { font-size: 1.15rem; margin-bottom: var(--s2); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s5); }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .steps li { margin: 0; padding-top: var(--s4); border-top: 2px solid var(--navy); }
+  .step-n { font-family: var(--font-display); font-weight: 800; color: var(--teal-dark); font-size: 0.9rem; }
+  .steps h3 { font-size: 1.15rem; margin: var(--s2) 0; }
   .steps p { font-size: 0.94rem; color: var(--ink-2); margin: 0; }
 
-  .price-table { border-top: 2px solid var(--navy); }
-  .price-row { display: grid; gap: var(--s2) var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  @media (min-width: 48rem) { .price-row { grid-template-columns: 17rem 1fr 8rem; } .price-from { text-align: right; } }
+  .price-wrap { display: grid; gap: var(--s7); align-items: start; }
+  @media (min-width: 62rem) { .price-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+  .price-wrap :global(.sh) { margin-bottom: var(--s5); }
+  .cta-card { background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--teal); border-radius: 8px; padding: var(--s5) var(--s6); }
+  .cta-card h3 { font-size: var(--step-2); }
+  .cta-card p { color: var(--ink-2); }
+  .price-table { border-top: 2px solid var(--navy); background: var(--white); border-radius: 0 0 8px 8px; }
+  .price-row { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--s5); border-bottom: 1px solid var(--rule); align-items: baseline; }
   .price-name { font-family: var(--font-display); font-weight: 700; color: var(--navy); }
-  .price-detail { color: var(--ink-2); font-size: 0.94rem; }
-  .price-from { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--navy); white-space: nowrap; }
+  .price-from { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--navy); white-space: nowrap; }
   .price-from small { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
   .price-foot { font-size: 0.88rem; color: var(--ink-2); margin-top: var(--s4); }
-
-  .sol-grid > * { padding: var(--s6); }
-  .sol-card { display: flex; flex-direction: column; gap: var(--s2); text-decoration: none; color: inherit; min-height: 13rem; }
-  .sol-card h3 { font-size: var(--step-2); margin: 0; }
-  .sol-card p { color: var(--ink-2); margin: 0; flex: 1; }
-  .sol-card-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }
-  .sol-card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding-top: var(--s3); border-top: 1px dashed var(--rule); }
-  .sol-card-foot .num { font-family: var(--font-display); font-weight: 800; color: var(--navy); }
-  .sol-card:hover h3 { color: var(--teal-dark); }
-  .sol-card:hover { background: #fbfcfd; }
-  .free-strip { display: grid; gap: var(--s5); }
-  @media (min-width: 56rem) { .free-strip { grid-template-columns: 1fr 1.3fr; align-items: center; } }
-  .free-strip p { color: var(--ink-2); }
-  .free-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); border-top: 1px solid var(--rule); }
-  .free-list li { margin: 0; border-bottom: 1px solid var(--rule); }
-  .free-list a { display: block; padding: var(--s3) var(--s2); text-decoration: none; font-weight: 600; color: var(--navy); font-size: 0.94rem; }
-  .free-list a:hover { color: var(--teal-dark); background: var(--white); }
-  .insight { text-decoration: none; color: inherit; display: block; }
-  .insight:hover h3 { color: var(--teal-dark); }
-  .insight-topic { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }
-  .insight h3 { margin: var(--s2) 0; font-size: 1.12rem; }
-  .insight p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
 </style>

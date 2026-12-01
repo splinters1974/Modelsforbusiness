@@ -1,0 +1,30 @@
+---
+/**
+ * Standard section opening: eyebrow, headline, one-line explanation, and an
+ * optional next action. Used on every page so sections read the same way.
+ */
+interface Props { eyebrow?: string; title: string; lede?: string; action?: { label: string; href: string }; center?: boolean; dark?: boolean; id?: string }
+const { eyebrow, title, lede, action, center = false, dark = false, id } = Astro.props;
+---
+<header class:list={['sh', { 'sh--center': center, 'sh--dark': dark }]}>
+  <div class="sh-text">
+    {eyebrow && <p class="sh-eyebrow">{eyebrow}</p>}
+    <h2 id={id}>{title}</h2>
+    {lede && <p class="sh-lede">{lede}</p>}
+  </div>
+  {action && <a class="sh-action arrow-link" href={action.href}>{action.label}</a>}
+</header>
+<style>
+  .sh { display: grid; gap: var(--s4); margin-bottom: var(--s7); }
+  @media (min-width: 56rem) { .sh:not(.sh--center) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .sh-text { max-width: 44rem; }
+  .sh--center { text-align: center; justify-items: center; }
+  .sh--center .sh-text { margin-inline: auto; }
+  .sh-eyebrow { font-family: var(--font-display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: var(--s3); }
+  .sh h2 { margin-bottom: var(--s3); }
+  .sh-lede { font-size: var(--step-1); color: var(--ink-2); margin: 0; }
+  .sh-action { white-space: nowrap; }
+  .sh--dark h2 { color: var(--white); }
+  .sh--dark .sh-lede { color: #c7d3de; }
+  .sh--dark .sh-eyebrow { color: #5fd0c5; }
+</style>

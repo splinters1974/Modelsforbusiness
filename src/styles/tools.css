@@ -2,7 +2,7 @@
    Tool framework styles: layout, inputs, results, charts, print report.
    ========================================================================== */
 
-.tool { border: 1px solid var(--rule); background: var(--white); }
+.tool { border: 1px solid var(--rule); background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(20, 40, 63, 0.35); }
 .tool-bar {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3);
   padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); background: var(--paper);
@@ -187,7 +187,7 @@
 .weights-note.is-bad { color: var(--bad); font-weight: 600; }
 
 /* ---------- Homepage hero demo ---------- */
-.demo { background: var(--white); border: 1px solid var(--navy); box-shadow: 10px 10px 0 var(--navy); margin-right: 10px; }
+.demo { background: var(--white); border: 1px solid #c3cfd9; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(20, 40, 63, 0.45); }
 .demo-bar { display: flex; align-items: center; gap: var(--s3); background: var(--navy); color: var(--white); padding: 0.55rem 0.8rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; }
 .demo-dots { display: flex; gap: 5px; }
 .demo-dots i { width: 8px; height: 8px; border-radius: 50%; background: #3b5470; }
