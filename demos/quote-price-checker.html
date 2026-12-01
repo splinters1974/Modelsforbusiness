@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Quote Price Checker · Models for Business demo</title>
+<style>
+  :root { --navy:#14283f; --teal:#008f83; --teal-d:#00705f; --mint:#e9f6f2; --mint2:#cdeae2; --sand:#fbf3e3; --ink:#24313d; --ink2:#4e5d6a; --rule:#dfe5ea; --bad:#c44040; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:
+    radial-gradient(50% 60% at 90% 0%, var(--mint) 0%, transparent 70%), #f7f9fa; }
+  header { background:var(--navy); color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header b { font-size:1.05rem; } header span { font-size:.85rem; color:#b9c7d3; }
+  main { max-width:1040px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; color:var(--navy); font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem); margin:0 0 8px; }
+  .lede { color:var(--ink2); max-width:60ch; margin:0 0 28px; line-height:1.55; }
+  .grid { display:grid; gap:20px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1.15fr; } }
+  .card { background:#fff; border:1px solid var(--rule); border-radius:14px; padding:22px; box-shadow:0 18px 36px -28px rgba(20,40,63,.45); }
+  label { display:block; font-weight:600; font-size:.92rem; margin:14px 0 6px; }
+  .in { display:flex; align-items:center; border:1px solid #c9d3db; border-radius:8px; background:#fff; }
+  .in span { padding:0 10px; color:var(--ink2); }
+  input { flex:1; border:0; padding:11px 10px; font:inherit; font-size:1rem; text-align:right; background:transparent; min-width:0; }
+  input:focus { outline:none; } .in:focus-within { border-color:var(--teal); box-shadow:0 0 0 3px var(--mint2); }
+  .k { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-d); margin:0 0 6px; }
+  .big { font-size:2.4rem; font-weight:800; color:var(--navy); margin:0; font-variant-numeric:tabular-nums; }
+  .rows { list-style:none; padding:0; margin:18px 0 0; }
+  .rows li { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+  .rows li:last-child { border-bottom:0; } .rows b { color:var(--navy); }
+  .warn { margin-top:18px; background:var(--sand); border-left:4px solid #b7791f; border-radius:0 10px 10px 0; padding:14px 16px; font-size:.95rem; line-height:1.5; }
+  .warn b { color:#85570a; }
+  .note { font-size:.8rem; color:var(--ink2); margin-top:22px; }
+  a { color:var(--teal-d); }
+</style>
+</head>
+<body>
+<header><b>Models for Business</b><span>Example project · Quote Price Checker</span></header>
+<main>
+  <h1>Quote Price Checker</h1>
+  <p class="lede">Enter your costs and the margin you want. The checker sets the right price and shows what you'd lose by adding the margin to cost instead.</p>
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off">
+      <label for="cost">Direct costs</label><div class="in"><span>£</span><input id="cost" inputmode="decimal" value="30000" /></div>
+      <label for="oh">Overheads (% of direct cost)</label><div class="in"><input id="oh" inputmode="decimal" value="12" /><span>%</span></div>
+      <label for="ct">Contingency (% of cost plus overheads)</label><div class="in"><input id="ct" inputmode="decimal" value="5" /><span>%</span></div>
+      <label for="m">Target gross margin</label><div class="in"><input id="m" inputmode="decimal" value="25" /><span>%</span></div>
+    </form>
+    <section class="card" aria-live="polite">
+      <p class="k">Price to quote</p>
+      <p class="big" id="price">£0</p>
+      <ul class="rows">
+        <li><span>Total cost</span><b id="tc"></b></li>
+        <li><span>Gross profit</span><b id="gp"></b></li>
+        <li><span>Margin achieved</span><b id="ma"></b></li>
+      </ul>
+      <div class="warn" id="warn"></div>
+    </section>
+  </div>
+  <p class="note">An example project from Models for Business. Everything runs in your browser and nothing is stored. Results are estimates, not financial advice. <a href="https://modelsforbusiness.co.uk/business-tools/sales-commercial/project-pricing-calculator/">See the full free calculator</a>.</p>
+</main>
+<script>
+  const fmt = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+  const v = (id) => { const x = parseFloat(String(document.getElementById(id).value).replace(/[£,%\s]/g, '')); return isFinite(x) ? x : 0; };
+  function run() {
+    const cost = v('cost'), oh = v('oh') / 100, ct = v('ct') / 100, m = v('m') / 100;
+    const total = (cost * (1 + oh)) * (1 + ct);
+    const out = (id, t) => (document.getElementById(id).textContent = t);
+    if (m >= 1 || m < 0) { out('price', '–'); out('warn', 'Margin must be between 0% and 99%.'); return; }
+    const price = total / (1 - m), gp = price - total;
+    const wrong = total * (1 + m), wrongM = wrong > 0 ? (wrong - total) / wrong : 0;
+    out('price', fmt(price)); out('tc', fmt(total)); out('gp', fmt(gp)); out('ma', (price > 0 ? (gp / price) * 100 : 0).toFixed(1) + '%');
+    document.getElementById('warn').innerHTML = m > 0
+      ? `<b>Adding ${(m * 100).toFixed(0)}% to cost</b> would quote ${fmt(wrong)}, a ${(wrongM * 100).toFixed(1)}% margin. That leaves <b>${fmt(price - wrong)}</b> on the table on this job.`
+      : 'Set a target margin to see the comparison.';
+  }
+  document.getElementById('f').addEventListener('input', run); run();
+</script>
+</body>
+</html>
