@@ -39,10 +39,20 @@ docs/              decisions, architecture notes, how to add a tool
 
 ## Deployment
 
-Netlify builds from the repository using `netlify.toml` (`npm run build`, publish `dist`).
-Security headers are set there; the Content Security Policy is generated per page by Astro.
-The enquiry form uses Netlify Forms: enable form notifications to the enquiries mailbox in the
-Netlify dashboard after the first deploy.
+**Current: GitHub Pages preview.** `.github/workflows/deploy-pages.yml` runs the tests, builds the
+site and publishes it on every push to `main`, at https://splinters1974.github.io/Modelsforbusiness/.
+In the repo, Settings > Pages > Source must be **GitHub Actions** (not "Deploy from a branch").
+
+The preview build sets `BASE_PATH=/Modelsforbusiness` so links work under the sub-path, and
+`NOINDEX=true` so search engines don't index the preview. Links written in `.astro` and Markdown are
+prefixed automatically after the build; links built in TypeScript must use `withBase()` from
+`src/lib/paths.ts`.
+
+Limits of GitHub Pages: the enquiry form (Netlify Forms) does not work, and the security headers in
+`netlify.toml` are not applied (the per-page Content Security Policy still is).
+
+**Later: Netlify on modelsforbusiness.co.uk.** Netlify builds with `netlify.toml` and the defaults
+(base `/`, live domain, indexable). Enable form notifications to the enquiries mailbox after the first deploy.
 
 ## Updating statutory rates
 
