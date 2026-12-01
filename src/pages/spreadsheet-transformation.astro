@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import SpreadsheetCompare from '../components/SpreadsheetCompare.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const benefits = [
+  ['Simpler to use', 'Clear inputs and outputs. People who never open the formula bar can use it safely.'],
+  ['One calculation method', 'Everyone gets the same answer from the same inputs, every time.'],
+  ['Less manual administration', 'No copying data between tabs or rebuilding charts each month.'],
+  ['Better presentation', 'Charts and summaries designed for the person reading them.'],
+  ['Controlled inputs', 'Validation stops impossible values before they reach the calculation.'],
+  ['Better reporting', 'Print-ready reports and CSV exports in a consistent format.'],
+  ['No accidental changes', 'The calculation logic cannot be overwritten by a stray keystroke.'],
+  ['Any device', 'Works in a browser on desktop, tablet and phone.'],
+  ['Optional access controls', 'Restrict who can see or use the tool, where that is needed.'],
+  ['Easy to distribute', 'Share a link instead of emailing a file and hoping people use the latest version.'],
+];
+const examples = [
+  ['Commission spreadsheet', 'Commission calculator', 'Plan rules, thresholds and accelerators applied consistently, with a statement per salesperson.', '/business-tools/sales-commercial/sales-commission-calculator/'],
+  ['Monthly reporting workbook', 'Interactive dashboard', 'Targets, actuals and forecast on one page, updated as soon as figures are entered.', '/business-tools/business-performance/revenue-performance-dashboard/'],
+  ['Pricing spreadsheet', 'Customer quotation tool', 'Cost build-up and margin rules behind a simple quote screen.', '/business-tools/sales-commercial/project-pricing-calculator/'],
+  ['Financial model', 'Investment modeller', 'NPV, IRR and payback with sensitivity analysis and a printable report.', '/business-tools/finance-investment/business-investment-calculator/'],
+  ['Project approval spreadsheet', 'Governance application', 'Risk scoring, margin thresholds and approval routes with a sign-off record.', null],
+];
+---
+<Base
+  title="Convert Excel Spreadsheets into Web Applications"
+  description="We turn critical Excel spreadsheets into clear, protected, browser-based business tools: consistent calculations, controlled inputs and better reporting. UK service."
+  breadcrumbs={[{ label: 'Spreadsheet Transformation' }]}
+>
+  <PageHero eyebrow="Spreadsheet transformation" title="Turn complex spreadsheets into simple business tools" lede="Many businesses depend on spreadsheets for critical processes. Over time they become complicated, hard to maintain and easy to break. We rebuild them as clear, protected browser applications, with the logic written down and tested.">
+    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=spreadsheet">Transform Your Spreadsheet</a><a class="btn btn--secondary" href="#examples">See examples</a></div>
+  </PageHero>
+
+  <section class="section section--navy">
+    <div class="wrap"><SpreadsheetCompare /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Eyebrow idx="01" label="Benefits" />
+      <h2>What changes when a spreadsheet becomes a tool</h2>
+      <div class="ruled ruled--2 mt-6">
+        {benefits.map(([t, d]) => <div class="ben"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="examples">
+    <div class="wrap">
+      <Eyebrow idx="02" label="Example transformations" />
+      <h2>Five common transformations</h2>
+      <p class="note mt-5">These are illustrative demonstrations, not completed customer projects.</p>
+      <div class="ex-list">
+        {examples.map(([from, to, d, href]) => (
+          <div class="ex">
+            <span class="ex-from">{from}</span>
+            <span class="ex-arrow" aria-hidden="true">→</span>
+            <span class="ex-to">{to}</span>
+            <p>{d} {href && <a href={href}>Try the demonstration</a>}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="03" label="An honest view" />
+        <h2>When Excel is still the right answer</h2>
+      </div>
+      <div class="prose">
+        <p>A browser application is not automatically better than a spreadsheet. If the logic changes every week, if one capable person uses it, or if the stakes are low, Excel is often the right tool, and we will tell you so.</p>
+        <p>Sometimes the best fix is simply better spreadsheet discipline: a single inputs tab, locked formulas, version control and a written method. We can help with that too.</p>
+        <p>Transformation makes sense when a spreadsheet has become critical, is shared with people who didn't build it, or costs real time to maintain. <a href="/insights/when-to-replace-a-spreadsheet/">Six signs a spreadsheet has outgrown itself</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper section--tight">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="04" label="Your files" />
+        <h2>How we handle your spreadsheet</h2>
+      </div>
+      <div class="prose">
+        <p>We don't ask you to upload files through this website. Start by describing the spreadsheet and what it does. If we need to see it, we arrange a secure transfer and agree in writing how it will be stored, who can access it and when it will be deleted.</p>
+        <p>Rebuilding usually uncovers at least one rule that isn't quite right. We document every calculation and agree any corrections with you before the new tool goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Have a spreadsheet that's become a risk?" text="Tell us what it does, who uses it and what goes wrong. We'll tell you honestly whether it's worth transforming." primary={{ label: 'Transform Your Spreadsheet', href: '/contact/?type=spreadsheet' }} secondary={{ label: 'See pricing', href: '/pricing/' }} />
+</Base>
+<style>
+  .ben h3 { font-size: 1.05rem; margin-bottom: var(--s2); }
+  .ben p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+  .ex-list { border-top: 2px solid var(--navy); margin-top: var(--s5); }
+  .ex { display: grid; gap: var(--s2) var(--s4); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  @media (min-width: 56rem) { .ex { grid-template-columns: 14rem 2rem 14rem 1fr; } }
+  .ex-from { color: var(--ink-2); font-weight: 600; }
+  .ex-to { font-family: var(--font-display); font-weight: 800; color: var(--navy); }
+  .ex-arrow { color: var(--teal); }
+  .ex p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+  .split2 { display: grid; gap: var(--s6); }
+  @media (min-width: 60rem) { .split2 { grid-template-columns: 1fr 1.2fr; gap: var(--s8); } }
+</style>

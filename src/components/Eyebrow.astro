@@ -1,0 +1,5 @@
+---
+interface Props { idx?: string; label: string }
+const { idx, label } = Astro.props;
+---
+<p class="eyebrow">{idx && <span class="idx">{idx}</span>}<span>{label}</span></p>

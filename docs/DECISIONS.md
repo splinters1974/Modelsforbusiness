@@ -1,0 +1,176 @@
+# Stage 1: proposition, design direction and decisions for approval
+
+This answers the ten items in section 52 of the brief. Stage 1 has been built on the
+`stage-1-foundation` branch so the direction can be judged on a working site rather
+than on paper. Nothing is deployed to production until the decisions in section 10 are made.
+
+---
+
+## 1. The business proposition
+
+Models for Business sells **commercial judgement packaged as software**. The customer is
+not buying a calculator; they are buying a decision they can trust (a price that protects
+margin, a commission plan that pays for the right behaviour, a forecast that separates
+won from hoped-for).
+
+Three revenue streams, in order of how soon they can pay:
+
+| Stream | Role | Realistic timing |
+|---|---|---|
+| Bespoke development (from £295 to £2,500+) | Core income in year one | First projects within months, if enquiries come |
+| Hosting and support (£19 to £99/month) | Recurring base built project by project | Grows slowly with each client |
+| Premium tools and subscriptions | Longer-term upside | Not before the free tools show real usage |
+
+The free tools are the marketing engine: they earn search traffic, prove quality, and
+create "customise this" conversations.
+
+## 2. Competitive positioning
+
+The space between Excel, off-the-shelf software and agency development is real. The fair
+version of the brief's comparison table is on the site in prose (spreadsheet transformation
+page) rather than as a table, because a table that scores yourself "Yes" on everything reads
+as marketing. Honest observations:
+
+- **Free calculator sites** (generic calculator portals, accounting software vendors' tools, banks)
+  will outrank a new site on head terms like "break-even calculator" for a long time.
+  Our angle is UK-specific, commercially framed tools with real explanation, aimed at long-tail
+  and intent-rich searches ("price project from target margin", "commission accelerator calculator").
+- **No-code builders** (calculator widget platforms, spreadsheet-to-app tools) are the real
+  substitute for small bespoke jobs. Our defence is the commercial input, not the build.
+- **Freelance developers** can build the same thing. The differentiator is that we know which
+  numbers matter. That must come through in every proposal, not just the website.
+
+## 3. Visual identity (built)
+
+- **Direction:** "commercial ledger". Light, ruled hairlines instead of floating cards, square
+  corners (3px), tabular numerals, section index labels (01, 02...). It should feel like a
+  well-made management report, not a SaaS landing page.
+- **Type:** Manrope (headings, numbers) and IBM Plex Sans (body), self-hosted, no Google Fonts call.
+- **Colour:** the brief's palette as given. Red, amber and green are used only for data meaning,
+  and RAG status always carries words ("On track", "At risk", "Off track").
+- **Logo:** a circle (whole business) containing three ascending bars (performance) joined by a
+  teal trend line with nodes (connected data, decisions). Files in `public/brand/`: SVG mark and
+  wordmark (normal, reversed, mono) and transparent PNGs at 32, 180, 192, 512 and 1024px.
+  **The wordmark SVG uses live text**; have it outlined in a design tool before print use.
+
+## 4. Three homepage concepts
+
+**A. "Working product" (built).** The hero is a live quotation tool that shows the margin vs
+mark-up error in pounds. Proves capability in the first five seconds and is genuinely useful.
+
+**B. "Problem-led".** Hero is a single question ("What's the spreadsheet you're worried
+about?") with five problem tiles that route to the right tool or service. Stronger for
+Journey B (business problem, no idea of solution); weaker proof.
+
+**C. "Before and after".** The spreadsheet transformation comparison becomes the hero. Most
+distinctive and aimed squarely at the strongest commercial proposition, but narrows the
+first impression to one service.
+
+Recommendation: keep **A**. If spreadsheet transformation turns out to drive most enquiries,
+test **C** as the hero later. The before/after block is already a reusable component.
+
+## 5. Sitemap (as built)
+
+```
+/                                   Home (all 11 sections)
+/business-tools/                    Searchable, filterable library + "Find the right tool"
+/business-tools/{category}/         Only categories with live tools are published (4 of 8)
+/business-tools/{category}/{tool}/  10 tool pages
+/bespoke-solutions/
+/spreadsheet-transformation/
+/pricing/                           Includes the project cost estimator (brief s.39)
+/how-it-works/
+/about/
+/insights/  /insights/{slug}/       3 articles
+/frequently-asked-questions/
+/contact/   /thank-you/
+/privacy-policy/ /terms-of-use/ /cookie-policy/ /accessibility/ /calculator-disclaimer/
+```
+
+**Change from the brief:** the procurement, energy, marketing and projects categories are
+**not published** until they contain a live tool. Empty category pages would be thin content
+and contradict "no unfinished functionality". They appear automatically once a tool is added.
+
+## 6. Technical architecture
+
+- **Astro 5 + TypeScript**, static output. Every page is plain HTML; tools hydrate as islands.
+- **Preact** rather than React for the interactive parts: same component model, about a tenth
+  of the size, which matters for page speed on 10+ tool pages.
+- **No charting library.** Charts are small SVG components written for this site (bar, stacked
+  bar, line, waterfall, bullet, tornado). Reason: consistent styling, accessible data tables
+  on every chart, no large dependency, and they print crisply.
+- **All calculations run in the browser.** Nothing is sent or stored. Sensitive values never
+  go into URLs or analytics.
+- **Content Security Policy:** hash-based, generated by Astro on every page. No inline style
+  attributes are used anywhere (charts draw with SVG geometry instead), so the policy can stay strict.
+- **Netlify** hosting, forms via Netlify Forms (no backend), security headers in `netlify.toml`.
+- **No database, no accounts, no payments** at launch, as the brief instructs.
+
+## 7. Reusable application framework
+
+Every tool is built from the same parts, in `src/components/ui/`:
+
+- `NumberField`: currency, percentage, integer and decimal input that never fights the
+  user while typing, formats on blur, distinguishes blank from zero, validates min/max.
+- `ToolLayout` / `Toolbar`: inputs left, results right, stacked on mobile; Reset, Export CSV,
+  Print/PDF, and the "runs in your browser" notice.
+- `Stat`, `RagPill`, `Explain`, `Panel`: consistent results presentation.
+- Charts: every chart has a title, legend, tooltip and a "View data" table.
+- `PrintSummary`: each tool supplies one list of report rows which drives the CSV export
+  and the A4 printed report, so the two always match.
+- Calculations live separately in `src/lib/calc/` as pure functions with unit tests.
+
+Adding a tool: see `docs/ADDING-A-TOOL.md`. White-labelling later means swapping the
+brand tokens in `global.css` and the logo component; the tools themselves don't change.
+
+## 8. Prioritised roadmap
+
+| Stage | Contents | Gate to proceed |
+|---|---|---|
+| **1 (this branch)** | Site, design system, 10 tools, estimator, tool finder, 3 articles, legal drafts | Your approval of direction and the decisions below |
+| 2: Launch | Legal review, analytics, Search Console, real contact mailbox, Netlify production, keyword research to re-prioritise tool content | Pages reviewed, rates verified |
+| 3: Prove demand | 4 to 6 more articles, Business Efficiency Calculator (s.40), Employee Bonus and Pricing/Discount tools, first case study once a real client agrees | Measurable search impressions and first enquiries |
+| 4: First flagship | Commission and Incentive Designer or Project Pricing and Profitability Tool, chosen by usage data | 3 paying customers (s.51) |
+| 5: Platform | Accounts, saved models, Supabase, Stripe, white-label config | Customers asking to save and share work, and a defined subscription offer |
+
+## 9. Material risks and omissions
+
+1. **The main brief was cut off.** It ends mid-way through section 24 ("Secure...") and the
+   supplement starts at section 36, so sections 24 (remainder) to 35 were never provided. If those
+   contain requirements, they are not in this build.
+2. **Employment conflict.** You are currently a full-time director elsewhere. Check your employment
+   contract for outside-business, conflict-of-interest and IP clauses before launch, and keep all tools
+   independent of any employer's methods, data and branding (energy tools especially).
+3. **Pricing economics.** £295 for a "simple calculator" is under £50/hour once scoping, calls,
+   revisions and testing are counted. It works as a door-opener, not as a business. Track real hours
+   on the first five jobs before committing to the published prices.
+4. **SEO expectations.** Head terms are owned by large sites. Expect months, not weeks, and expect
+   long-tail UK terms to deliver first. The target terms in the brief have not been checked against real
+   search volume data; that needs a keyword tool.
+5. **Legal pages are drafts** with placeholders (entity, address, ICO registration, retention period).
+   You will need to pay the ICO data protection fee if you process enquiry data.
+6. **Support plan inclusions** are proposals. Response times, notice periods and what "maintenance"
+   covers must be written into an agreement before anyone pays.
+7. **Netlify Forms** has usage limits on the free plan (check the current allowance) and processes data in the US.
+   Fine for launch; review if volumes grow.
+8. **Statutory rates** (employer NI, pensions) need checking every April and after each Budget.
+   They are in one versioned file, `src/lib/rates/uk.ts`, with sources.
+9. **Accessibility** has been built in (labels, data tables for charts, keyboard use, no colour-only
+   meaning) but not independently audited.
+10. **Testing:** calculations have unit tests. Browser (end-to-end) tests are not yet in the repo; they
+    were run manually for this stage and should be automated in stage 2.
+
+## 10. Decisions needed from you
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Approve the visual direction and logo concept | Approve, then have the wordmark outlined |
+| 2 | Legal entity, address, company number, VAT status | Needed for legal pages and invoices |
+| 3 | Confirm published prices after the risk in 9.3 | Keep, but label as "from" and review after 5 jobs |
+| 4 | Define support plan inclusions and response targets | Write a one-page service schedule |
+| 5 | Analytics | Plausible or Fathom (cookieless, UK GDPR-friendly, no banner) |
+| 6 | Approve the cost estimator weights (`src/lib/calc/estimate.ts`) | Adjust after first real quotes |
+| 7 | Publish only categories with live tools | Yes (as built) |
+| 8 | Contact mailbox `enquiries@modelsforbusiness.co.uk` and Netlify form notifications | Set up before launch |
+| 9 | Merge `stage-1-foundation` into `main` (triggers Netlify deploy if connected) | Only after 2, 5 and 8 |
+| 10 | Provide brief sections 24 to 35 if they exist | Needed before stage 2 scoping |

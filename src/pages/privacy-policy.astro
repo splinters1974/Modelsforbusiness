@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Privacy Policy" description="How Models for Business collects, uses and protects personal information." updated="30 November 2026">
+  <p>This policy explains how {site.name} ("we", "us") handles personal information when you use {site.url.replace('https://', '')}.</p>
+  <h2>Who we are</h2>
+  <p>The data controller is [legal entity name], [registered address], [company number]. ICO registration number: [number]. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Our free tools</h2>
+  <p>Our calculators, models and dashboards run entirely in your web browser. <strong>The figures you enter are not sent to us, not stored by us and not recorded in analytics.</strong> They are lost when you close or refresh the page, unless you export them yourself. Files you import into a tool (for example a pipeline CSV) are read by your browser and never uploaded.</p>
+  <h2>Enquiries</h2>
+  <p>When you submit our enquiry form we collect the details you provide: name, company, email address, optional telephone number, sector and your description of your requirement. We use this to respond to your enquiry and, if you go ahead, to prepare a proposal. Our lawful basis is legitimate interests in responding to business enquiries, or steps prior to entering a contract.</p>
+  <p>If you tick the separate marketing box, we will also send occasional emails about new tools and articles, based on your consent. You can withdraw consent at any time by replying to any email or contacting us.</p>
+  <p>Enquiry forms are processed by our hosting provider, Netlify, Inc., which may process data in the United States under appropriate safeguards. [Confirm transfer mechanism.]</p>
+  <h2>How long we keep information</h2>
+  <p>Enquiries that do not lead to work are deleted after [24 months]. Client records are kept for the period required for legal and accounting purposes.</p>
+  <h2>Analytics and cookies</h2>
+  <p>We do not currently use analytics or advertising cookies. See our <a href="/cookie-policy/">cookie policy</a>.</p>
+  <h2>Your rights</h2>
+  <p>Under UK GDPR you can ask to access, correct or delete your personal information, object to processing, or withdraw consent. Contact us at {site.email}. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+</Legal>

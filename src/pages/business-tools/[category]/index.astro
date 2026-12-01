@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Eyebrow from '../../../components/Eyebrow.astro';
+import ToolCard from '../../../components/ToolCard.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { liveCategories, toolsIn, type Category } from '../../../data/catalogue';
+
+export function getStaticPaths() {
+  return liveCategories.map((c) => ({ params: { category: c.id }, props: { category: c } }));
+}
+const { category } = Astro.props as { category: Category };
+const tools = toolsIn(category.id);
+---
+<Base
+  title={`${category.name} tools`}
+  description={`${category.description} Free online tools for UK businesses, no sign-up.`}
+  breadcrumbs={[{ label: 'Business Tools', href: '/business-tools/' }, { label: category.name }]}
+>
+  <section class="section section--tight pt-4">
+    <div class="wrap">
+      <Eyebrow label="Business tools" />
+      <h1>{category.name} tools</h1>
+      <p class="lede">{category.description}</p>
+    </div>
+  </section>
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <div class="grid grid--3">{tools.map((t) => <ToolCard tool={t} headingLevel="h2" />)}</div>
+    </div>
+  </section>
+  <CtaBand heading="Want one built around your business?" text="Any of these tools can be adapted to your rules, your data and your branding, or we can build something new." primary={{ label: 'Discuss Your Requirements', href: `/contact/?type=${category.id}` }} secondary={{ label: 'All business tools', href: '/business-tools/' }} />
+</Base>

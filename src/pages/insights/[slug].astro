@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { liveTools, toolUrl } from '../../data/catalogue';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const tool = post.data.relatedTool ? liveTools.find((t) => t.slug === post.data.relatedTool) : undefined;
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: post.data.title }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }]}
+>
+  <article class="section section--tight">
+    <div class="wrap--narrow">
+      <p class="eyebrow"><span>{post.data.topic}</span></p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <p class="meta">Published {date}</p>
+      <div class="prose article"><Content /></div>
+      {tool && (
+        <aside class="try">
+          <p class="try-k">Try it with your own figures</p>
+          <a href={toolUrl(tool)} class="try-t">{tool.name} →</a>
+          <p>{tool.summary}</p>
+        </aside>
+      )}
+    </div>
+  </article>
+  <CtaBand />
+</Base>
+<style>
+  .meta { font-size: 0.85rem; color: var(--ink-3); border-bottom: 1px solid var(--rule); padding-bottom: var(--s5); margin-bottom: var(--s6); }
+  .article :global(table) { font-variant-numeric: tabular-nums; }
+  .try { margin-top: var(--s7); border: 1px solid var(--rule); border-left: 4px solid var(--teal); padding: var(--s5); }
+  .try-k { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-bottom: var(--s2); }
+  .try-t { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+  .try p:last-child { margin: var(--s2) 0 0; color: var(--ink-2); }
+</style>

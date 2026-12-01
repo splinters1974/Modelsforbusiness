@@ -1,0 +1,44 @@
+---
+import { categoryById, toolUrl, type Tool } from '../data/catalogue';
+interface Props { tool: Tool; headingLevel?: 'h2' | 'h3' | 'h4' }
+const { tool, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const cat = categoryById(tool.category);
+// Small, honest previews of the output type rather than decorative art.
+const previews: Record<Tool['type'], string> = {
+  Calculator: `<rect x="8" y="10" width="54" height="8" fill="#C9D3DC"/><rect x="8" y="24" width="38" height="8" fill="#C9D3DC"/><rect x="8" y="38" width="46" height="8" fill="#C9D3DC"/><rect x="74" y="10" width="78" height="36" fill="#14283F"/><rect x="82" y="20" width="44" height="7" fill="#fff" opacity=".9"/><rect x="82" y="32" width="28" height="4" fill="#3FC1B5"/>`,
+  Model: `<polyline points="8,44 30,38 52,40 74,28 96,24 118,14 150,8" fill="none" stroke="#008F83" stroke-width="2.5"/><polyline points="8,46 30,44 52,42 74,40 96,36 118,34 150,30" fill="none" stroke="#14283F" stroke-width="2" stroke-dasharray="4 3"/><line x1="8" x2="150" y1="50" y2="50" stroke="#B7C2CD"/>`,
+  Dashboard: `<rect x="10" y="26" width="16" height="24" fill="#24834A"/><rect x="34" y="18" width="16" height="32" fill="#24834A"/><rect x="58" y="22" width="16" height="28" fill="#D99A24"/><rect x="82" y="30" width="16" height="20" fill="#C9D3DC"/><line x1="6" x2="102" y1="20" y2="20" stroke="#14283F" stroke-dasharray="3 3"/><rect x="112" y="10" width="40" height="40" fill="#14283F"/><rect x="118" y="18" width="24" height="6" fill="#fff"/><rect x="118" y="30" width="16" height="4" fill="#3FC1B5"/>`,
+  Planner: `${Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => `<rect x="${8 + c * 24}" y="${8 + r * 11}" width="21" height="8" fill="${c === 0 ? '#14283F' : r === 3 ? '#008F83' : '#DDE3E9'}"/>`).join('')).join('')}`,
+};
+---
+<article class="tool-card">
+  <a href={toolUrl(tool)} class="tool-card-link">
+    <div class="tool-card-preview" aria-hidden="true">
+      <svg viewBox="0 0 160 56" preserveAspectRatio="xMidYMid meet" set:html={previews[tool.type]} />
+    </div>
+    <div class="tool-card-body">
+      <div class="tool-card-meta">
+        <span class="tag tag--free">{tool.access === 'free' ? 'Free' : 'Premium'}</span>
+        <span class="tool-card-type">{tool.type}</span>
+      </div>
+      <H class="tool-card-title">{tool.name}</H>
+      <p>{tool.summary}</p>
+      <span class="tool-card-cat">{cat.name}</span>
+    </div>
+  </a>
+</article>
+<style>
+  .tool-card { background: var(--white); border: 1px solid var(--rule); height: 100%; transition: border-color .15s; }
+  .tool-card:hover { border-color: var(--navy); }
+  .tool-card-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+  .tool-card-preview { background: var(--paper); border-bottom: 1px solid var(--rule); padding: var(--s4) var(--s5); }
+  .tool-card-preview svg { width: 100%; height: 3.5rem; }
+  .tool-card-body { padding: var(--s4) var(--s5) var(--s5); display: flex; flex-direction: column; flex: 1; }
+  .tool-card-meta { display: flex; gap: var(--s2); align-items: center; margin-bottom: var(--s2); }
+  .tool-card-type { font-size: 0.76rem; color: var(--ink-3); font-weight: 600; }
+  .tool-card-title { font-size: 1.08rem; margin-bottom: var(--s2); }
+  .tool-card-link:hover .tool-card-title { color: var(--teal-dark); }
+  .tool-card p { font-size: 0.9rem; color: var(--ink-2); margin-bottom: var(--s3); flex: 1; }
+  .tool-card-cat { font-size: 0.78rem; color: var(--ink-3); }
+</style>

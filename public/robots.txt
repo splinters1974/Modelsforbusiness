@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+
+Sitemap: https://modelsforbusiness.co.uk/sitemap-index.xml
