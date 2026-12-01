@@ -2,6 +2,7 @@
 title: Understanding the true cost of employing someone in the UK
 description: Salary is only the start. A plain guide to employer National Insurance, pension, benefits and the hidden costs of a new hire, using 2026/27 rates.
 date: 2026-11-30
+answer: Expect the full cost of an employee to be roughly 15% to 30% more than their salary. Employer National Insurance and pension are the biggest extras, then benefits, recruitment and equipment. This guide uses 2026/27 rates.
 topic: People costs
 relatedTool: employee-cost-calculator
 ---

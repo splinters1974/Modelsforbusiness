@@ -21,7 +21,7 @@ export const primaryNav = [
   { label: 'Bespoke', href: '/bespoke-solutions/' },
   { label: 'Spreadsheets', href: '/spreadsheet-transformation/' },
   { label: 'Pricing', href: '/pricing/' },
-  { label: 'Insights', href: '/insights/' },
+  { label: 'Guides', href: '/guides/' },
   { label: 'About', href: '/about/' },
 ];
 
@@ -37,7 +37,7 @@ export const footerNav = {
   ],
   Company: [
     { label: 'About', href: '/about/' },
-    { label: 'Insights', href: '/insights/' },
+    { label: 'Guides', href: '/guides/' },
     { label: 'FAQs', href: '/frequently-asked-questions/' },
     { label: 'Contact', href: '/contact/' },
   ],

@@ -25,9 +25,15 @@
 
 ## Guides
 
-- [What is the difference between margin and mark-up?](https://modelsforbusiness.co.uk/insights/margin-vs-mark-up/)
-- [The true cost of employing someone in the UK](https://modelsforbusiness.co.uk/insights/true-cost-of-employing-someone/)
-- [When should a business replace an Excel spreadsheet?](https://modelsforbusiness.co.uk/insights/when-to-replace-a-spreadsheet/)
+- [What is the difference between margin and mark-up?](https://modelsforbusiness.co.uk/guides/margin-vs-mark-up/)
+- [The true cost of employing someone in the UK](https://modelsforbusiness.co.uk/guides/true-cost-of-employing-someone/)
+- [When should a business replace an Excel spreadsheet?](https://modelsforbusiness.co.uk/guides/when-to-replace-a-spreadsheet/)
+- [How to design a sales commission plan that works](https://modelsforbusiness.co.uk/guides/how-to-design-a-sales-commission-plan/)
+- [Should sales commission be paid on revenue or gross profit?](https://modelsforbusiness.co.uk/guides/commission-on-revenue-or-gross-profit/)
+- [How to price a project for a target margin](https://modelsforbusiness.co.uk/guides/how-to-price-a-project-for-a-target-margin/)
+- [What does a discount really cost your business?](https://modelsforbusiness.co.uk/guides/what-discounting-really-costs/)
+- [How much does a custom business calculator cost?](https://modelsforbusiness.co.uk/guides/how-much-does-a-custom-business-calculator-cost/)
+- [How to check a pricing spreadsheet before you trust it](https://modelsforbusiness.co.uk/guides/how-to-check-a-pricing-spreadsheet/)
 
 ## Contact
 

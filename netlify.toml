@@ -21,3 +21,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Insights was renamed to Guides in December 2026.
+[[redirects]]
+  from = "/insights/*"
+  to = "/guides/:splat"
+  status = 301
+  force = true

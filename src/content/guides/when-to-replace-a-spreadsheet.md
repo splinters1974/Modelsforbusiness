@@ -2,6 +2,11 @@
 title: When should a business replace an Excel spreadsheet?
 description: Spreadsheets are brilliant until they are critical. Six signs a spreadsheet has outgrown itself, and four reasons to keep it exactly as it is.
 date: 2026-11-30
+answer: Replace a spreadsheet when it has become critical to decisions about money, is used by people who didn't build it, or depends on one person who understands it. If only one capable person uses it, the logic changes often, or little rides on the answer, keep it as a spreadsheet.
+relatedService:
+  label: Spreadsheet transformation
+  href: /spreadsheet-transformation/
+  text: We rebuild business-critical spreadsheets as protected, tested web apps, from £1,950.
 topic: Spreadsheets
 ---
 
