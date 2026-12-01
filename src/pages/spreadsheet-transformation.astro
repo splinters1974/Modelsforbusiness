@@ -44,8 +44,32 @@ const examples = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ]}
 >
-  <PageHero eyebrow="Spreadsheet transformation" title="Your most important spreadsheets, rebuilt as tools the whole business can rely on" lede={`Most businesses have one: the workbook that prices the jobs, pays the commission or runs the forecast, which only one person really understands. We rebuild it as a simple web app with protected calculations, tested against your own figures and written up in plain English. Rebuilds start from ${fromPrice} plus VAT.`}>
+  <PageHero tone="slate" eyebrow="Spreadsheet transformation" title="Your most important spreadsheets, rebuilt as tools the whole business can rely on" lede={`Most businesses have one: the workbook that prices the jobs, pays the commission or runs the forecast, which only one person really understands. We rebuild it as a simple web app with protected calculations, tested against your own figures and written up in plain English. Rebuilds start from ${fromPrice} plus VAT.`}>
     <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=spreadsheet">Tell us about your spreadsheet</a><a class="btn btn--secondary" href="#examples">See examples</a></div>
+    <Fragment slot="aside">
+      <div class="ba" aria-hidden="true">
+        <div class="ba-sheet">
+          <p class="ph-k">Before: Pricing v7 FINAL (2).xlsx</p>
+          <div class="ba-grid">
+            <span>Labour</span><span>12,400</span><span class="ba-f">=B4*1.12</span>
+            <span>Materials</span><span>17,600</span><span class="ba-f ba-err">#REF!</span>
+            <span>Overheads</span><span>3,600</span><span class="ba-f">=SUM(B2:B3)</span>
+            <span>Price</span><span>44,100</span><span class="ba-f">=B6*1.25</span>
+          </div>
+        </div>
+        <div class="ba-arrow">↓</div>
+        <div class="ba-tool">
+          <p class="ph-k">After: Project pricing tool</p>
+          <ul class="ph-rows">
+            <li><span>Total cost</span><b>£35,280</b></li>
+            <li><span>Target margin</span><b>25%</b></li>
+            <li><span>Price to quote</span><b>£47,040</b></li>
+          </ul>
+          <p class="ph-note">Calculations protected and tested against worked examples</p>
+        </div>
+      </div>
+      <p class="ph-note">Illustration. Figures are made up.</p>
+    </Fragment>
   </PageHero>
 
   <section class="section section--navy">
@@ -134,4 +158,12 @@ const examples = [
   .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
   .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
   .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
+  .ba { display: grid; gap: var(--s2); }
+  .ba-sheet { background: #f7f8fa; border: 1px solid var(--rule); border-radius: 8px; padding: var(--s3); }
+  .ba-grid { display: grid; grid-template-columns: 1.1fr 0.9fr 1.1fr; font-size: 0.78rem; font-family: ui-monospace, Menlo, monospace; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .ba-grid span { padding: 0.3rem 0.45rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ba-f { color: var(--ink-3); }
+  .ba-err { color: var(--bad); font-weight: 700; background: #fbeeee !important; }
+  .ba-arrow { text-align: center; color: var(--tone-600); font-size: 1.3rem; line-height: 1; }
+  .ba-tool { border: 1px solid var(--tone-100); border-top: 4px solid var(--tone-600); border-radius: 8px; padding: var(--s3) var(--s4); }
 </style>

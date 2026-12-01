@@ -39,11 +39,18 @@ const groups: { title: string; items: [string, string][] }[] = [
   breadcrumbs={[{ label: 'FAQs' }]}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))) }]}
 >
-  <PageHero eyebrow="FAQs" title="Frequently asked questions" />
+  <PageHero tone="sky" eyebrow="FAQs" title="Frequently asked questions" lede="Straight answers about our free tools, custom work, prices, data and support. Can't find what you need? Just ask.">
+    <Fragment slot="aside">
+      <p class="ph-k">Jump to</p>
+      <ul class="ph-rows">
+        {groups.map((g) => <li><a href={`#${g.title.toLowerCase().replace(/\s+/g, '-')}`}><span>{g.title}</span></a><b>{g.items.length} questions</b></li>)}
+      </ul>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="wrap--narrow">
       {groups.map((g) => (
-        <div class="faq-group">
+        <div class="faq-group" id={g.title.toLowerCase().replace(/\s+/g, '-')}>
           <h2>{g.title}</h2>
           {g.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
         </div>
@@ -53,7 +60,7 @@ const groups: { title: string; items: [string, string][] }[] = [
   <CtaBand heading="Question not answered here?" text="Just ask. Every message gets a reply from someone who knows the answer." primary={{ label: 'Contact us', href: '/contact/' }} />
 </Base>
 <style>
-  .faq-group { margin-bottom: var(--s7); }
+  .faq-group { margin-bottom: var(--s7); scroll-margin-top: 5rem; }
   .faq-group h2 { font-size: var(--step-3); border-bottom: 2px solid var(--navy); padding-bottom: var(--s3); margin-bottom: 0; }
   details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
   summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: var(--s4); }

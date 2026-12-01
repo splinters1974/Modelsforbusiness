@@ -24,12 +24,21 @@ const steps = [
   description="An independent, fixed-price review of the spreadsheet behind your pricing, commission, forecast or investment decisions. £495, credited against any build."
   breadcrumbs={[{ label: 'Commercial Model Review' }]}
 >
-  <PageHero eyebrow="Commercial Model Review" title="Find out what your spreadsheet is really telling you" lede="The Commercial Model Review is a written, fixed-price check of the spreadsheet behind an important decision: pricing, commission, forecasts, budgets or investment cases. It's done by people who've run those processes day to day, so we look at whether the numbers make commercial sense as well as whether the formulas work.">
+  <PageHero tone="sand" eyebrow="Commercial Model Review" title="Find out what your spreadsheet is really telling you" lede="The Commercial Model Review is a written, fixed-price check of the spreadsheet behind an important decision: pricing, commission, forecasts, budgets or investment cases. It's done by people who've run those processes day to day, so we look at whether the numbers make commercial sense as well as whether the formulas work.">
     <div class="review-price">
       <span class="num">£495</span>
       <span>fixed fee, ex VAT. Credited in full against any build that starts within 60 days.</span>
     </div>
     <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=review">Book a review</a><a class="btn btn--secondary" href="#what-we-check">What we check</a></div>
+    <Fragment slot="aside">
+      <p class="ph-k">What a report looks like</p>
+      <ul class="rf">
+        <li><span class="rf-tag rf-tag--h">High</span><b>Margin added to cost</b><span class="rf-d">Every quote priced about 5 points below target margin.</span></li>
+        <li><span class="rf-tag rf-tag--m">Medium</span><b>Overhead rate typed into formulas</b><span class="rf-d">Found in 14 places, so a rate change gets missed.</span></li>
+        <li><span class="rf-tag rf-tag--l">Low</span><b>Three versions in circulation</b><span class="rf-d">No single file everyone trusts.</span></li>
+      </ul>
+      <p class="ph-note">Example findings. Each comes with its cost and how to fix it.</p>
+    </Fragment>
   </PageHero>
 
   <section class="section" id="what-we-check">
@@ -84,4 +93,11 @@ const steps = [
   .proc-n { font-family: var(--font-display); font-weight: 800; color: var(--teal-dark); }
   .proc h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
   .proc p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+  .rf { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
+  .rf li { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem var(--s3); align-items: start; padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); }
+  .rf li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .rf-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.45rem; border-radius: 4px; margin-top: 0.15rem; }
+  .rf-tag--h { background: #fbeeee; color: #9c3030; } .rf-tag--m { background: #fbf3e3; color: #85570a; } .rf-tag--l { background: #eef0f6; color: #455372; }
+  .rf b { font-size: 0.95rem; color: var(--navy); }
+  .rf span.rf-d { grid-column: 2; font-size: 0.85rem; color: var(--ink-2); }
 </style>
