@@ -46,7 +46,7 @@ const scene = scenes[tool.slug];
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: content.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
   ]}
 >
-  <section class="th">
+  <section class={`th tone-${cat.tone}`}>
     <div class="wrap">
       <div class="print-head">
         <Logo size={34} />
@@ -84,7 +84,7 @@ const scene = scenes[tool.slug];
           <p class="lede">{content.intro}</p>
           <p><strong>Who it's for:</strong> {content.whoFor}</p>
         </div>
-        <aside class="built">
+        <aside class={`built tone-${cat.tone}`}>
           {scene && (
             <figure class="photo built-photo">
               <Image src={scene.src} alt={scene.alt} widths={[480, 800]} sizes="(min-width: 62rem) 34vw, 100vw" format="webp" quality={78} loading="lazy" />
@@ -103,7 +103,7 @@ const scene = scenes[tool.slug];
       </div>
     </section>
 
-    <section class="section section--paper">
+    <section class={`section section--tone tone-${cat.tone}`}>
       <div class="wrap method-grid">
         <div class="method prose">
           <h2 id="method">How this calculator works</h2>
@@ -146,7 +146,11 @@ const scene = scenes[tool.slug];
 </Base>
 
 <style>
-  .th { padding: 0 0 var(--s5); }
+  .th { padding: var(--s6) 0; margin-bottom: var(--s5); background: var(--tone-50); position: relative; overflow: hidden; isolation: isolate; }
+  .th::before { content: ''; position: absolute; z-index: -1; width: 22rem; aspect-ratio: 1; border-radius: 50%; background: var(--tone-100); right: -6rem; top: -9rem; }
+  .th::after { content: ''; position: absolute; z-index: -1; width: 9rem; height: 9rem; border-radius: 16px; background: var(--tone-600); opacity: 0.12; right: 14rem; bottom: -5rem; transform: rotate(12deg); }
+  @media (max-width: 48rem) { .th::after { display: none; } .th::before { width: 14rem; right: -6rem; top: -7rem; } }
+  @media print { .th { background: none; padding: 0; } .th::before, .th::after { display: none; } }
   .th-grid { display: grid; gap: var(--s5); }
   @media (min-width: 62rem) { .th-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
   .th-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: var(--ink-3); font-weight: 600; margin-bottom: var(--s3); }
@@ -154,8 +158,8 @@ const scene = scenes[tool.slug];
   .th-decision { font-size: var(--step-1); color: var(--ink-2); margin: 0; }
   .th-decision strong { color: var(--navy); font-family: var(--font-display); }
   .th-jump { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .th-jump a { font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--ink-2); padding: 0.4rem 0.75rem; border: 1px solid var(--rule-strong); border-radius: 999px; }
-  .th-jump a:hover { border-color: var(--navy); color: var(--navy); }
+  .th-jump a { font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--ink-2); padding: 0.4rem 0.75rem; border: 1px solid var(--tone-100); background: var(--white); border-radius: 999px; }
+  .th-jump a:hover { border-color: var(--tone-600); color: var(--tone-600); }
   .th-loaded { font-size: 0.85rem; color: var(--ink-3); margin-bottom: var(--s3); }
   .tool-section { padding-bottom: var(--s7); scroll-margin-top: 5rem; }
 
@@ -163,9 +167,9 @@ const scene = scenes[tool.slug];
   @media (min-width: 62rem) { .about-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
   .about-intro h2 { font-size: var(--step-3); }
   .built { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
-  .built-photo { border-radius: 0; aspect-ratio: 16 / 8; }
-  .built-body { padding: var(--s5) var(--s6) var(--s6); border-top: 4px solid var(--teal); }
-  .built-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: var(--s2); }
+  .built-photo { border-radius: 0; aspect-ratio: 16 / 8; background: var(--tone-100); }
+  .built-body { padding: var(--s5) var(--s6) var(--s6); border-top: 4px solid var(--tone-600); background: var(--tone-50); }
+  .built-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); margin-bottom: var(--s2); }
   .built-h { font-size: var(--step-2); margin-bottom: var(--s2); }
   .built-body p { color: var(--ink-2); }
 

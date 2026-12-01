@@ -5,9 +5,9 @@ const { tool, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 const cat = categoryById(tool.category);
 ---
-<article class="tc">
+<article class={`tc tone-${cat.tone}`}>
   <a href={toolUrl(tool)} class="tc-link">
-    <span class="tc-meta"><span class="tag tag--free">Free</span><span>{tool.type}</span><span aria-hidden="true">·</span><span>{cat.name}</span></span>
+    <span class="tc-meta"><span class="tc-cat">{cat.name}</span><span>{tool.type}</span><span aria-hidden="true">·</span><span>Free</span></span>
     <H class="tc-title">{tool.name}</H>
     <p class="tc-sum">{tool.summary}</p>
     {tool.decision && (
@@ -20,17 +20,18 @@ const cat = categoryById(tool.category);
   </a>
 </article>
 <style>
-  .tc { height: 100%; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
-  .tc:hover { border-color: var(--navy); box-shadow: 0 10px 24px -16px rgba(20, 40, 63, 0.35); }
+  .tc { height: 100%; background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--tone-600); border-radius: 8px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .tc:hover { border-color: var(--tone-600); box-shadow: 0 14px 28px -18px rgba(20, 40, 63, 0.45); }
+  .tc-cat { background: var(--tone-50); color: var(--tone-600); border: 1px solid var(--tone-100); padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 700; }
   .tc-link { display: flex; flex-direction: column; gap: var(--s3); height: 100%; padding: var(--s5); text-decoration: none; color: inherit; }
   .tc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink-3); font-weight: 600; }
   .tc-title { font-size: 1.15rem; margin: 0; }
-  .tc-link:hover .tc-title { color: var(--teal-dark); }
+  .tc-link:hover .tc-title { color: var(--tone-600); }
   .tc-sum { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
   .tc-facts { margin: 0; display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--rule); flex: 1; align-content: start; }
   .tc-facts div { display: grid; gap: 0.1rem; }
   .tc-facts dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
   .tc-facts dd { margin: 0; font-size: 0.92rem; color: var(--ink); }
   .tc-facts div:first-child dd { font-family: var(--font-display); font-weight: 700; color: var(--navy); }
-  .tc-go { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--teal-dark); }
+  .tc-go { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--tone-600); }
 </style>

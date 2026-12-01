@@ -23,7 +23,11 @@ export interface Category {
   short: string;
   description: string;
   icon: 'pulse' | 'pound' | 'bars' | 'people' | 'gantt' | 'scale' | 'leaf' | 'funnel';
+  /** Colour family used for this subject area across cards, stages and headers. */
+  tone: Tone;
 }
+
+export type Tone = 'mint' | 'sky' | 'sand' | 'clay' | 'sage' | 'slate';
 
 export const categories: Category[] = [
   {
@@ -33,6 +37,7 @@ export const categories: Category[] = [
     description:
       'Tools for sales leaders and commercial teams: commission plans, pipeline forecasts, margin checks and project pricing.',
     icon: 'pulse',
+    tone: 'mint',
   },
   {
     id: 'finance-investment',
@@ -41,6 +46,7 @@ export const categories: Category[] = [
     description:
       'Tools for finance teams and directors weighing up investments, cash and the point at which a product or service pays for itself.',
     icon: 'pound',
+    tone: 'sky',
   },
   {
     id: 'business-performance',
@@ -49,6 +55,7 @@ export const categories: Category[] = [
     description:
       'Dashboards and planners for tracking revenue and spend against plan, with clear red, amber and green reporting.',
     icon: 'bars',
+    tone: 'sand',
   },
   {
     id: 'people-hr',
@@ -56,6 +63,7 @@ export const categories: Category[] = [
     short: 'The true cost of employing someone.',
     description: 'Tools for HR managers and finance teams planning headcount, pay and reward.',
     icon: 'people',
+    tone: 'clay',
   },
   {
     id: 'projects-operations',
@@ -63,6 +71,7 @@ export const categories: Category[] = [
     short: 'Capacity, resourcing and governance.',
     description: 'Tools for project and operations managers.',
     icon: 'gantt',
+    tone: 'sage',
   },
   {
     id: 'procurement',
@@ -70,6 +79,7 @@ export const categories: Category[] = [
     short: 'Supplier evaluation and savings.',
     description: 'Tools for procurement professionals.',
     icon: 'scale',
+    tone: 'slate',
   },
   {
     id: 'energy-sustainability',
@@ -77,6 +87,7 @@ export const categories: Category[] = [
     short: 'Energy costs and investment cases.',
     description: 'Tools for assessing business energy costs and investments.',
     icon: 'leaf',
+    tone: 'sage',
   },
   {
     id: 'marketing',
@@ -84,6 +95,7 @@ export const categories: Category[] = [
     short: 'Return on marketing spend.',
     description: 'Tools for marketing managers.',
     icon: 'funnel',
+    tone: 'clay',
   },
 ];
 
