@@ -10,4 +10,6 @@ export const mountedTools = new Set([
   'cash-flow-forecast',
   'employee-cost-calculator',
   'business-budget-planner',
+  'commission-incentive-designer',
+  'quote-margin-guard',
 ]);

@@ -8,7 +8,7 @@ import { useToolState } from './ui/hooks';
 const opts = <T extends Record<string, { label: string }>>(o: T) => Object.entries(o).map(([value, v]) => ({ value: value as keyof T & string, label: v.label }));
 
 const DEFAULTS: EstimateInput = {
-  type: 'advanced', inputs: 'some', complexity: 'moderate', outputs: 'few', charts: 'few',
+  type: 'flagship', inputs: 'some', complexity: 'moderate', outputs: 'few', charts: 'few',
   branding: true, exports: true, storage: false, accounts: false, integrations: 0, support: 'basic',
 };
 
@@ -43,7 +43,7 @@ export default function CostEstimator() {
             <SelectField label="Connections to other systems" value={String(s.integrations) as '0'} onChange={(v) => set('integrations')(Number(v))} options={[{ value: '0', label: 'None' }, { value: '1', label: 'One' }, { value: '2', label: 'Two' }, { value: '3', label: 'Three or more' }] as { value: '0'; label: string }[]} />
           </FieldGroup>
           <FieldGroup title="After launch">
-            <SelectField label="Hosting and support" value={s.support} onChange={set('support')} options={[{ value: 'none', label: 'None, we will host it ourselves' }, { value: 'basic', label: 'Basic hosting and maintenance' }, { value: 'enhanced', label: 'Enhanced business support' }, { value: 'advanced', label: 'Advanced application support' }]} />
+            <SelectField label="Hosting and support" value={s.support} onChange={set('support')} options={[{ value: 'none', label: 'None, we will host it ourselves' }, { value: 'basic', label: 'Hosted' }, { value: 'enhanced', label: 'Supported' }, { value: 'advanced', label: 'Managed' }]} />
           </FieldGroup>
         </div>
         <div class="tool-results" aria-live="polite">

@@ -8,7 +8,7 @@ export const site = {
   url: 'https://modelsforbusiness.co.uk',
   strapline: 'Practical tools. Better business decisions.',
   description:
-    'We design and build practical business calculators, financial models, dashboards and digital applications that help UK organisations save time, improve performance and make better decisions.',
+    'Commercial decision applications for UK businesses: commission plan design, quote margin control, performance dashboards and investment cases, built around your rules by people who have run commercial teams.',
   email: 'enquiries@modelsforbusiness.co.uk',
   // Not published until the business owner confirms these details.
   companyNumber: null as string | null,
@@ -16,21 +16,24 @@ export const site = {
 };
 
 export const primaryNav = [
-  { label: 'Business Tools', href: '/business-tools/' },
-  { label: 'Bespoke Solutions', href: '/bespoke-solutions/' },
+  { label: 'Solutions', href: '/solutions/' },
+  { label: 'Bespoke', href: '/bespoke-solutions/' },
   { label: 'Spreadsheet Transformation', href: '/spreadsheet-transformation/' },
+  { label: 'Free Tools', href: '/business-tools/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Insights', href: '/insights/' },
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
 ];
 
 export const footerNav = {
   Services: [
+    { label: 'Solutions', href: '/solutions/' },
+    { label: 'Commercial Model Review', href: '/commercial-model-review/' },
     { label: 'Bespoke Solutions', href: '/bespoke-solutions/' },
     { label: 'Spreadsheet Transformation', href: '/spreadsheet-transformation/' },
     { label: 'How It Works', href: '/how-it-works/' },
     { label: 'Pricing', href: '/pricing/' },
+    { label: 'Free Tools', href: '/business-tools/' },
   ],
   Company: [
     { label: 'About', href: '/about/' },
@@ -47,35 +50,38 @@ export const footerNav = {
   ],
 };
 
-/** Indicative starting prices. All exclude VAT (business not yet VAT registered). */
-export const developmentPrices = [
-  { service: 'Simple business calculator', from: 295, detail: 'One clear calculation, up to around ten inputs, results and a simple chart.' },
-  { service: 'Advanced interactive calculator', from: 595, detail: 'Several linked calculations, scenarios, charts and CSV export.' },
-  { service: 'Financial or commercial model', from: 995, detail: 'Multi-year modelling, sensitivity analysis and a printable report.' },
-  { service: 'Business performance dashboard', from: 1495, detail: 'Targets, actuals and forecasts across several measures, with RAG reporting.' },
-  { service: 'Bespoke business application', from: 2500, detail: 'Multi-section tool built around a specific process. Scoped individually.' },
-  { service: 'Branding and white labelling', from: 250, detail: 'Your logo, colours and report branding applied to any of the above.' },
+/**
+ * Indicative starting prices (decision of 1 December 2026, see docs/DECISIONS.md).
+ * All exclude VAT. `from: null` means quoted individually after a review.
+ */
+export const developmentPrices: { service: string; from: number | null; detail: string }[] = [
+  { service: 'Commercial Model Review', from: 495, detail: 'A written review of the spreadsheet or process you use today: what it gets wrong, the risks, and what a better tool would look like. Credited in full against a build started within 60 days.' },
+  { service: 'Focused decision tool', from: 1250, detail: 'One commercial model built around your rules, such as a pricing, commission or investment calculator, with a printable report.' },
+  { service: 'Spreadsheet transformation', from: 1950, detail: 'A critical commercial spreadsheet rebuilt as a protected, tested browser application.' },
+  { service: 'Flagship application, configured', from: 3500, detail: 'Commission and Incentive Designer, Quote Margin Guard or Investment Case Builder, shaped around your plans, thresholds and reporting.' },
+  { service: 'Commercial Performance Hub', from: 4500, detail: 'Targets, contracted revenue, pipeline and forecast in one dashboard, with a board one-pager.' },
+  { service: 'Bespoke business application', from: null, detail: 'Multi-user tools with data storage, sign-in or integrations. Quoted after a review.' },
 ];
 
 /**
- * Support plans. Inclusions are a proposal and must be confirmed by the
- * business owner before these are sold (see docs/DECISIONS.md).
+ * Hosting and support. Inclusions are a proposal and must be written into a
+ * service schedule before these are sold (see docs/DECISIONS.md).
  */
 export const supportPlans = [
   {
-    name: 'Basic hosting and maintenance',
-    from: 19,
+    name: 'Hosted',
+    from: 39,
     includes: ['Hosting on our managed platform', 'Security and dependency updates', 'Uptime monitoring', 'Email support'],
   },
   {
-    name: 'Enhanced business support',
-    from: 49,
-    includes: ['Everything in Basic', 'Small content and assumption changes each month', 'Priority email support'],
+    name: 'Supported',
+    from: 95,
+    includes: ['Everything in Hosted', 'A small monthly allowance for changes', 'Annual update of rates and assumptions', 'Priority email support'],
   },
   {
-    name: 'Advanced application support',
-    from: 99,
-    includes: ['Everything in Enhanced', 'A monthly allowance of development time', 'Quarterly review call'],
+    name: 'Managed',
+    from: 195,
+    includes: ['Everything in Supported', 'A larger monthly change allowance', 'Quarterly review of the tool with a commercial lens'],
   },
 ];
 

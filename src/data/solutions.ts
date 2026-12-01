@@ -1,0 +1,141 @@
+/**
+ * Flagship solutions: the commercial decision applications that lead the
+ * proposition. Each has a page at /solutions/{slug}/. Where `demo` is set, a
+ * working demo is mounted from src/components/tools/ToolMount.astro.
+ */
+
+export interface Solution {
+  slug: string;
+  name: string;
+  short: string;
+  title: string;
+  description: string;
+  problem: string;
+  forWho: string;
+  demo?: string; // ToolMount slug
+  coreTools?: { label: string; href: string }[]; // working models to try where there is no full demo
+  shows: string[];
+  bespoke: string[];
+  priceFrom: number;
+  faqs: { q: string; a: string }[];
+}
+
+export const solutions: Solution[] = [
+  {
+    slug: 'commission-incentive-designer',
+    name: 'Commission and Incentive Designer',
+    short: 'Design, compare and cost commission plans before you launch them.',
+    title: 'Commission Plan Design and Comparison Tool',
+    description: 'Compare commission plans side by side across your whole sales team: total cost, cost as a share of gross profit, winners and losers, and exposure in a strong year.',
+    problem: 'Most commission plans are changed in a spreadsheet the night before they are announced. Nobody checks what the new plan would have paid last year, who wins and loses, or what it costs if the team has a great year. Plans that pay on revenue alone quietly reward discounting.',
+    forWho: 'Sales directors, finance directors and HR teams changing or launching a commission or incentive scheme.',
+    demo: 'commission-incentive-designer',
+    shows: [
+      'Two plans tested on the same team results',
+      'Total cost, and cost as a share of revenue and gross profit',
+      'Who gains and who loses, person by person',
+      'People paid in full while selling below target margin',
+      'Cost exposure if the whole team over- or under-performs',
+    ],
+    bespoke: [
+      'Your actual plan rules: multiple roles, quarterly true-ups, clawbacks, splits and SPIFs',
+      'Last year\'s real results imported to test a new plan before launch',
+      'Individual statements each salesperson can check',
+      'Approval workflow and an audit trail for HR and finance',
+    ],
+    priceFrom: 3500,
+    faqs: [
+      { q: 'Can it use our real sales data?', a: 'The bespoke version imports your CRM or finance export so you can test a proposed plan against what actually happened. The demo uses fictional data and nothing you enter leaves your browser.' },
+      { q: 'Does it work out tax and National Insurance?', a: 'No. It models the cost of commission to the business before employer on-costs. A bespoke version can add employer National Insurance and pension.' },
+    ],
+  },
+  {
+    slug: 'quote-margin-guard',
+    name: 'Quote Margin Guard',
+    short: 'Every quote checked against your margin, value and risk rules before it goes out.',
+    title: 'Quote Approval and Margin Control Tool',
+    description: 'Check every quote against your margin floor, value limits and commercial risks, see who must approve it, and print an approval record. Built for project-based businesses.',
+    problem: 'Margin is usually lost before the work starts: a quote priced by adding margin to cost, a discount agreed on the phone, a risky fixed price nobody senior saw. Approval rules exist in a policy document, but nothing enforces them at the moment the quote is built.',
+    forWho: 'Commercial directors, managing directors and estimating teams in construction, engineering, installation and other project businesses.',
+    demo: 'quote-margin-guard',
+    shows: [
+      'Cost build-up with overheads and contingency',
+      'Margin against your target and minimum floor',
+      'Approval level triggered by margin, value or risk',
+      'A discount ladder showing who must approve each step',
+      'A printable approval record with the reasons',
+    ],
+    bespoke: [
+      'Your cost rates, supplier prices and product lists',
+      'Named approvers with approvals recorded in the application',
+      'Quotes below the floor blocked from being issued',
+      'Branded customer quotation documents',
+      'Reporting on approvals, discounts and margin by person',
+    ],
+    priceFrom: 3500,
+    faqs: [
+      { q: 'We already have a CRM. Why not use that?', a: 'Most small-business CRMs record a price but do not check it. Quote Margin Guard sits alongside your CRM and can pass the approved quote into it.' },
+      { q: 'Can the approval rules change?', a: 'Yes. Thresholds, roles and risk questions are settings, not code, so you can tighten or relax them as the business changes.' },
+    ],
+  },
+  {
+    slug: 'commercial-performance-hub',
+    name: 'Commercial Performance Hub',
+    short: 'Targets, contracted revenue, weighted pipeline and forecast on one page.',
+    title: 'Commercial Performance Dashboard for SMEs',
+    description: 'One view of revenue and gross profit against target, contracted work, weighted pipeline and forecast, with honest red, amber and green status and a board one-pager.',
+    problem: 'Directors find out they have missed a quarter after it has ended. The numbers exist, but they live in a CRM export, a finance report and somebody\'s forecast spreadsheet, and they rarely agree.',
+    forWho: 'Managing directors, commercial and sales directors, and finance teams preparing monthly management or board reporting.',
+    coreTools: [
+      { label: 'Revenue Performance Dashboard', href: '/business-tools/business-performance/revenue-performance-dashboard/' },
+      { label: 'Sales Pipeline Forecasting Tool', href: '/business-tools/sales-commercial/sales-pipeline-forecast/' },
+    ],
+    shows: [
+      'Revenue against plan, year to date and full year',
+      'Contracted revenue kept separate from weighted pipeline',
+      'Pipeline coverage and shortfall',
+      'Red, amber and green status that always says what it means',
+    ],
+    bespoke: [
+      'Revenue and gross profit by team, region or product',
+      'Imports from your CRM and accounts',
+      'Individual and team performance views',
+      'A board-ready one-page PDF each month',
+    ],
+    priceFrom: 4500,
+    faqs: [
+      { q: 'Is this a replacement for a BI tool?', a: 'For most businesses of 10 to 250 people, yes. It answers the commercial questions directly without needing a data team to build and maintain reports.' },
+    ],
+  },
+  {
+    slug: 'investment-case-builder',
+    name: 'Investment Case Builder',
+    short: 'Business cases that stand up to a board or a bank.',
+    title: 'Business Investment Case Builder',
+    description: 'Build investment cases with NPV, IRR, payback, sensitivity and a risk view, and produce a professional board paper.',
+    problem: 'Investment cases are built differently every time, with assumptions buried in formulas. Boards and lenders pick them apart, and decisions get delayed or made on gut feel.',
+    forWho: 'Finance directors, managing directors and project sponsors preparing capital investment decisions.',
+    coreTools: [
+      { label: 'Business Investment Calculator', href: '/business-tools/finance-investment/business-investment-calculator/' },
+      { label: 'Break-Even Calculator', href: '/business-tools/finance-investment/break-even-calculator/' },
+    ],
+    shows: [
+      'Payback, ROI, net present value and IRR (where valid)',
+      'Inflation on savings and costs',
+      'Sensitivity: which assumption matters most',
+      'A printable summary',
+    ],
+    bespoke: [
+      'Several options compared side by side',
+      'Financing, tax and capital allowances',
+      'A risk register linked to the assumptions',
+      'A consistent board paper format across every investment',
+    ],
+    priceFrom: 3500,
+    faqs: [
+      { q: 'Why not just use a spreadsheet template?', a: 'A template helps once. A shared tool means every case uses the same method and assumptions, so the board compares like with like.' },
+    ],
+  },
+];
+
+export const solutionUrl = (s: Solution) => `/solutions/${s.slug}/`;

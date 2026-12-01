@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { solutions, solutionUrl } from '../../data/solutions';
+import { formatGBP0 } from '../../data/site';
+---
+<Base
+  title="Commercial Decision Applications"
+  description="Applications for the decisions that make or lose money: commission plan design, quote margin control, commercial performance and investment cases. Built around your rules."
+  breadcrumbs={[{ label: 'Solutions' }]}
+>
+  <PageHero eyebrow="Solutions" title="Applications for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small errors cost the most. We build the tools directors use to get them right, from a tested core shaped around your own rules." />
+  <section class="section">
+    <div class="wrap">
+      <ol class="sol-list">
+        {solutions.map((s, i) => (
+          <li>
+            <span class="sol-n num">0{i + 1}</span>
+            <div class="sol-body">
+              <h2><a href={solutionUrl(s)}>{s.name}</a></h2>
+              <p class="lede">{s.short}</p>
+              <p class="sol-for">{s.forWho}</p>
+            </div>
+            <div class="sol-meta">
+              {s.demo ? <span class="tag tag--free">Working demo</span> : <span class="tag">Core models live</span>}
+              <span class="sol-price num">from {formatGBP0(s.priceFrom)}</span>
+              <a class="arrow-link" href={solutionUrl(s)}>{s.demo ? 'Try the demo' : 'See the solution'}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="note mt-6">Prices exclude VAT and are starting points for a bespoke version built around your rules. You get a fixed price in writing before any work starts. Not sure which fits? Start with a <a href="/commercial-model-review/">Commercial Model Review</a>.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .sol-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--navy); }
+  .sol-list li { display: grid; gap: var(--s3) var(--s6); padding: var(--s6) 0; border-bottom: 1px solid var(--rule); margin: 0; }
+  @media (min-width: 56rem) { .sol-list li { grid-template-columns: 4rem 1fr 13rem; align-items: start; } }
+  .sol-n { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--teal); }
+  .sol-body h2 { font-size: var(--step-3); margin-bottom: var(--s2); }
+  .sol-body h2 a { color: var(--navy); text-decoration: none; }
+  .sol-body h2 a:hover { color: var(--teal-dark); }
+  .sol-body .lede { margin-bottom: var(--s2); }
+  .sol-for { font-size: 0.9rem; color: var(--ink-3); margin: 0; }
+  .sol-meta { display: grid; gap: var(--s2); justify-items: start; }
+  .sol-price { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: 1.2rem; }
+</style>

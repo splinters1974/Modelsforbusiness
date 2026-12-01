@@ -214,3 +214,27 @@
 @media (min-width: 62rem) { .tool-results > .data-table { display: table; } }
 .rag-row { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); font-size: 0.9rem; font-weight: 600; color: var(--navy); }
 .panel-body, .scroll-x, .edit-table, .data-table { position: relative; }
+
+/* ---------- Flagship demos ---------- */
+.plan-grid { display: grid; gap: var(--s4); margin-bottom: var(--s5); }
+@media (min-width: 48rem) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plan-ed { display: grid; gap: var(--s3); padding: var(--s4); border: 1px solid var(--rule); border-top: 3px solid var(--slate, #8fa3b6); background: var(--white); min-width: 0; }
+.plan-ed--b { border-top-color: var(--teal); }
+.plan-ed-name { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--navy); border-color: transparent; padding-left: 0; }
+.plan-ed-name:hover { border-color: var(--rule-strong); }
+.team-head { max-width: 22rem; }
+
+.verdict { display: grid; gap: 0.15rem; padding: var(--s4) var(--s5); border-left: 5px solid; }
+.verdict--good { border-color: var(--good); background: #eef7f1; }
+.verdict--warn { border-color: var(--warn); background: #fdf6e8; }
+.verdict--bad { border-color: var(--bad); background: #fbeeee; }
+.verdict-k { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+.verdict-role { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); letter-spacing: -0.02em; }
+.verdict-why { font-size: 0.9rem; color: var(--ink-2); }
+.risk-row { align-items: flex-start; font-weight: 400; }
+.risk-row input { margin-top: 0.2rem; }
+.risk-w { font-size: 0.75rem; font-weight: 700; color: var(--warn-text); margin-left: 0.25rem; }
+.level-ed { display: grid; gap: var(--s2); padding: var(--s3) 0; border-top: 1px dashed var(--rule); }
+.level-ed .tbl-input { font-weight: 700; color: var(--navy); }
+.level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.level-grid .nf-label { font-size: 0.74rem; }

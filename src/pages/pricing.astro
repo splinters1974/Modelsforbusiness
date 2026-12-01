@@ -8,11 +8,13 @@ import '../styles/tools.css';
 import { developmentPrices, formatGBP0, supportPlans } from '../data/site';
 ---
 <Base
-  title="Pricing: Bespoke Business Tools from £295"
-  description="Transparent starting prices for bespoke business calculators (from £295), financial models, dashboards and applications, plus hosting and support from £19 a month."
+  title="Pricing: Commercial Decision Applications"
+  description="Starting prices for commercial decision applications: a £495 Commercial Model Review, focused tools from £1,250, spreadsheet transformation from £1,950 and flagship applications from £3,500."
   breadcrumbs={[{ label: 'Pricing' }]}
 >
-  <PageHero eyebrow="Pricing" title="Clear starting prices" lede="Every project is different, so these are starting points rather than fixed prices. Once we understand what you need, you get a written scope and a fixed price before any work starts." />
+  <PageHero eyebrow="Pricing" title="Clear starting prices" lede="Every project is different, so these are starting points rather than fixed prices. Most clients start with a Commercial Model Review. You get a written scope and a fixed price before any build starts.">
+    <div class="btn-row"><a class="btn btn--primary" href="/commercial-model-review/">Book a Commercial Model Review</a><a class="btn btn--secondary" href="#estimator">Estimate your project</a></div>
+  </PageHero>
 
   <section class="section">
     <div class="wrap">
@@ -21,12 +23,13 @@ import { developmentPrices, formatGBP0, supportPlans } from '../data/site';
       <table class="data-table price-tbl mt-5">
         <thead><tr><th scope="col">Service</th><th scope="col">What it typically includes</th><th scope="col" class="r">Starting price</th></tr></thead>
         <tbody>
-          {developmentPrices.map((p) => <tr><th scope="row">{p.service}</th><td>{p.detail}</td><td class="r num"><strong>from {formatGBP0(p.from)}</strong></td></tr>)}
+          {developmentPrices.map((p) => <tr><th scope="row">{p.service}</th><td>{p.detail}</td><td class="r num"><strong>{p.from === null ? 'Quoted' : p.service === 'Commercial Model Review' ? formatGBP0(p.from) : `from ${formatGBP0(p.from)}`}</strong></td></tr>)}
         </tbody>
       </table>
       <ul class="small-print">
         <li>All prices exclude VAT.</li>
-        <li>Applications needing databases, integrations, complex calculations, customer sign-in or advanced security are quoted separately.</li>
+        <li>The Commercial Model Review fee is credited in full against a build that starts within 60 days.</li>
+        <li>Applications needing data storage, integrations, user sign-in or advanced security are quoted separately after a review.</li>
         <li>Timescales are agreed in each proposal. We don't publish guaranteed turnaround times.</li>
       </ul>
     </div>
@@ -82,5 +85,5 @@ import { developmentPrices, formatGBP0, supportPlans } from '../data/site';
   .plan-price { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--navy); }
   .plan-price span { font-size: 0.9rem; font-weight: 600; color: var(--ink-3); }
   .plan ul { font-size: 0.92rem; color: var(--ink-2); }
-  @media (max-width: 40rem) { .price-tbl th[scope='row'] { white-space: normal; } }
+  @media (max-width: 40rem) { .price-tbl th[scope='row'] { white-space: normal; } .price-tbl td, .price-tbl th { padding: var(--s3) var(--s2); font-size: 0.88rem; } .price-tbl strong { font-size: 0.95rem; } }
 </style>
