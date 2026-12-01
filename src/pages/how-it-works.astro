@@ -4,18 +4,18 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const stages = [
-  { t: 'Understand your business requirement', d: 'We start with the commercial problem, not the technology. What decision does the tool support? Who uses it? What does it replace?', you: 'A short description, and any spreadsheet or process example (shared securely if needed).', we: 'Questions, an honest view on whether a tool is the right answer, and an indicative price.' },
-  { t: 'Agree the scope, functionality and price', d: 'We write down what the tool will do, what it won\'t, how it will be tested and who owns what.', you: 'Confirmation of priorities and a few worked examples with known answers.', we: 'A written proposal with a fixed price, timescale and ownership terms.' },
-  { t: 'Design, develop and test', d: 'You see a working prototype early and test it with your own figures. Calculations are checked against your worked examples and automated tests.', you: 'Feedback on the prototype.', we: 'The finished tool, its documented methodology and test results.' },
-  { t: 'Launch and support', d: 'We launch the tool where it needs to live: our hosting, your website, or handed over to your team.', you: 'Sign-off and a choice of hosting and support.', we: 'Launch, a short handover, and ongoing support if you choose it.' },
+  { t: 'Understand what you need', d: "We start with the business problem. What decision will the tool help with? Who'll use it? What does it replace?", you: 'A short description, plus any spreadsheet or example of the process (shared securely if we need it).', we: "Questions, an honest view on whether a tool is the right answer, and a rough price." },
+  { t: 'Agree the scope and price', d: "We write down what the tool will do, what it won't, how we'll test it and who owns what.", you: 'Your priorities, and a few worked examples where you already know the right answer.', we: 'A written proposal with a fixed price, a timescale and ownership terms.' },
+  { t: 'Build and test', d: 'You see a working prototype early and try it with your own figures. We check every calculation against your worked examples and our own automated tests.', you: 'Feedback on the prototype.', we: 'The finished tool, a plain-English write-up of how it calculates, and the test results.' },
+  { t: 'Launch and look after it', d: 'We put the tool where it needs to be: on our hosting, on your website, or handed over to your team.', you: 'Sign-off, and a choice of hosting and support.', we: 'Launch, a short handover, and ongoing support if you want it.' },
 ];
 ---
 <Base
-  title="How It Works"
-  description="Our four-stage process for building bespoke business tools: understand, agree a fixed price, build and test with a working prototype, then launch and support."
+  title="How a Custom Business Tool Project Works"
+  description="How we build custom business tools in four stages: understand the problem, agree a fixed price, build and test a working prototype, then launch and support."
   breadcrumbs={[{ label: 'How It Works' }]}
 >
-  <PageHero eyebrow="How it works" title="Four stages, no surprises" lede="A clear process, a fixed price before work starts, and a working prototype you can test early." />
+  <PageHero eyebrow="How it works" title="Four stages, no surprises" lede="Every project follows the same four stages. You'll know the price before we start, and you'll be testing a working version long before the end." />
   <section class="section">
     <div class="wrap">
       <ol class="stages">

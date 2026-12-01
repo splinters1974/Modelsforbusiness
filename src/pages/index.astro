@@ -14,21 +14,21 @@ const tryTools = ['sales-commission-calculator', 'business-investment-calculator
 const moreTools = liveTools.filter((t) => !tryTools.includes(t)).sort((a, b) => a.rank - b.rank);
 
 const problems = [
-  { tone: 'sand', title: 'Inconsistent pricing', text: 'Every quote is worked out differently, and some lose money because margin was added to cost.', fix: 'Price every job the same way', href: toolUrl(bySlug('project-pricing-calculator')) },
+  { tone: 'sand', title: 'Inconsistent pricing', text: 'Everyone works out quotes their own way, and some jobs lose money because a margin percentage was added on top of cost.', fix: 'Price every job the same way', href: toolUrl(bySlug('project-pricing-calculator')) },
   { tone: 'clay', title: 'Fragile spreadsheets', text: 'The workbook the business depends on has hidden tabs, broken links and one person who understands it.', fix: 'Turn it into a protected tool', href: '/spreadsheet-transformation/' },
   { tone: 'sky', title: 'Slow forecasts', text: 'Every "what if" means rebuilding the model, and won work is mixed up with hoped-for work.', fix: 'Forecast from your pipeline', href: toolUrl(bySlug('sales-pipeline-forecast')) },
   { tone: 'sage', title: 'Manual reporting', text: 'Hours each month copying figures into the same report, which arrives after the quarter has gone.', fix: 'See plan against actual', href: toolUrl(bySlug('revenue-performance-dashboard')) },
 ];
 
 const steps = [
-  { tone: 'sky', n: '01', title: 'Understand', text: 'We learn the decision the tool supports and how you handle it today.' },
+  { tone: 'sky', n: '01', title: 'Understand', text: 'We get to know the decision the tool supports and how you handle it today.' },
   { tone: 'sand', n: '02', title: 'Agree', text: 'Scope, functionality and a fixed price, in writing, before we start.' },
-  { tone: 'clay', n: '03', title: 'Build and test', text: 'You try a working prototype. Calculations are checked against your own examples.' },
-  { tone: 'mint', n: '04', title: 'Launch and support', text: 'We launch the tool and, if you want, host and maintain it.' },
+  { tone: 'clay', n: '03', title: 'Build and test', text: 'You try a working prototype, and we check every calculation against your own examples.' },
+  { tone: 'mint', n: '04', title: 'Launch and support', text: 'We launch the tool and, if you want us to, host and look after it.' },
 ];
 ---
 <Base
-  title="Models for Business: Practical Business Tools, Free and Bespoke"
+  title="Free Business Calculators and Custom Business Tools | Models for Business"
   brandTitle={false}
   description={site.description}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]}
@@ -38,17 +38,17 @@ const steps = [
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Practical tools.<br />Better business decisions.</h1>
-        <p class="lede hero-lede">Try a free tool now, or have one built around the way your business prices, pays, forecasts and invests.</p>
+        <p class="lede hero-lede">Use our free calculators for pricing, commission, forecasting and investment decisions. Or we can build one around the way your business prices, pays, forecasts and invests.</p>
         <div class="paths">
           <a class="path path--free" href="/business-tools/">
             <span class="path-k">Use now, free</span>
             <span class="path-t">Explore free tools <span aria-hidden="true">→</span></span>
-            <span class="path-d">{liveTools.length} calculators and dashboards. No sign-up.</span>
+            <span class="path-d">{liveTools.length} calculators and dashboards, no sign-up needed.</span>
           </a>
           <a class="path path--build" href="/contact/?type=bespoke">
             <span class="path-k">Built for you</span>
             <span class="path-t">Discuss a bespoke tool <span aria-hidden="true">→</span></span>
-            <span class="path-d">Your rules, your data, your branding. Fixed price.</span>
+            <span class="path-d">Built on your rules and data, in your branding, at a fixed price.</span>
           </a>
         </div>
       </div>
@@ -58,7 +58,7 @@ const steps = [
             <HeroDemo client:load />
           </div>
         </div>
-        <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>This is a working tool. Change the figures and the quote updates.</p>
+        <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>This is a working tool. Try changing the figures and watch the quote update.</p>
       </div>
     </div>
   </section>
@@ -66,7 +66,7 @@ const steps = [
   <!-- 2. What we help with -->
   <section class="section">
     <div class="wrap">
-      <SectionHead eyebrow="What we help with" title="Four problems that cost businesses money" lede="Each has a better answer than another spreadsheet." />
+      <SectionHead eyebrow="What we help with" title="Four problems that quietly cost businesses money" lede="We see these again and again. Each one has a better fix than yet another spreadsheet." />
       <div class="probs">
         {problems.map((p) => (
           <a class={`prob tone-${p.tone}`} href={p.href}>
@@ -82,7 +82,7 @@ const steps = [
   <!-- 3. Tools you can try -->
   <section class="section section--sky">
     <div class="wrap">
-      <SectionHead eyebrow="Free tools" title="Tools you can use right now" lede="No sign-up, and nothing you enter leaves your browser. Each one explains exactly how it calculates." action={{ label: `All ${liveTools.length} free tools`, href: '/business-tools/' }} />
+      <SectionHead eyebrow="Free tools" title="Tools you can use right now" lede="There's no sign-up, and nothing you type leaves your browser. Each tool shows exactly how it works out its answers, so you can check the maths." action={{ label: `All ${liveTools.length} free tools`, href: '/business-tools/' }} />
       <div class="grid grid--3">{tryTools.map((t) => <ToolCard tool={t} />)}</div>
       <div class="more-tools">
         <span>Also free:</span>
@@ -94,7 +94,7 @@ const steps = [
   <!-- 4. Examples of tools built -->
   <section class="section">
     <div class="wrap">
-      <SectionHead eyebrow="Tools we've built" title="Examples of tools built around a real job" lede="Each one replaces a spreadsheet or manual process with a tool people can use without breaking it." action={{ label: 'Discuss a bespoke tool', href: '/contact/?type=bespoke' }} />
+      <SectionHead eyebrow="Tools we've built" title="Examples of tools built around a real job" lede="Each one took a spreadsheet or manual process and turned it into something a whole team can use without breaking it." action={{ label: 'Talk to us about one like this', href: '/contact/?type=bespoke' }} />
       <ExampleTabs />
     </div>
   </section>
@@ -102,7 +102,7 @@ const steps = [
   <!-- 5. Bespoke work -->
   <section class="section section--navy">
     <div class="wrap">
-      <SectionHead dark eyebrow="Bespoke tools" title="From your spreadsheet to your own tool" lede="Bring the spreadsheet or process you use today. We keep the logic that works, fix what doesn't, and give it a clear, protected interface in your branding." />
+      <SectionHead dark eyebrow="Bespoke tools" title="From your spreadsheet to your own tool" lede="Bring us the spreadsheet or process you use today. We keep the logic that works, fix what doesn't, and give it a clear screen in your branding that nobody can accidentally break." />
       <ol class="flow">
         <li class="flow-step">
           <div class="flow-vis flow-vis--sheet" aria-hidden="true">
@@ -112,7 +112,7 @@ const steps = [
             <span class="fs-tabs"><b>v7 FINAL</b><b>OLD</b><b>Dave</b></span>
           </div>
           <h3>Your spreadsheet or process</h3>
-          <p>We work through what it really calculates, including the rules nobody remembers adding.</p>
+          <p>We work out what it really calculates, including the rules nobody remembers adding.</p>
         </li>
         <li class="flow-step">
           <div class="flow-vis flow-vis--rules" aria-hidden="true">
@@ -121,7 +121,7 @@ const steps = [
             <span>Approve over <b>£100k</b></span>
           </div>
           <h3>Your rules, written down</h3>
-          <p>Pricing, commission and approval rules become clear settings, tested against your own worked examples.</p>
+          <p>Your pricing, commission and approval rules become clear settings, tested against your own worked examples.</p>
         </li>
         <li class="flow-step">
           <div class="flow-vis flow-vis--tool" aria-hidden="true">
@@ -130,7 +130,7 @@ const steps = [
             <span class="ft-bars"><i></i><i></i><i></i><i></i></span>
           </div>
           <h3>Your tool, your branding</h3>
-          <p>A browser tool with protected calculations, charts and print-ready reports, hosted by us or by you.</p>
+          <p>A tool that runs in the browser, with protected calculations, charts and print-ready reports. We can host it, or you can.</p>
         </li>
       </ol>
       <div class="bespoke-foot">
@@ -143,14 +143,14 @@ const steps = [
           <a class="btn btn--secondary" href="/bespoke-solutions/">What we build</a>
         </div>
       </div>
-      <p class="bespoke-exp">Built by people with more than 30 years in sales, commercial management and business performance.</p>
+      <p class="bespoke-exp">Built by people who spent more than 30 years in sales, commercial management and business performance before building tools for them.</p>
     </div>
   </section>
 
   <!-- 6. How it works -->
   <section class="section">
     <div class="wrap">
-      <SectionHead eyebrow="How it works" title="Four stages, no surprises" action={{ label: 'The full process', href: '/how-it-works/' }} />
+      <SectionHead eyebrow="How it works" title="Four stages, and no surprises" action={{ label: 'The full process', href: '/how-it-works/' }} />
       <ol class="steps">
         {steps.map((s) => <li class={`tone-${s.tone}`}><span class="step-n">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
       </ol>
@@ -161,12 +161,12 @@ const steps = [
   <section class="section section--sand">
     <div class="wrap price-wrap">
       <div>
-        <SectionHead eyebrow="Pricing" title="Clear starting prices" lede="Starting points, not fixed prices. You get a fixed price in writing before any build starts." />
+        <SectionHead eyebrow="Pricing" title="Clear starting prices" lede="These are starting points. You'll get a fixed price in writing before any build begins." />
         <div class="cta-card">
-          <h3>Have a business problem that needs a better tool?</h3>
-          <p>Tell us what you're trying to calculate, track or decide. A few sentences is enough to start.</p>
+          <h3>Got a problem that needs a better tool?</h3>
+          <p>Tell us what you're trying to work out, track or decide. A few sentences is plenty to get started.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="/contact/">Discuss your project</a>
+            <a class="btn btn--primary" href="/contact/">Talk to us about it</a>
             <a class="btn btn--ghost" href="/business-tools/">Explore free tools</a>
           </div>
         </div>

@@ -20,7 +20,10 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
   title={s.title}
   description={s.description}
   breadcrumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}
-  jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.title, description: s.description, provider: { '@type': 'Organization', name: site.name, url: site.url }, areaServed: { '@type': 'Country', name: 'United Kingdom' }, audience: { '@type': 'BusinessAudience', name: s.forWho }, offers: { '@type': 'Offer', priceCurrency: 'GBP', price: String(s.priceFrom), description: 'Starting price for a version built around your rules, excluding VAT' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
 >
   <section class="sol-hero">
     <div class="wrap">
@@ -34,12 +37,12 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
           <h1>{s.name}</h1>
           <p class="lede">{s.short}</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href={`/contact/?type=${s.slug}`}>Discuss Your Requirements</a>
+            <a class="btn btn--primary" href={`/contact/?type=${s.slug}`}>Talk to us about this</a>
             <a class="btn btn--secondary" href="/commercial-model-review/">Start with a review</a>
           </div>
         </div>
         <aside class="sol-aside">
-          <p class="sol-from">Bespoke version from <strong>{formatGBP0(s.priceFrom)}</strong> <span>ex VAT</span></p>
+          <p class="sol-from">Built for you from <strong>{formatGBP0(s.priceFrom)}</strong> <span>ex VAT</span></p>
           <p><strong>For:</strong> {s.forWho}</p>
         </aside>
       </div>
@@ -48,7 +51,7 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 
   <section class="section section--paper section--tight no-print">
     <div class="wrap sol-problem">
-      <h2>The problem</h2>
+      <h2>The problem it solves</h2>
       <p class="lede">{s.problem}</p>
     </div>
   </section>
@@ -68,7 +71,7 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
     <section class="section section--tight no-print">
       <div class="wrap">
         <h2>Try the core models</h2>
-        <p class="lede">The hub is built for each client from these working models, which you can use free now.</p>
+        <p class="lede">We build each hub from these working models. You can try them free right now.</p>
         <ul class="core-list">{s.coreTools?.map((t) => <li><a class="arrow-link" href={t.href}>{t.label}</a></li>)}</ul>
       </div>
     </section>
@@ -81,16 +84,16 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
         <ul class="ticks">{s.shows.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div>
-        <h2 class="h-sm">What a bespoke version adds</h2>
+        <h2 class="h-sm">What the version we build for you adds</h2>
         <ul class="ticks">{s.bespoke.map((x) => <li>{x}</li>)}</ul>
-        <p class="nf-hint">Built around your rules from our tested core. From {formatGBP0(s.priceFrom)} ex VAT, fixed price agreed in writing. <a href="/pricing/">Pricing</a></p>
+        <p class="nf-hint">Built around your rules, starting from our tested core. From {formatGBP0(s.priceFrom)} plus VAT, with a fixed price agreed in writing. <a href="/pricing/">Pricing</a></p>
       </div>
     </div>
   </section>
 
   <section class="section section--tight no-print">
     <div class="wrap--narrow faq">
-      <h2 class="h-sm">Questions</h2>
+      <h2 class="h-sm">Common questions</h2>
       {s.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>

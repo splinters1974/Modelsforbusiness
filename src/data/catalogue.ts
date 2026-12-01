@@ -35,7 +35,7 @@ export const categories: Category[] = [
     name: 'Sales and commercial',
     short: 'Commission, pipeline, margin and pricing.',
     description:
-      'Tools for sales leaders and commercial teams: commission plans, pipeline forecasts, margin checks and project pricing.',
+      'For sales leaders and commercial teams: work out commission, forecast your pipeline, check margins and price projects properly.',
     icon: 'pulse',
     tone: 'mint',
   },
@@ -44,7 +44,7 @@ export const categories: Category[] = [
     name: 'Finance and investment',
     short: 'Investment returns, break-even and cash flow.',
     description:
-      'Tools for finance teams and directors weighing up investments, cash and the point at which a product or service pays for itself.',
+      "For finance teams and directors weighing up an investment, planning cash, or checking when a product or service starts to pay for itself.",
     icon: 'pound',
     tone: 'sky',
   },
@@ -53,7 +53,7 @@ export const categories: Category[] = [
     name: 'Business performance',
     short: 'Targets, actuals, forecasts and budgets.',
     description:
-      'Dashboards and planners for tracking revenue and spend against plan, with clear red, amber and green reporting.',
+      'Dashboards and planners that show how revenue and spending are tracking against plan, with clear red, amber and green status.',
     icon: 'bars',
     tone: 'sand',
   },
@@ -61,7 +61,7 @@ export const categories: Category[] = [
     id: 'people-hr',
     name: 'People and HR',
     short: 'The true cost of employing someone.',
-    description: 'Tools for HR managers and finance teams planning headcount, pay and reward.',
+    description: 'For HR managers and finance teams planning headcount, pay and reward, starting with what an employee really costs.',
     icon: 'people',
     tone: 'clay',
   },

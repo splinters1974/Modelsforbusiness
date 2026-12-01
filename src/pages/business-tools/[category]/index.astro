@@ -12,14 +12,14 @@ const { category } = Astro.props as { category: Category };
 const tools = toolsIn(category.id);
 ---
 <Base
-  title={`${category.name} tools`}
-  description={`${category.description} Free online tools for UK businesses, no sign-up.`}
+  title={`Free ${category.name} Calculators and Tools for UK Businesses`}
+  description={`${category.description} Free, no sign-up.`}
   breadcrumbs={[{ label: 'Business Tools', href: '/business-tools/' }, { label: category.name }]}
 >
   <section class={`section section--tight pt-4 section--tone cat-head tone-${category.tone}`}>
     <div class="wrap">
       <Eyebrow label="Business tools" />
-      <h1>{category.name} tools</h1>
+      <h1>Free {category.name.toLowerCase()} tools</h1>
       <p class="lede">{category.description}</p>
     </div>
   </section>

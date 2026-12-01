@@ -5,20 +5,20 @@ import Eyebrow from '../components/Eyebrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const principles = [
-  ['Business outcome first', 'You are buying a better decision, a faster process or a protected margin. The technology is how we get there, not the point.'],
-  ['Practical over clever', 'If a simpler tool solves the problem, we build the simpler tool. If a spreadsheet is the right answer, we say so.'],
-  ['Transparent calculations', 'Every tool explains its method. You should be able to check any number it gives you.'],
-  ['Honest pricing', 'Published starting prices and a fixed price in writing before work starts.'],
-  ['Your data stays yours', 'Our public tools run in your browser and store nothing. Bespoke work follows a written data agreement.'],
-  ['Direct relationship', 'You deal with the people who understand your requirement and build your tool.'],
+  ['We start with the decision', "Before we talk about screens, we want to know what you're trying to decide and what goes wrong today. That's what you're paying for."],
+  ['We build the simplest thing that works', "If a small calculator fixes the problem, that's what we'll suggest. If your spreadsheet is fine as it is, we'll tell you."],
+  ['You can check every number', 'Every tool shows how it calculates, so your finance team can follow the working and challenge it.'],
+  ['You know the price up front', "Our starting prices are published, and you'll have a fixed price in writing before any work begins."],
+  ['Your data stays yours', 'Our free tools run in your browser and store nothing. Custom work is covered by a written data agreement.'],
+  ["You'll talk to the people doing the work", 'No account managers in between. The people who scope your tool are the people who build it.'],
 ];
 ---
 <Base
-  title="About Models for Business"
-  description="Models for Business combines more than 30 years of sales, commercial and business performance experience with modern development to build practical business tools."
+  title="About Us: Commercial Tools from People Who Have Run Sales Teams"
+  description="We build custom business calculators and commercial tools for UK firms, drawing on 30 years in sales, commercial management and business performance."
   breadcrumbs={[{ label: 'About' }]}
 >
-  <PageHero eyebrow="About" title="Commercial experience, turned into practical tools" lede="Models for Business designs and builds affordable digital tools that help organisations improve commercial performance, simplify processes and make better-informed decisions." />
+  <PageHero eyebrow="About" title="We've sat where you sit" lede="Models for Business builds calculators, dashboards and commercial tools for UK businesses. We spent 30 years in sales, commercial and performance roles before we started building them, so we know what the numbers are for." />
 
   <section class="section">
     <div class="wrap split2">
@@ -27,9 +27,9 @@ const principles = [
         <h2>The gap between a spreadsheet and a software project</h2>
       </div>
       <div class="prose">
-        <p>Most businesses run important decisions through spreadsheets: pricing, commission, forecasts, investment cases. They work until they become critical, shared and fragile.</p>
-        <p>The usual alternatives are an off-the-shelf product that almost fits, or a software project that costs more than the problem. We sit between the two: tools built around your process and your calculations, at a price that makes sense for a business of 10 to 250 people.</p>
-        <p>We bring more than 30 years of experience in sales, commercial management and business performance. That shapes everything we build: we know which numbers a sales director needs on a Monday morning, how margin leaks out of a quote, and what a board will challenge in an investment case.</p>
+        <p>Most businesses make their biggest commercial calls in spreadsheets: what to charge, what to pay the sales team, whether to invest. That works well for a while. Then the file gets shared, copied and patched, and one day nobody is quite sure which version is right.</p>
+        <p>The usual fixes are an off-the-shelf product that almost fits, or a software project that costs more than the problem it solves. We work in the gap between the two. We build tools around your own process and calculations, at a price that makes sense for a business of 10 to 250 people.</p>
+        <p>Our background is commercial, not technical. We've run sales teams, set commission plans, signed off quotes and defended investment cases to boards. So we know which numbers a sales director wants on a Monday morning, where margin quietly leaks out of a quote, and which assumptions a finance director will question first.</p>
       </div>
     </div>
   </section>
@@ -37,7 +37,7 @@ const principles = [
   <section class="section section--paper">
     <div class="wrap">
       <Eyebrow idx="02" label="How we work" />
-      <h2>Six principles</h2>
+      <h2>What you can expect from us</h2>
       <div class="ruled ruled--3 mt-6">
         {principles.map(([t, d]) => <div><h3 class="pr">{t}</h3><p class="pr-d">{d}</p></div>)}
       </div>
@@ -48,10 +48,11 @@ const principles = [
     <div class="wrap split2">
       <div>
         <Eyebrow idx="03" label="Who we work with" />
-        <h2>Built for UK businesses</h2>
+        <h2>Who we work with</h2>
       </div>
       <div class="prose">
-        <p>Our core clients are UK small and medium-sized businesses: owners, managing directors, and commercial, sales, finance and operations leaders. We also work with professional services firms, consultants and accountants who want tools for their own clients, and with larger and public sector organisations that need something specific built quickly.</p>
+        <p>Mostly UK small and medium-sized businesses. The people we talk to are usually owners and managing directors, or the leaders of sales, commercial, finance and operations teams.</p>
+        <p>We also build tools for consultants and accountants to use with their own clients, and for larger and public sector organisations that need one specific thing built quickly and properly.</p>
       </div>
     </div>
   </section>

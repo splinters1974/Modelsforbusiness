@@ -1,0 +1,34 @@
+# Models for Business
+
+> Models for Business (modelsforbusiness.co.uk) offers free online business calculators for UK businesses, and builds custom commercial tools (commission calculators, quote and margin approval tools, sales performance dashboards, investment case models and spreadsheet replacements) around a business's own rules. The team has more than 30 years of experience in sales, commercial management and business performance. Prices are published and exclude VAT; every build has a fixed price agreed in writing first.
+
+## Free tools (no sign-up, calculations run in the browser)
+
+- [Gross Profit and Margin Calculator](https://modelsforbusiness.co.uk/business-tools/sales-commercial/gross-profit-margin-calculator/): margin, mark-up, discount impact and price for a target margin
+- [Sales Commission Calculator](https://modelsforbusiness.co.uk/business-tools/sales-commercial/sales-commission-calculator/): tiered commission with thresholds, accelerators, caps and weightings
+- [Sales Pipeline Forecasting Tool](https://modelsforbusiness.co.uk/business-tools/sales-commercial/sales-pipeline-forecast/): weighted pipeline forecast, coverage and shortfall
+- [Project Pricing Calculator](https://modelsforbusiness.co.uk/business-tools/sales-commercial/project-pricing-calculator/): cost build-up and price from target gross margin
+- [Revenue Performance Dashboard](https://modelsforbusiness.co.uk/business-tools/business-performance/revenue-performance-dashboard/): quarterly revenue against target with RAG status
+- [Business Budget Planner](https://modelsforbusiness.co.uk/business-tools/business-performance/business-budget-planner/): phased budget, actuals, forecast and variance
+- [Business Investment Calculator](https://modelsforbusiness.co.uk/business-tools/finance-investment/business-investment-calculator/): payback, ROI, NPV and IRR with sensitivity
+- [Break-Even Calculator](https://modelsforbusiness.co.uk/business-tools/finance-investment/break-even-calculator/): break-even units and revenue, margin of safety
+- [Cash Flow Forecasting Tool](https://modelsforbusiness.co.uk/business-tools/finance-investment/cash-flow-forecast/): 12-month cash forecast with debtor days and VAT
+- [Employee Cost Calculator](https://modelsforbusiness.co.uk/business-tools/people-hr/employee-cost-calculator/): full UK employment cost including employer NI and pension
+
+## Services
+
+- [Custom business tools](https://modelsforbusiness.co.uk/bespoke-solutions/): calculators, dashboards and models built around your rules, from £1,250
+- [Spreadsheet transformation](https://modelsforbusiness.co.uk/spreadsheet-transformation/): Excel spreadsheets rebuilt as protected web apps, from £1,950
+- [Commercial Model Review](https://modelsforbusiness.co.uk/commercial-model-review/): written review of a pricing, commission or forecast spreadsheet, £495
+- [Solutions](https://modelsforbusiness.co.uk/solutions/): Commission and Incentive Designer, Quote Margin Guard, Commercial Performance Hub, Investment Case Builder
+- [Pricing](https://modelsforbusiness.co.uk/pricing/)
+
+## Guides
+
+- [What is the difference between margin and mark-up?](https://modelsforbusiness.co.uk/insights/margin-vs-mark-up/)
+- [The true cost of employing someone in the UK](https://modelsforbusiness.co.uk/insights/true-cost-of-employing-someone/)
+- [When should a business replace an Excel spreadsheet?](https://modelsforbusiness.co.uk/insights/when-to-replace-a-spreadsheet/)
+
+## Contact
+
+- [Contact form](https://modelsforbusiness.co.uk/contact/) or enquiries@modelsforbusiness.co.uk

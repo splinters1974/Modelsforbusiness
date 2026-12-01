@@ -203,3 +203,11 @@ Lattice was used as a reference for *how* colour is used, not which colours. The
 - Each tool category has a tone (`catalogue.ts`): Sales and commercial = mint, Finance = sky, Business performance = sand, People = clay, Projects = sage, Procurement = slate. Cards, chips, tool page headers and the method band follow it.
 - Each built example has its own tone (`examples.ts`).
 - Red, amber and green stay reserved for data status. Navy and teal stay the brand and button colours.
+
+## Copy and search pass (December 2026)
+
+- Voice: "we", plain and warm, contractions allowed. No slogans built on "X, not Y", no stock phrases ("solution", "whether you", "robust").
+- "Bespoke" kept in headings and navigation for UK feel; "custom" used in body copy, titles and FAQs for search reach.
+- Search priority is buyers: bespoke, spreadsheet, review, pricing and solution pages carry Service and FAQPage schema and open with a direct answer (what it is, who it's for, starting price).
+- Each free tool has a "How do I calculate..." FAQ with a worked example, for answer engines.
+- public/llms.txt lists tools, services and prices. **Update it when prices change.**

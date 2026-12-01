@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Base title="Insights: Practical Guides on Pricing, Forecasting and Business Tools" description="Practical, plain-English guides on margin, pricing, forecasting, business performance and replacing spreadsheets, for UK business owners and directors." breadcrumbs={[{ label: 'Insights' }]}>
-  <PageHero eyebrow="Insights" title="Practical guidance" lede="Plain-English guides on pricing, profitability, forecasting and the tools that support them." />
+  <PageHero eyebrow="Insights" title="Guides for people who make the commercial calls" lede="Short, plain-English guides on pricing, profit, forecasting and when a spreadsheet stops being the right tool. Written for owners, directors and anyone who has to stand behind the numbers." />
   <section class="section">
     <div class="wrap">
       <ul class="post-list">

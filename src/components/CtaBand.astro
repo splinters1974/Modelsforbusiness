@@ -1,10 +1,10 @@
 ---
 interface Props { heading?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
 const {
-  heading = 'Have a business problem that needs a better tool?',
-  text = 'Whether you have an existing spreadsheet that needs improving or an idea for a completely new business application, we can help you turn it into a practical digital solution.',
-  primary = { label: 'Discuss Your Project', href: '/contact/' },
-  secondary = { label: 'Explore Free Tools', href: '/business-tools/' },
+  heading = 'Got a spreadsheet or process that needs to work better?',
+  text = "Tell us what you're trying to work out, in a few sentences. We'll reply with honest thoughts on whether a tool would help, and roughly what it would cost.",
+  primary = { label: 'Talk to us about your project', href: '/contact/' },
+  secondary = { label: 'Try a free tool', href: '/business-tools/' },
 } = Astro.props;
 ---
 <section class="section section--navy cta-band">

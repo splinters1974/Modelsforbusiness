@@ -25,9 +25,9 @@ export const solutions: Solution[] = [
     slug: 'commission-incentive-designer',
     name: 'Commission and Incentive Designer',
     short: 'Design, compare and cost commission plans before you launch them.',
-    title: 'Commission Plan Design and Comparison Tool',
+    title: 'Commission Plan Design Tool: Compare and Cost Commission Plans',
     description: 'Compare commission plans side by side across your whole sales team: total cost, cost as a share of gross profit, winners and losers, and exposure in a strong year.',
-    problem: 'Most commission plans are changed in a spreadsheet the night before they are announced. Nobody checks what the new plan would have paid last year, who wins and loses, or what it costs if the team has a great year. Plans that pay on revenue alone quietly reward discounting.',
+    problem: "A lot of commission plans get changed in a spreadsheet the night before they're announced. Nobody checks what the new plan would have paid last year, who comes out better or worse, or what it would cost if the team had a great year. And plans that pay on revenue alone quietly reward discounting.",
     forWho: 'Sales directors, finance directors and HR teams changing or launching a commission or incentive scheme.',
     demo: 'commission-incentive-designer',
     shows: [
@@ -45,17 +45,18 @@ export const solutions: Solution[] = [
     ],
     priceFrom: 3500,
     faqs: [
-      { q: 'Can it use our real sales data?', a: 'The bespoke version imports your CRM or finance export so you can test a proposed plan against what actually happened. The demo uses fictional data and nothing you enter leaves your browser.' },
-      { q: 'Does it work out tax and National Insurance?', a: 'No. It models the cost of commission to the business before employer on-costs. A bespoke version can add employer National Insurance and pension.' },
+      { q: 'Can it use our real sales data?', a: "Yes. The version we build for you imports your CRM or finance export, so you can test a new plan against what really happened last year. The demo here uses made-up data, and nothing you enter leaves your browser." },
+      { q: 'Does it work out tax and National Insurance?', a: "Not in the demo. It shows the cost of commission to the business before employer on-costs. The version we build for you can add employer National Insurance and pension." },
+      { q: 'How much does a custom commission calculator cost?', a: 'A commission tool configured around your own plan rules starts from £3,500 plus VAT. A simpler single-plan calculator can start from £1,250. You get a fixed price in writing before we start.' },
     ],
   },
   {
     slug: 'quote-margin-guard',
     name: 'Quote Margin Guard',
     short: 'Every quote checked against your margin, value and risk rules before it goes out.',
-    title: 'Quote Approval and Margin Control Tool',
+    title: 'Quote Approval and Margin Control Software',
     description: 'Check every quote against your margin floor, value limits and commercial risks, see who must approve it, and print an approval record. Built for project-based businesses.',
-    problem: 'Margin is usually lost before the work starts: a quote priced by adding margin to cost, a discount agreed on the phone, a risky fixed price nobody senior saw. Approval rules exist in a policy document, but nothing enforces them at the moment the quote is built.',
+    problem: "Margin is usually lost before the work even starts. A quote gets priced by adding a margin percentage to cost, a discount is agreed on the phone, or a risky fixed price goes out without anyone senior seeing it. The approval rules exist in a policy document somewhere, but nothing checks them at the moment the quote is built.",
     forWho: 'Commercial directors, managing directors and estimating teams in construction, engineering, installation and other project businesses.',
     demo: 'quote-margin-guard',
     shows: [
@@ -74,8 +75,8 @@ export const solutions: Solution[] = [
     ],
     priceFrom: 3500,
     faqs: [
-      { q: 'We already have a CRM. Why not use that?', a: 'Most small-business CRMs record a price but do not check it. Quote Margin Guard sits alongside your CRM and can pass the approved quote into it.' },
-      { q: 'Can the approval rules change?', a: 'Yes. Thresholds, roles and risk questions are settings, not code, so you can tighten or relax them as the business changes.' },
+      { q: 'We already have a CRM. Why not use that?', a: "Most small-business CRMs record a price but don't check it. Quote Margin Guard sits alongside your CRM and can pass the approved quote into it." },
+      { q: 'Can we change the approval rules later?', a: "Yes. Limits, roles and risk questions are settings you can change yourself, so you can tighten or relax them as the business changes." },
     ],
   },
   {
@@ -84,7 +85,7 @@ export const solutions: Solution[] = [
     short: 'Targets, contracted revenue, weighted pipeline and forecast on one page.',
     title: 'Commercial Performance Dashboard for SMEs',
     description: 'One view of revenue and gross profit against target, contracted work, weighted pipeline and forecast, with honest red, amber and green status and a board one-pager.',
-    problem: 'Directors find out they have missed a quarter after it has ended. The numbers exist, but they live in a CRM export, a finance report and somebody\'s forecast spreadsheet, and they rarely agree.',
+    problem: "Too often, directors find out they've missed a quarter after it's already over. The numbers exist, but they're spread across a CRM export, a finance report and somebody's forecast spreadsheet, and they rarely agree with each other.",
     forWho: 'Managing directors, commercial and sales directors, and finance teams preparing monthly management or board reporting.',
     coreTools: [
       { label: 'Revenue Performance Dashboard', href: '/business-tools/business-performance/revenue-performance-dashboard/' },
@@ -104,16 +105,16 @@ export const solutions: Solution[] = [
     ],
     priceFrom: 4500,
     faqs: [
-      { q: 'Is this a replacement for a BI tool?', a: 'For most businesses of 10 to 250 people, yes. It answers the commercial questions directly without needing a data team to build and maintain reports.' },
+      { q: 'Is this a replacement for a BI tool like Power BI?', a: "For many businesses of 10 to 250 people, yes. It answers the commercial questions directly, without needing a data team to build and maintain reports." },
     ],
   },
   {
     slug: 'investment-case-builder',
     name: 'Investment Case Builder',
-    short: 'Business cases that stand up to a board or a bank.',
+    short: 'Investment cases that stand up to a board or a bank.',
     title: 'Business Investment Case Builder',
     description: 'Build investment cases with NPV, IRR, payback, sensitivity and a risk view, and produce a professional board paper.',
-    problem: 'Investment cases are built differently every time, with assumptions buried in formulas. Boards and lenders pick them apart, and decisions get delayed or made on gut feel.',
+    problem: "Investment cases tend to be built differently every time, with the assumptions buried in formulas. Boards and lenders pick them apart, and decisions get delayed or end up being made on gut feel.",
     forWho: 'Finance directors, managing directors and project sponsors preparing capital investment decisions.',
     coreTools: [
       { label: 'Business Investment Calculator', href: '/business-tools/finance-investment/business-investment-calculator/' },
@@ -133,7 +134,7 @@ export const solutions: Solution[] = [
     ],
     priceFrom: 3500,
     faqs: [
-      { q: 'Why not just use a spreadsheet template?', a: 'A template helps once. A shared tool means every case uses the same method and assumptions, so the board compares like with like.' },
+      { q: 'Why not just use a spreadsheet template?', a: "A template helps once. A shared tool means every case uses the same method and assumptions, so the board is comparing like with like." },
     ],
   },
 ];
