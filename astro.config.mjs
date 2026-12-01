@@ -2,12 +2,16 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
+import baseLinks from './src/integrations/base-links.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://modelsforbusiness.co.uk',
+  // Defaults are for the live domain. The GitHub Pages workflow overrides them:
+  // SITE_URL=https://splinters1974.github.io BASE_PATH=/Modelsforbusiness
+  site: process.env.SITE_URL ?? 'https://modelsforbusiness.co.uk',
+  base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
-  integrations: [preact(), sitemap({ filter: (page) => !page.includes('/thank-you/') })],
+  integrations: [preact(), sitemap({ filter: (page) => !page.includes('/thank-you/') }), baseLinks()],
   build: { format: 'directory' },
   experimental: {
     // Generates a hash-based Content Security Policy for every page,

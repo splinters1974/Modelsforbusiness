@@ -1,4 +1,5 @@
 /** @jsxImportSource preact */
+import { withBase } from '../lib/paths';
 import { APP_TYPES, CHARTS, COMPLEXITY, estimate, INPUTS, OUTPUTS, type EstimateInput } from '../lib/calc/estimate';
 import { gbp } from '../lib/format';
 import { FieldGroup, SelectField, Toggle } from './ui/fields';
@@ -19,7 +20,7 @@ export default function CostEstimator() {
     s.branding && 'Branding', s.exports && 'Report export', s.storage && 'Data storage', s.accounts && 'User accounts',
     s.integrations > 0 && `${s.integrations} integration(s)`, s.support !== 'none' && `Support: ${s.support}`,
   ].filter(Boolean).join('; ');
-  const href = `/contact/?type=estimate&estimate=${encodeURIComponent(`${gbp(r.low)} to ${gbp(r.high)}${r.quoteOnly ? ' plus scoped items' : ''}`)}&spec=${encodeURIComponent(summary)}`;
+  const href = withBase(`/contact/?type=estimate&estimate=${encodeURIComponent(`${gbp(r.low)} to ${gbp(r.high)}${r.quoteOnly ? ' plus scoped items' : ''}`)}&spec=${encodeURIComponent(summary)}`);
 
   return (
     <div class="tool est">

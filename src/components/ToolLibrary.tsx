@@ -1,4 +1,5 @@
 /** @jsxImportSource preact */
+import { withBase } from '../lib/paths';
 import { useMemo, useState } from 'preact/hooks';
 
 export interface LibraryItem {
@@ -63,12 +64,12 @@ export default function ToolLibrary({ items, categories }: { items: LibraryItem[
       </div>
       <p class="lib-count" role="status">{shown.length} tool{shown.length === 1 ? '' : 's'}</p>
       {shown.length === 0 ? (
-        <div class="note">No tools match that search. <a href="/contact/">Tell us what you're looking for</a>: if it's useful to others, we may build it.</div>
+        <div class="note">No tools match that search. <a href={withBase('/contact/')}>Tell us what you're looking for</a>: if it's useful to others, we may build it.</div>
       ) : (
         <ul class="lib-list">
           {shown.map((i) => (
             <li>
-              <a href={i.url} class="lib-item">
+              <a href={withBase(i.url)} class="lib-item">
                 <span class="lib-name">{i.name}</span>
                 <span class="lib-sum">{i.summary}</span>
                 <span class="lib-meta"><span class="tag tag--free">{i.access === 'free' ? 'Free' : 'Premium'}</span> {i.type} · {i.categoryName}</span>

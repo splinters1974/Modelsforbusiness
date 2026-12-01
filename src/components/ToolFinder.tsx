@@ -1,4 +1,5 @@
 /** @jsxImportSource preact */
+import { withBase } from '../lib/paths';
 import { useState } from 'preact/hooks';
 
 /**
@@ -90,15 +91,15 @@ export default function ToolFinder() {
           <div class="grid grid--2">
             <div>
               <p class="finder-h">Free tools to try now</p>
-              <ul>{r!.tools.map((t) => <li><a href={t.url}>{t.name}</a></li>)}</ul>
+              <ul>{r!.tools.map((t) => <li><a href={withBase(t.url)}>{t.name}</a></li>)}</ul>
             </div>
             <div>
               <p class="finder-h">Services that may fit</p>
-              {r!.services.map((s) => <p><a href={s.href}><strong>{s.title}</strong></a><br /><span class="nf-hint">{s.text}</span></p>)}
+              {r!.services.map((s) => <p><a href={withBase(s.href)}><strong>{s.title}</strong></a><br /><span class="nf-hint">{s.text}</span></p>)}
             </div>
           </div>
           <div class="btn-row mt-5">
-            <a class="btn btn--primary" href="/contact/">Discuss Your Requirements</a>
+            <a class="btn btn--primary" href={withBase('/contact/')}>Discuss Your Requirements</a>
             <button type="button" class="btn btn--ghost" onClick={() => { setA({}); setStep(0); }}>Start again</button>
           </div>
         </div>

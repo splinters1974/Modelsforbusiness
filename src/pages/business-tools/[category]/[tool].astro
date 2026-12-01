@@ -8,6 +8,7 @@ import { toolContent } from '../../../data/tool-content';
 import { mountedTools } from '../../../components/tools/registry';
 import ToolMount from '../../../components/tools/ToolMount.astro';
 import { site } from '../../../data/site';
+import { withBase } from '../../../lib/paths';
 
 export function getStaticPaths() {
   return liveTools.map((t) => ({ params: { category: t.category, tool: t.slug }, props: { tool: t } }));
@@ -20,7 +21,7 @@ const cat = categoryById(tool.category);
 const related = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice(0, 3);
 const others = related.length < 3 ? liveTools.filter((t) => t.category !== tool.category && t.featured).slice(0, 3 - related.length) : [];
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const url = new URL(toolUrl(tool), site.url).href;
+const url = new URL(withBase(toolUrl(tool)), Astro.site ?? site.url).href;
 ---
 <Base
   title={content.title}

@@ -5,6 +5,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import ToolLibrary from '../../components/ToolLibrary';
 import ToolFinder from '../../components/ToolFinder';
 import '../../styles/tools.css';
+import { withBase } from '../../lib/paths';
 import { categoryById, liveCategories, liveTools, toolUrl } from '../../data/catalogue';
 
 const items = liveTools
@@ -21,7 +22,7 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name }));
   breadcrumbs={[{ label: 'Business Tools' }]}
   jsonLd={[{
     '@context': 'https://schema.org', '@type': 'ItemList', name: 'Business tools',
-    itemListElement: items.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(t.url, 'https://modelsforbusiness.co.uk').href, name: t.name })),
+    itemListElement: items.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(withBase(t.url), Astro.site).href, name: t.name })),
   }]}
 >
   <section class="section section--tight pt-4">
