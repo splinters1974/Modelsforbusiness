@@ -16,10 +16,10 @@ export const site = {
 };
 
 export const primaryNav = [
+  { label: 'Free Tools', href: '/business-tools/' },
   { label: 'Solutions', href: '/solutions/' },
   { label: 'Bespoke', href: '/bespoke-solutions/' },
-  { label: 'Spreadsheet Transformation', href: '/spreadsheet-transformation/' },
-  { label: 'Free Tools', href: '/business-tools/' },
+  { label: 'Spreadsheets', href: '/spreadsheet-transformation/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Insights', href: '/insights/' },
   { label: 'About', href: '/about/' },

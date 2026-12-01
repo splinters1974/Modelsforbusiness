@@ -104,6 +104,10 @@ export interface Tool {
   rank: number;
   type: 'Calculator' | 'Model' | 'Dashboard' | 'Planner';
   keywords: string[];
+  /** Who it helps, in a few words. */
+  forWho?: string;
+  /** The decision it supports, phrased as the question someone is asking. */
+  decision?: string;
 }
 
 export const tools: Tool[] = [
@@ -114,6 +118,8 @@ export const tools: Tool[] = [
     summary: 'Model tiered commission with revenue and gross profit weightings, accelerators and staged payments.',
     status: 'live', level: 2, access: 'free', featured: true, rank: 1, type: 'Calculator',
     keywords: ['commission', 'sales', 'bonus', 'accelerator', 'ote'],
+    forWho: 'Sales and finance directors',
+    decision: 'What will this plan pay, and is it fair?',
   },
   {
     slug: 'sales-pipeline-forecast',
@@ -122,6 +128,8 @@ export const tools: Tool[] = [
     summary: 'Turn an opportunity list into a weighted, month-by-month forecast with target coverage and shortfall.',
     status: 'live', level: 2, access: 'free', featured: true, rank: 4, type: 'Model',
     keywords: ['pipeline', 'forecast', 'weighted', 'coverage', 'opportunities'],
+    forWho: 'Sales leaders',
+    decision: 'Do we have enough pipeline to hit target?',
   },
   {
     slug: 'gross-profit-margin-calculator',
@@ -130,6 +138,8 @@ export const tools: Tool[] = [
     summary: 'Gross profit, margin and mark-up side by side, plus discount impact and the price needed to hit a target margin.',
     status: 'live', level: 1, access: 'free', featured: true, rank: 2, type: 'Calculator',
     keywords: ['margin', 'mark-up', 'markup', 'gross profit', 'discount'],
+    forWho: 'Anyone setting prices',
+    decision: 'Is this price making the margin we need?',
   },
   {
     slug: 'project-pricing-calculator',
@@ -138,6 +148,8 @@ export const tools: Tool[] = [
     summary: 'Build up project costs, add contingency and price correctly from a target gross margin.',
     status: 'live', level: 2, access: 'free', rank: 5, type: 'Calculator',
     keywords: ['pricing', 'quote', 'project', 'contingency', 'margin'],
+    forWho: 'Estimators and commercial managers',
+    decision: 'What should we quote for this job?',
   },
   {
     slug: 'revenue-performance-dashboard',
@@ -146,6 +158,8 @@ export const tools: Tool[] = [
     summary: 'Quarterly targets, actuals, contracted and forecast revenue with year-to-date and full-year RAG status.',
     status: 'live', level: 2, access: 'free', featured: true, rank: 6, type: 'Dashboard',
     keywords: ['revenue', 'targets', 'dashboard', 'rag', 'performance'],
+    forWho: 'Directors reporting to a board',
+    decision: 'Are we ahead or behind plan, and by how much?',
   },
   {
     slug: 'business-investment-calculator',
@@ -154,6 +168,8 @@ export const tools: Tool[] = [
     summary: 'Payback, ROI, net present value and IRR for a capital investment, with sensitivity analysis.',
     status: 'live', level: 2, access: 'free', featured: true, rank: 3, type: 'Model',
     keywords: ['npv', 'irr', 'payback', 'roi', 'investment', 'capex'],
+    forWho: 'Finance directors and owners',
+    decision: 'Is this investment worth making?',
   },
   {
     slug: 'break-even-calculator',
@@ -162,6 +178,8 @@ export const tools: Tool[] = [
     summary: 'Contribution per unit, break-even volume and revenue, and the sales needed to reach a profit target.',
     status: 'live', level: 1, access: 'free', rank: 7, type: 'Calculator',
     keywords: ['break even', 'break-even', 'contribution', 'fixed costs'],
+    forWho: 'Owners launching a product or service',
+    decision: 'How much do we need to sell to cover costs?',
   },
   {
     slug: 'cash-flow-forecast',
@@ -170,6 +188,8 @@ export const tools: Tool[] = [
     summary: 'Twelve-month cash forecast with debtor days, VAT timing and capital spend, flagging any shortfall.',
     status: 'live', level: 2, access: 'free', rank: 8, type: 'Model',
     keywords: ['cash flow', 'forecast', 'debtor days', 'vat', 'overdraft'],
+    forWho: 'Owners and finance managers',
+    decision: 'Will we run short of cash this year?',
   },
   {
     slug: 'employee-cost-calculator',
@@ -178,6 +198,8 @@ export const tools: Tool[] = [
     summary: 'The full annual cost of employing someone in the UK, including employer NI and pension, using current HMRC rates.',
     status: 'live', level: 2, access: 'free', featured: true, rank: 2, type: 'Calculator',
     keywords: ['employee cost', 'employer ni', 'national insurance', 'pension', 'salary'],
+    forWho: 'HR and finance teams',
+    decision: 'What will this hire really cost?',
   },
   {
     slug: 'business-budget-planner',
@@ -186,6 +208,8 @@ export const tools: Tool[] = [
     summary: 'Annual budget by category, phased by month, with actuals, forecast and variance.',
     status: 'live', level: 2, access: 'free', rank: 9, type: 'Planner',
     keywords: ['budget', 'variance', 'forecast', 'planner'],
+    forWho: 'Budget holders',
+    decision: 'Where are we over or under budget?',
   },
 
   // ---- Next release (not published until built and verified) ----
