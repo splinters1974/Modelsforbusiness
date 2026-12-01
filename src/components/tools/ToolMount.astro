@@ -11,6 +11,8 @@ import BreakEven from './BreakEven';
 import CashFlow from './CashFlow';
 import EmployeeCost from './EmployeeCost';
 import Budget from './Budget';
+import CommissionDesigner from './CommissionDesigner';
+import QuoteGuard from './QuoteGuard';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
@@ -25,3 +27,5 @@ const { slug } = Astro.props;
 {slug === 'cash-flow-forecast' && <CashFlow client:load />}
 {slug === 'employee-cost-calculator' && <EmployeeCost client:load />}
 {slug === 'business-budget-planner' && <Budget client:load />}
+{slug === 'commission-incentive-designer' && <CommissionDesigner client:load />}
+{slug === 'quote-margin-guard' && <QuoteGuard client:load />}

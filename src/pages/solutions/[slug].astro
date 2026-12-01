@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ToolMount from '../../components/tools/ToolMount.astro';
+import { mountedTools } from '../../components/tools/registry';
+import '../../styles/tools.css';
+import { solutions, solutionUrl, type Solution } from '../../data/solutions';
+import { formatGBP0, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
+}
+const { solution: s } = Astro.props as { solution: Solution };
+if (s.demo && !mountedTools.has(s.demo)) throw new Error(`Solution demo ${s.demo} is not mounted`);
+const others = solutions.filter((x) => x.slug !== s.slug);
+const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title={s.title}
+  description={s.description}
+  breadcrumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+>
+  <section class="sol-hero">
+    <div class="wrap">
+      <div class="print-head">
+        <Logo size={34} />
+        <div class="meta"><strong>{s.name}</strong><br />Report date: {today}<br />{site.url.replace('https://', '')}</div>
+      </div>
+      <div class="sol-hero-grid no-print">
+        <div>
+          <p class="eyebrow"><span>Flagship solution</span></p>
+          <h1>{s.name}</h1>
+          <p class="lede">{s.short}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`/contact/?type=${s.slug}`}>Discuss Your Requirements</a>
+            <a class="btn btn--secondary" href="/commercial-model-review/">Start with a review</a>
+          </div>
+        </div>
+        <aside class="sol-aside">
+          <p class="sol-from">Bespoke version from <strong>{formatGBP0(s.priceFrom)}</strong> <span>ex VAT</span></p>
+          <p><strong>For:</strong> {s.forWho}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper section--tight no-print">
+    <div class="wrap sol-problem">
+      <h2>The problem</h2>
+      <p class="lede">{s.problem}</p>
+    </div>
+  </section>
+
+  {s.demo ? (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="demo-head no-print">
+          <h2>Try the working demo</h2>
+          <span class="tag tag--demo">Fictional data</span>
+        </div>
+        <ToolMount slug={s.demo} />
+        <p class="print-disclaimer">Demonstration using fictional data, produced at {site.url.replace('https://', '')}. Results are estimates, not financial, tax or legal advice.</p>
+      </div>
+    </section>
+  ) : (
+    <section class="section section--tight no-print">
+      <div class="wrap">
+        <h2>Try the core models</h2>
+        <p class="lede">The hub is built for each client from these working models, which you can use free now.</p>
+        <ul class="core-list">{s.coreTools?.map((t) => <li><a class="arrow-link" href={t.href}>{t.label}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper no-print">
+    <div class="wrap grid grid--2">
+      <div>
+        <h2 class="h-sm">What {s.demo ? 'the demo' : 'it'} shows</h2>
+        <ul class="ticks">{s.shows.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h-sm">What a bespoke version adds</h2>
+        <ul class="ticks">{s.bespoke.map((x) => <li>{x}</li>)}</ul>
+        <p class="nf-hint">Built around your rules from our tested core. From {formatGBP0(s.priceFrom)} ex VAT, fixed price agreed in writing. <a href="/pricing/">Pricing</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight no-print">
+    <div class="wrap--narrow faq">
+      <h2 class="h-sm">Questions</h2>
+      {s.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="section section--tight section--rule no-print">
+    <div class="wrap">
+      <h2 class="h-sm">Other solutions</h2>
+      <div class="ruled ruled--3 mt-5">
+        {others.map((o) => <a class="sol-mini" href={solutionUrl(o)}><strong>{o.name}</strong><span>{o.short}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Not sure where to start?" text="Send us the spreadsheet or process you use today. A Commercial Model Review tells you what's wrong with it and what a better tool would look like." primary={{ label: 'Book a Commercial Model Review', href: '/commercial-model-review/' }} secondary={{ label: 'Discuss your project', href: '/contact/' }} />
+</Base>
+<style>
+  .sol-hero { padding: 0 0 var(--s6); }
+  .sol-hero-grid { display: grid; gap: var(--s6); align-items: end; }
+  @media (min-width: 62rem) { .sol-hero-grid { grid-template-columns: 1.6fr 1fr; } }
+  .sol-hero h1 { font-size: var(--step-5); }
+  .sol-aside { border-left: 3px solid var(--teal); padding-left: var(--s4); color: var(--ink-2); font-size: 0.94rem; }
+  .sol-from { font-size: 1rem; }
+  .sol-from strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); }
+  .sol-from span { font-size: 0.8rem; color: var(--ink-3); }
+  .sol-problem h2 { font-size: var(--step-3); }
+  .sol-problem .lede { max-width: 50rem; margin: 0; }
+  .demo-head { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); }
+  .demo-head h2 { margin: 0; font-size: var(--step-3); }
+  .core-list { list-style: none; padding: 0; display: grid; gap: var(--s3); }
+  .ticks { list-style: none; padding: 0; }
+  .ticks li { padding-left: 1.5rem; position: relative; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .sol-mini { display: grid; gap: var(--s2); text-decoration: none; color: inherit; }
+  .sol-mini strong { font-family: var(--font-display); color: var(--navy); }
+  .sol-mini span { font-size: 0.92rem; color: var(--ink-2); }
+  .sol-mini:hover strong { color: var(--teal-dark); }
+  .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
+</style>

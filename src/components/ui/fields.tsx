@@ -136,13 +136,14 @@ export function Toggle({ label, checked, onChange }: { label: string; checked: b
 }
 
 export function Segmented<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
+  const group = useId();
   return (
     <fieldset class="seg">
       <legend class="nf-label">{label}</legend>
       <div class="seg-row">
         {options.map((o) => (
           <label class={`seg-opt ${o.value === value ? 'is-on' : ''}`}>
-            <input type="radio" name={label} value={o.value} checked={o.value === value} onChange={() => onChange(o.value)} class="sr-only" />
+            <input type="radio" name={group} value={o.value} checked={o.value === value} onChange={() => onChange(o.value)} class="sr-only" />
             {o.label}
           </label>
         ))}

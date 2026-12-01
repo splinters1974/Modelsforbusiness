@@ -1,5 +1,25 @@
 # Stage 1: proposition, design direction and decisions for approval
 
+## Decisions made (1 December 2026)
+
+Following the competitor assessment (13 sites, report delivered separately):
+
+| # | Decision | Outcome |
+|---|---|---|
+| 1 | Repositioning | **Approved.** Lead with commercial decision applications (flagship solutions). Bespoke work stays prominent; free calculators kept but shown as a small part of the site. |
+| 2 | Pricing | **Approved.** £295 tier removed. Commercial Model Review £495 (credited within 60 days); focused tools from £1,250; spreadsheet transformation from £1,950; flagship applications from £3,500; Commercial Performance Hub from £4,500; multi-user applications quoted. Support £39 / £95 / £195 a month. To be tested on the first three clients. |
+| 3 | Founder visibility | **Not at this stage.** Site stays anonymous; credibility rests on working demos and the review offer. |
+| 4 | First flagships | **Approved.** Commission and Incentive Designer, then Quote Margin Guard. Both built as working demos. |
+| 5 | mikemelling.com / methodandmeasure.co.uk | Awaiting confirmation of intended competitors. |
+
+Consequences recorded here:
+- Navigation: Solutions added first; "Business Tools" renamed "Free Tools"; Contact moved out of the top menu (the header button goes to it).
+- Estimator weights revised to the new price structure (`src/lib/calc/estimate.ts`). The £6,000 base for a bespoke application is an estimator assumption only, not a published price.
+- Generic tools from the original list of 20 (loan, pricing and discount, marketing ROI, energy cost, solar) are no longer planned.
+
+---
+
+
 This answers the ten items in section 52 of the brief. Stage 1 has been built on the
 `stage-1-foundation` branch so the direction can be judged on a working site rather
 than on paper. Nothing is deployed to production until the decisions in section 10 are made.

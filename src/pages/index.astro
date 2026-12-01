@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Icon from '../components/Icon.astro';
-import ToolCard from '../components/ToolCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SpreadsheetCompare from '../components/SpreadsheetCompare.astro';
 import HeroDemo from '../components/HeroDemo';
 import '../styles/tools.css';
-import { categoryUrl, liveCategories, liveTools, toolsIn, toolUrl } from '../data/catalogue';
+import { liveTools, toolUrl } from '../data/catalogue';
 import { developmentPrices, formatGBP0, site } from '../data/site';
+import { solutions, solutionUrl } from '../data/solutions';
 import { getCollection } from 'astro:content';
 
 const featured = liveTools.filter((t) => t.featured).sort((a, b) => a.rank - b.rank).slice(0, 6);
@@ -24,7 +24,7 @@ const problems = [
 ];
 ---
 <Base
-  title="Models for Business: Bespoke Business Calculators, Models and Dashboards"
+  title="Models for Business: Commercial Decision Applications for UK Businesses"
   brandTitle={false}
   description={site.description}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]}
@@ -33,17 +33,17 @@ const problems = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">Business tools for UK organisations</p>
+        <p class="hero-kicker">Commercial decision applications for UK businesses</p>
         <h1>Practical tools.<br />Better business decisions.</h1>
-        <p class="lede">We design and build bespoke business calculators, financial models, dashboards and digital applications that help organisations improve performance, save time and simplify the way they work.</p>
+        <p class="lede">We build the tools directors use to price, pay, forecast and invest: commission plans, quote approvals, performance dashboards and investment cases, built around your rules by people who have run commercial teams.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
-          <a class="btn btn--secondary" href="/business-tools/">Explore Free Tools</a>
+          <a class="btn btn--secondary" href="/solutions/">See the solutions</a>
         </div>
         <ul class="hero-proof">
-          <li><Icon name="check" size={18} /> Over 30 years of commercial experience</li>
-          <li><Icon name="check" size={18} /> Published starting prices</li>
-          <li><Icon name="check" size={18} /> {liveTools.length} free tools, no sign-up</li>
+          <li><Icon name="check" size={18} /> 30+ years running commercial teams</li>
+          <li><Icon name="check" size={18} /> Fixed price before work starts</li>
+          <li><Icon name="check" size={18} /> Working demos, not mock-ups</li>
         </ul>
       </div>
       <div class="hero-demo">
@@ -53,12 +53,55 @@ const problems = [
     </div>
   </section>
 
-  <!-- 2. Problems -->
+  <!-- 2. Flagship solutions -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <Eyebrow idx="01" label="Solutions" />
+          <h2>Built for the decisions that make or lose money</h2>
+        </div>
+        <p class="lede">Each starts from a tested core and is shaped around your plans, thresholds and reporting. Try the working demos with fictional data.</p>
+      </div>
+      <div class="ruled ruled--2 sol-grid">
+        {solutions.map((x) => (
+          <a class="sol-card" href={solutionUrl(x)}>
+            <span class="sol-card-tag">{x.demo ? 'Working demo' : 'Core models live'}</span>
+            <h3>{x.name}</h3>
+            <p>{x.short}</p>
+            <span class="sol-card-foot"><span class="num">from {formatGBP0(x.priceFrom)}</span><span class="arrow-link">{x.demo ? 'Try the demo' : 'See the solution'}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bespoke -->
+  <section class="section section--rule">
+    <div class="wrap split">
+      <div>
+        <Eyebrow idx="02" label="Bespoke solutions" />
+        <h2>Your business. Your processes. Your tools.</h2>
+        <p class="lede">Start from one of our existing tools or from a blank page. Either way, it is built around the way you already work, not the other way round.</p>
+        <a class="arrow-link" href="/bespoke-solutions/">What we build</a>
+      </div>
+      <ul class="benefits">
+        <li><strong>Built around existing processes.</strong> We learn how you work before we design anything.</li>
+        <li><strong>Your calculations.</strong> Your pricing rules, commission plan or approval thresholds, exactly.</li>
+        <li><strong>Your branding.</strong> Logo, colours and report design, for internal or customer use.</li>
+        <li><strong>Interactive reporting.</strong> Charts, scenarios and print-ready reports included.</li>
+        <li><strong>Flexible functionality.</strong> Start simple and add to it as the business needs.</li>
+        <li><strong>Optional hosting and support.</strong> We can run it for you, or hand it over.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Problems -->
   <section class="section section--paper">
     <div class="wrap">
       <div class="section-head section-head--split">
         <div>
-          <Eyebrow idx="01" label="Problems we solve" />
+          <Eyebrow idx="03" label="Problems we solve" />
           <h2>Most business problems don't need a software project. They need a better tool.</h2>
         </div>
         <p class="lede">If any of these sound familiar, a tailored digital tool is often quicker and cheaper to put right than you'd expect.</p>
@@ -72,46 +115,6 @@ const problems = [
           </div>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- 3. Categories -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <Eyebrow idx="02" label="Business tools" />
-          <h2>Free tools for everyday commercial decisions</h2>
-        </div>
-        <p class="lede">Every tool runs in your browser, explains its method and can be adapted to your business.</p>
-      </div>
-      <div class="cat-grid">
-        {liveCategories.map((c) => (
-          <a class="cat" href={categoryUrl(c.id)}>
-            <span class="cat-icon"><Icon name={c.icon} /></span>
-            <span class="cat-body">
-              <h3>{c.name}</h3>
-              <p>{c.short}</p>
-              <span class="cat-list">{toolsIn(c.id).map((t) => t.name).join(' · ')}</span>
-            </span>
-            <span class="cat-arrow" aria-hidden="true">→</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Featured tools -->
-  <section class="section section--paper section--tight">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <Eyebrow idx="03" label="Featured tools" />
-          <h2>Open one and use it now</h2>
-        </div>
-        <p><a class="arrow-link" href="/business-tools/">See all {liveTools.length} tools</a></p>
-      </div>
-      <div class="grid grid--3">{featured.map((t) => <ToolCard tool={t} />)}</div>
     </div>
   </section>
 
@@ -133,30 +136,10 @@ const problems = [
     </div>
   </section>
 
-  <!-- 6. Bespoke -->
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <Eyebrow idx="05" label="Bespoke solutions" />
-        <h2>Your business. Your processes. Your tools.</h2>
-        <p class="lede">Start from one of our existing tools or from a blank page. Either way, it is built around the way you already work, not the other way round.</p>
-        <a class="arrow-link" href="/bespoke-solutions/">What we build</a>
-      </div>
-      <ul class="benefits">
-        <li><strong>Built around existing processes.</strong> We learn how you work before we design anything.</li>
-        <li><strong>Your calculations.</strong> Your pricing rules, commission plan or approval thresholds, exactly.</li>
-        <li><strong>Your branding.</strong> Logo, colours and report design, for internal or customer use.</li>
-        <li><strong>Interactive reporting.</strong> Charts, scenarios and print-ready reports included.</li>
-        <li><strong>Flexible functionality.</strong> Start simple and add to it as the business needs.</li>
-        <li><strong>Optional hosting and support.</strong> We can run it for you, or hand it over.</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- 7. How it works -->
   <section class="section section--paper section--tight">
     <div class="wrap">
-      <Eyebrow idx="06" label="How it works" />
+      <Eyebrow idx="05" label="How it works" />
       <h2>Four stages, no surprises</h2>
       <ol class="steps">
         <li><span class="step-n">1</span><h3>Understand</h3><p>We learn the business requirement and how you handle it today.</p></li>
@@ -164,7 +147,10 @@ const problems = [
         <li><span class="step-n">3</span><h3>Build and test</h3><p>You review a working prototype. Calculations are checked against your own examples.</p></li>
         <li><span class="step-n">4</span><h3>Launch and support</h3><p>We launch the tool and, if you want it, host and maintain it.</p></li>
       </ol>
-      <a class="arrow-link" href="/how-it-works/">More on how we work</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/commercial-model-review/">Start with a Commercial Model Review</a>
+        <a class="btn btn--ghost" href="/how-it-works/">More on how we work</a>
+      </div>
     </div>
   </section>
 
@@ -173,21 +159,21 @@ const problems = [
     <div class="wrap">
       <div class="section-head section-head--split">
         <div>
-          <Eyebrow idx="07" label="Indicative pricing" />
+          <Eyebrow idx="06" label="Indicative pricing" />
           <h2>Clear starting prices</h2>
         </div>
         <p class="lede">These are starting points. We'll give you a fixed price once we understand what you need.</p>
       </div>
       <div class="price-table" role="table" aria-label="Indicative starting prices">
-        {developmentPrices.slice(0, 5).map((p) => (
+        {developmentPrices.slice(0, 5).map((p) => p.from !== null && (
           <div class="price-row" role="row">
             <span role="cell" class="price-name">{p.service}</span>
             <span role="cell" class="price-detail">{p.detail}</span>
-            <span role="cell" class="price-from num"><small>from</small> {formatGBP0(p.from)}</span>
+            <span role="cell" class="price-from num">{p.service === 'Commercial Model Review' ? '' : <small>from</small>} {formatGBP0(p.from as number)}</span>
           </div>
         ))}
       </div>
-      <p class="price-foot">Prices exclude VAT. Databases, integrations, user accounts and advanced security are quoted separately. <a href="/pricing/">Full pricing</a></p>
+      <p class="price-foot">Prices exclude VAT. Multi-user tools, data storage, sign-in and integrations are quoted after a review. Hosting and support from £39 a month. <a href="/pricing/">Full pricing</a></p>
     </div>
   </section>
 
@@ -195,7 +181,7 @@ const problems = [
   <section class="section section--paper">
     <div class="wrap split">
       <div>
-        <Eyebrow idx="08" label="Commercial experience" />
+        <Eyebrow idx="07" label="Commercial experience" />
         <h2>Built by people who have run the numbers for real</h2>
       </div>
       <div>
@@ -206,7 +192,22 @@ const problems = [
     </div>
   </section>
 
-  <!-- 10. Insights -->
+  <!-- 10. Free tools (small) -->
+  <section class="section section--paper section--tight">
+    <div class="wrap free-strip">
+      <div>
+        <Eyebrow idx="08" label="Free tools" />
+        <h2 class="h-sm">Free calculators for commercial teams</h2>
+        <p>Margin, pricing, commission, pipeline, investment and more. No sign-up, and nothing you enter leaves your browser.</p>
+        <a class="arrow-link" href="/business-tools/">All {liveTools.length} free tools</a>
+      </div>
+      <ul class="free-list">
+        {featured.map((t) => <li><a href={toolUrl(t)}>{t.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. Insights -->
   {insights.length > 0 && (
     <section class="section">
       <div class="wrap">
@@ -230,7 +231,7 @@ const problems = [
     </section>
   )}
 
-  <!-- 11. Final CTA -->
+  <!-- 12. Final CTA -->
   <CtaBand />
 </Base>
 
@@ -287,6 +288,22 @@ const problems = [
   .price-from small { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
   .price-foot { font-size: 0.88rem; color: var(--ink-2); margin-top: var(--s4); }
 
+  .sol-grid > * { padding: var(--s6); }
+  .sol-card { display: flex; flex-direction: column; gap: var(--s2); text-decoration: none; color: inherit; min-height: 13rem; }
+  .sol-card h3 { font-size: var(--step-2); margin: 0; }
+  .sol-card p { color: var(--ink-2); margin: 0; flex: 1; }
+  .sol-card-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }
+  .sol-card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding-top: var(--s3); border-top: 1px dashed var(--rule); }
+  .sol-card-foot .num { font-family: var(--font-display); font-weight: 800; color: var(--navy); }
+  .sol-card:hover h3 { color: var(--teal-dark); }
+  .sol-card:hover { background: #fbfcfd; }
+  .free-strip { display: grid; gap: var(--s5); }
+  @media (min-width: 56rem) { .free-strip { grid-template-columns: 1fr 1.3fr; align-items: center; } }
+  .free-strip p { color: var(--ink-2); }
+  .free-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); border-top: 1px solid var(--rule); }
+  .free-list li { margin: 0; border-bottom: 1px solid var(--rule); }
+  .free-list a { display: block; padding: var(--s3) var(--s2); text-decoration: none; font-weight: 600; color: var(--navy); font-size: 0.94rem; }
+  .free-list a:hover { color: var(--teal-dark); background: var(--white); }
   .insight { text-decoration: none; color: inherit; display: block; }
   .insight:hover h3 { color: var(--teal-dark); }
   .insight-topic { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }

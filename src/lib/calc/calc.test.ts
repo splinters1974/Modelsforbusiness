@@ -229,14 +229,14 @@ describe('budget', () => {
 import { estimate } from './estimate';
 describe('cost estimator', () => {
   it('base case and scoped items', () => {
-    // (595 + 150 + 200 + 150) × 1.25 = 1,368.75 + 250 + 250 = 1,868.75 → £1,850; × 1.6 = 2,990 → £3,000
-    const r = estimate({ type: 'advanced', inputs: 'some', complexity: 'moderate', outputs: 'few', charts: 'few', branding: true, exports: true, storage: false, accounts: false, integrations: 0, support: 'basic' });
-    expect(r.low).toBe(1850);
-    expect(r.high).toBe(3000);
-    expect(r.monthly).toBe(19);
+    // (3,500 + 250 + 300 + 200) × 1.2 = 5,100 + 250 + 250 = 5,600; × 1.5 = 8,400
+    const r = estimate({ type: 'flagship', inputs: 'some', complexity: 'moderate', outputs: 'few', charts: 'few', branding: true, exports: true, storage: false, accounts: false, integrations: 0, support: 'basic' });
+    expect(r.low).toBe(5600);
+    expect(r.high).toBe(8400);
+    expect(r.monthly).toBe(39);
     expect(r.quoteOnly).toBe(false);
-    const s = estimate({ type: 'calculator', inputs: 'few', complexity: 'simple', outputs: 'one', charts: 'none', branding: false, exports: false, storage: true, accounts: false, integrations: 2, support: 'none' });
-    expect(s.low).toBe(300); // 295 rounded to nearest £50
+    const s = estimate({ type: 'focused', inputs: 'few', complexity: 'simple', outputs: 'one', charts: 'none', branding: false, exports: false, storage: true, accounts: false, integrations: 2, support: 'none' });
+    expect(s.low).toBe(1250);
     expect(s.scoped).toEqual(['Data storage', '2 system integrations']);
   });
 });
@@ -247,5 +247,73 @@ describe('tool finder rules', () => {
     const r = recommend({ improve: 'profit', current: 'excel', goal: 'accuracy', users: 'team' });
     expect(r.tools[0].name).toBe('Gross Profit and Margin Calculator');
     expect(r.services[0].title).toBe('Spreadsheet transformation');
+  });
+});
+
+import { designCalc, planRatio, type PlanDesign } from './commissionDesign';
+describe('commission designer', () => {
+  const rev: PlanDesign = { name: 'A', basis: 'revenue', gpWeight: 0, otc: 10000, threshold: 0.5, accelerator: 2, cap: 2 };
+  const gpPlan: PlanDesign = { ...rev, name: 'B', basis: 'gp' };
+  it('payout ratio by basis', () => {
+    // 110% revenue: 1 + 0.1 × 2 = 1.2
+    expect(planRatio(rev, 1.1, 0.8)).toBeCloseTo(1.2);
+    // GP basis at 80%: 0.8
+    expect(planRatio(gpPlan, 1.1, 0.8)).toBeCloseTo(0.8);
+    // blend 50/50: 0.5 × 1.2 + 0.5 × 0.8 = 1.0
+    expect(planRatio({ ...rev, basis: 'blend', gpWeight: 0.5 }, 1.1, 0.8)).toBeCloseTo(1.0);
+  });
+  it('team comparison and discount flag', () => {
+    // Rep X: target 100k, revenue 110k at 20% margin vs 30% target.
+    //   GP 22k vs GP target 30k → 73.3%. Plan A pays 1.2 × 10k = 12,000; plan B pays 7,333.33
+    // Rep Y: target 100k, revenue 90k at 35% margin. GP 31.5k vs 30k → 105%.
+    //   Plan A 0.9 × 10k = 9,000; plan B (1 + 0.05 × 2) × 10k = 11,000
+    const r = designCalc({
+      reps: [
+        { id: 'x', name: 'X', revenueTarget: 100000, revenue: 110000, gpMargin: 0.2 },
+        { id: 'y', name: 'Y', revenueTarget: 100000, revenue: 90000, gpMargin: 0.35 },
+      ],
+      targetMargin: 0.3, planA: rev, planB: gpPlan,
+    });
+    expect(r.rows[0].a.pay).toBeCloseTo(12000);
+    expect(r.rows[0].b.pay).toBeCloseTo(7333.33, 1);
+    expect(r.rows[1].b.pay).toBeCloseTo(11000);
+    expect(r.planA.total).toBeCloseTo(21000);
+    expect(r.planA.discountRisk).toEqual(['X']);
+    expect(r.planB.discountRisk).toEqual([]);
+    // cost as % of GP under A: 21,000 ÷ 53,500
+    expect(r.planA.pctGp).toBeCloseTo(21000 / 53500);
+    expect(r.winners).toBe(1);
+    expect(r.losers).toBe(1);
+  });
+});
+
+import { quoteCalc, type ApprovalLevel } from './quoteGuard';
+describe('quote margin guard', () => {
+  const levels: ApprovalLevel[] = [
+    { id: 'sm', role: 'Sales manager', marginBelow: 0, valueAbove: Infinity, riskAtLeast: 999 },
+    { id: 'cd', role: 'Commercial director', marginBelow: 0.25, valueAbove: 50000, riskAtLeast: 3 },
+    { id: 'md', role: 'Managing director', marginBelow: 0.18, valueAbove: 250000, riskAtLeast: 6 },
+  ];
+  const base = { directCost: 30000, overheadRate: 0, contingencyRate: 0, floorMargin: 0.12, targetMargin: 0.3, levels, risks: [] };
+  it('standard authority when margin and value are fine', () => {
+    // price 45,000, cost 30,000 → margin 33.3%, under £50k
+    const r = quoteCalc({ ...base, price: 45000 });
+    expect(r.margin).toBeCloseTo(1 / 3);
+    expect(r.required.role).toBe('Sales manager');
+  });
+  it('escalates on margin and flags floor breach', () => {
+    // price 38,000 → margin 21.1%: below 25% (CD) but not 18% (MD)
+    expect(quoteCalc({ ...base, price: 38000 }).required.role).toBe('Commercial director');
+    // price 34,000 → margin 11.8%: below 12% floor → MD and breach
+    const r = quoteCalc({ ...base, price: 34000 });
+    expect(r.belowFloor).toBe(true);
+    expect(r.required.role).toBe('Managing director');
+    // target price for 30% = 30,000 ÷ 0.7 = 42,857.14
+    expect(r.targetPrice).toBeCloseTo(42857.14, 1);
+  });
+  it('escalates on risk score and value', () => {
+    const risks = [{ id: 'a', label: 'a', weight: 3, on: true }, { id: 'b', label: 'b', weight: 3, on: true }];
+    expect(quoteCalc({ ...base, price: 45000, risks }).required.role).toBe('Managing director');
+    expect(quoteCalc({ ...base, directCost: 60000, price: 90000 }).required.role).toBe('Commercial director');
   });
 });

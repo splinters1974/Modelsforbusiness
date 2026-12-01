@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const checks = [
+  ['Calculation errors', 'Broken references, hard-coded numbers in formulas, ranges that stop short, totals that double count.'],
+  ['Pricing logic', 'Margin confused with mark-up, overheads and contingency missing or applied to the wrong base, discounts with no floor.'],
+  ['Incentive effects', 'Commission plans that reward discounting, pay twice for the same deal, or cost far more than expected in a strong year.'],
+  ['Forecast honesty', 'Contracted revenue mixed with pipeline, probabilities nobody can justify, close dates that never move.'],
+  ['Hidden assumptions', 'Rates, inflation, payment terms and thresholds buried in formulas instead of shown as inputs.'],
+  ['Control and risk', 'Who can change what, how many versions exist, and what happens when the one person who understands it is away.'],
+];
+const steps = [
+  ['Tell us about it', 'Describe the spreadsheet or process and the decision it supports. A few sentences is enough.'],
+  ['Agree how we see it', 'A screen-share walkthrough, or a secure file transfer agreed in writing. We sign an NDA on request. We never ask you to upload files through this website.'],
+  ['We review it', 'We work through the logic, test it against worked examples and note every issue with the money at stake.'],
+  ['You get a written report', 'Findings ranked by commercial impact, fixes you can make yourself, and, if it is worth doing, an outline and fixed price for a better tool.'],
+];
+---
+<Base
+  title="Commercial Model Review: Check Your Pricing, Commission or Forecast Spreadsheet"
+  description="A fixed-price written review of the spreadsheet behind your pricing, commission, forecast or investment decisions. £495, credited against any build within 60 days."
+  breadcrumbs={[{ label: 'Commercial Model Review' }]}
+>
+  <PageHero eyebrow="Commercial Model Review" title="Find out what your spreadsheet is really telling you" lede="A fixed-price written review of the spreadsheet or process behind a commercial decision: pricing, commission, forecasting, budgets or investment cases. Reviewed by people who have run those processes, not just built them.">
+    <div class="review-price">
+      <span class="num">£495</span>
+      <span>fixed fee, ex VAT. Credited in full against any build that starts within 60 days.</span>
+    </div>
+    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=review">Book a review</a><a class="btn btn--secondary" href="#what-we-check">What we check</a></div>
+  </PageHero>
+
+  <section class="section" id="what-we-check">
+    <div class="wrap">
+      <Eyebrow idx="01" label="What we check" />
+      <h2>Six things that quietly cost money</h2>
+      <div class="ruled ruled--3 mt-6">
+        {checks.map(([t, d]) => <div><h3 class="rv-h">{t}</h3><p class="rv-d">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="02" label="How it works" />
+        <h2>Four steps</h2>
+        <p class="lede">We agree the timescale when you book, based on the size of what we are reviewing.</p>
+      </div>
+      <ol class="proc">
+        {steps.map(([t, d], i) => <li><span class="proc-n num">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split2">
+      <div>
+        <Eyebrow idx="03" label="An honest answer" />
+        <h2>Sometimes the answer is "keep the spreadsheet"</h2>
+      </div>
+      <div class="prose">
+        <p>The review is worth having whether or not you build anything. If the right answer is a few fixes and better discipline in Excel, the report says so and shows you how.</p>
+        <p>If a tool would pay for itself, you get a clear outline of what it would do and a fixed price, and the £495 comes off that price if you go ahead within 60 days.</p>
+        <p>Your files are used only for the review and deleted when it is finished, unless you ask us to keep them.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Have a spreadsheet you're not sure you trust?" text="Tell us what it does and which decisions depend on it." primary={{ label: 'Book a review', href: '/contact/?type=review' }} secondary={{ label: 'See the solutions', href: '/solutions/' }} />
+</Base>
+<style>
+  .review-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s5); padding: var(--s4) var(--s5); background: var(--paper); border-left: 4px solid var(--teal); max-width: 40rem; }
+  .review-price .num { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--navy); }
+  .review-price span:last-child { color: var(--ink-2); font-size: 0.94rem; }
+  .rv-h { font-size: 1.05rem; margin-bottom: var(--s2); }
+  .rv-d { margin: 0; color: var(--ink-2); font-size: 0.93rem; }
+  .split2 { display: grid; gap: var(--s6); }
+  @media (min-width: 60rem) { .split2 { grid-template-columns: 1fr 1.2fr; gap: var(--s8); } }
+  .proc { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--navy); }
+  .proc li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s3); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); margin: 0; }
+  .proc-n { font-family: var(--font-display); font-weight: 800; color: var(--teal-dark); }
+  .proc h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .proc p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+</style>
