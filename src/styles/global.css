@@ -3,12 +3,16 @@
    One stylesheet shared by the website, the tools and printed reports.
    ========================================================================== */
 
-@import '@fontsource/manrope/600.css';
+/* Headings: Source Serif 4. Interface, numbers and body: IBM Plex Sans.
+   Manrope is kept only for the logo wordmark. */
+@import '@fontsource/source-serif-4/600.css';
+@import '@fontsource/source-serif-4/700.css';
 @import '@fontsource/manrope/700.css';
 @import '@fontsource/manrope/800.css';
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
 
 :root {
   /* Brand */
@@ -34,8 +38,10 @@
   --bad: #c44040;
 
   /* Type */
-  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif; /* interface labels, buttons, figures */
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-logo: 'Manrope', system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
@@ -88,18 +94,18 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-head);
   color: var(--navy);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
   margin: 0 0 var(--s4);
-  font-weight: 800;
+  font-weight: 600;
   text-wrap: balance;
 }
-h1 { font-size: var(--step-5); }
+h1 { font-size: var(--step-5); letter-spacing: -0.02em; }
 h2 { font-size: var(--step-4); }
-h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.01em; }
-h4 { font-size: var(--step-1); font-weight: 700; letter-spacing: 0; }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
 
 p { margin: 0 0 var(--s4); text-wrap: pretty; }
 a { color: var(--teal-dark); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
