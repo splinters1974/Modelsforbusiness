@@ -20,8 +20,19 @@ const faqs: [string, string][] = [
   breadcrumbs={[{ label: 'Pricing' }]}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}
 >
-  <PageHero eyebrow="Pricing" title="What it costs, in plain numbers" lede={`Custom tools start from ${from('Focused decision tool')} and spreadsheet rebuilds from ${from('Spreadsheet transformation')}, plus VAT. Every project is different, so treat these as starting points. Before any build begins you'll have a written scope and a fixed price. If you're not sure where to start, a ${from('Commercial Model Review')} review is the lowest-cost way in.`}>
+  <PageHero tone="sand" eyebrow="Pricing" title="What it costs, in plain numbers" lede={`Custom tools start from ${from('Focused decision tool')} and spreadsheet rebuilds from ${from('Spreadsheet transformation')}, plus VAT. Every project is different, so treat these as starting points. Before any build begins you'll have a written scope and a fixed price. If you're not sure where to start, a ${from('Commercial Model Review')} review is the lowest-cost way in.`}>
     <div class="btn-row"><a class="btn btn--primary" href="/commercial-model-review/">Book a Commercial Model Review</a><a class="btn btn--secondary" href="#estimator">Estimate your project</a></div>
+    <Fragment slot="aside">
+      <p class="ph-k">Starting prices, ex VAT</p>
+      <ul class="ph-rows">
+        <li><a href="/commercial-model-review/"><span>Commercial Model Review</span></a><b>{from('Commercial Model Review')}</b></li>
+        <li><span>Focused decision tool</span><b>from {from('Focused decision tool')}</b></li>
+        <li><a href="/spreadsheet-transformation/"><span>Spreadsheet rebuilt as a web app</span></a><b>from {from('Spreadsheet transformation')}</b></li>
+        <li><a href="/solutions/"><span>Configured application</span></a><b>from {from('Flagship application, configured')}</b></li>
+        <li><span>Hosting and support</span><b>from {formatGBP0(supportPlans[0].from)}/mo</b></li>
+      </ul>
+      <p class="ph-note">Fixed price in writing before any build starts.</p>
+    </Fragment>
   </PageHero>
 
   <section class="section">

@@ -15,7 +15,17 @@ const stages = [
   description="How we build custom business tools in four stages: understand the problem, agree a fixed price, build and test a working prototype, then launch and support."
   breadcrumbs={[{ label: 'How It Works' }]}
 >
-  <PageHero eyebrow="How it works" title="Four stages, no surprises" lede="Every project follows the same four stages. You'll know the price before we start, and you'll be testing a working version long before the end." />
+  <PageHero tone="sky" eyebrow="How it works" title="Four stages, no surprises" lede="Every project follows the same four stages. You'll know the price before we start, and you'll be testing a working version long before the end." >
+    <Fragment slot="aside">
+      <p class="ph-k">Your project, start to finish</p>
+      <ol class="hw">
+        <li><span class="hw-n">1</span><div><b>Understand</b><span class="hw-d">What you need to decide, and how you do it today</span></div></li>
+        <li><span class="hw-n">2</span><div><b>Agree the price</b><span class="hw-d">Written scope and fixed price</span></div></li>
+        <li><span class="hw-n">3</span><div><b>Build and test</b><span class="hw-d">Checked against your own examples</span><span class="hw-flag">You try a working prototype here</span></div></li>
+        <li><span class="hw-n">4</span><div><b>Launch</b><span class="hw-d">Hosted by us, or handed over</span></div></li>
+      </ol>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="wrap">
       <ol class="stages">
@@ -45,4 +55,11 @@ const stages = [
   .stages h2 { font-size: var(--step-3); }
   .stages p { font-size: 0.95rem; color: var(--ink-2); }
   .stages strong { color: var(--navy); }
+  .hw { list-style: none; padding: 0; margin: 0; position: relative; }
+  .hw::before { content: ''; position: absolute; left: 0.95rem; top: 1rem; bottom: 1rem; width: 2px; background: var(--tone-100); }
+  .hw li { margin: 0; display: grid; grid-template-columns: 2rem 1fr; gap: var(--s3); align-items: start; padding: 0.55rem 0; position: relative; }
+  .hw-n { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--tone-50); border: 2px solid var(--tone-600); color: var(--tone-600); font-weight: 700; font-size: 0.85rem; z-index: 1; }
+  .hw b { display: block; color: var(--navy); font-size: 0.98rem; }
+  .hw span.hw-d { font-size: 0.85rem; color: var(--ink-2); }
+  .hw-flag { display: inline-block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 700; color: var(--white); background: var(--tone-600); padding: 0.1rem 0.5rem; border-radius: 999px; }
 </style>

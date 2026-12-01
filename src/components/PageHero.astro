@@ -1,18 +1,57 @@
 ---
 import Eyebrow from './Eyebrow.astro';
-interface Props { eyebrow?: string; title: string; lede?: string }
-const { eyebrow, title, lede } = Astro.props;
+interface Props { eyebrow?: string; title: string; lede?: string; tone?: 'mint' | 'sky' | 'sand' | 'clay' | 'sage' | 'slate' }
+const { eyebrow, title, lede, tone = 'mint' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
 ---
-<section class="page-hero">
-  <div class="wrap">
-    {eyebrow && <Eyebrow label={eyebrow} />}
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
+<section class={`page-hero tone-${tone} ${hasAside ? 'page-hero--split' : ''}`}>
+  <div class="wrap ph-grid">
+    <div class="ph-text">
+      {eyebrow && <Eyebrow label={eyebrow} />}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    {hasAside && (
+      <div class="ph-aside">
+        <div class="ph-stage"><slot name="aside" /></div>
+      </div>
+    )}
   </div>
 </section>
 <style>
-  .page-hero { padding: 0 0 var(--s7); border-bottom: 1px solid var(--rule); }
+  .page-hero { padding: var(--s3) 0 var(--s7); border-bottom: 1px solid var(--rule); background:
+    radial-gradient(50% 80% at 92% 25%, var(--tone-50) 0%, transparent 72%); }
   .page-hero h1 { max-width: 22ch; }
   .page-hero .lede { margin-bottom: var(--s5); }
+  .ph-grid { display: grid; gap: var(--s6); align-items: center; }
+  @media (min-width: 62rem) {
+    .page-hero--split .ph-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); }
+    .page-hero--split h1 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); }
+  }
+  .ph-aside { position: relative; isolation: isolate; }
+  /* Offset colour block and a soft circle behind the panel */
+  .ph-aside::before { content: ''; position: absolute; z-index: -1; inset: 9% -4% -7% 10%; background: var(--tone-100); border-radius: 16px; }
+  .ph-aside::after { content: ''; position: absolute; z-index: -1; width: 26%; aspect-ratio: 1; left: -4%; top: -7%; border-radius: 50%; background: var(--tone-50); border: 2px solid var(--tone-100); }
+  @media (max-width: 40rem) { .ph-aside::before { inset: 6% -0.5rem -0.75rem 6%; } .ph-aside::after { display: none; } }
+  .ph-stage { background: var(--white); border-radius: 14px; box-shadow: 0 24px 48px -28px rgba(20, 40, 63, 0.45), 0 2px 6px rgba(20, 40, 63, 0.06); padding: clamp(1.1rem, 2.5vw, 1.75rem); }
+
+  /* Shared panel parts, used by each page's aside */
+  .ph-stage :global(.ph-k) { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); margin: 0 0 var(--s3); }
+  .ph-stage :global(.ph-big) { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.6rem); color: var(--navy); line-height: 1; margin: 0 0 var(--s2); font-variant-numeric: tabular-nums; }
+  .ph-stage :global(.ph-sub) { color: var(--ink-2); font-size: 0.92rem; margin: 0 0 var(--s4); }
+  .ph-stage :global(.ph-ticks) { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+  .ph-stage :global(.ph-ticks li) { margin: 0; padding-left: 1.6rem; position: relative; font-size: 0.95rem; }
+  .ph-stage :global(.ph-ticks li::before) { content: ''; position: absolute; left: 0; top: 0.3rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--tone-100); box-shadow: inset 0 0 0 4px var(--tone-50); }
+  .ph-stage :global(.ph-ticks li::after) { content: ''; position: absolute; left: 0.32rem; top: 0.52rem; width: 0.35rem; height: 0.2rem; border-left: 2px solid var(--tone-600); border-bottom: 2px solid var(--tone-600); transform: rotate(-45deg); }
+  .ph-stage :global(.ph-chips) { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+  .ph-stage :global(.ph-chip) { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--tone-50); color: var(--tone-600); border: 1px solid var(--tone-100); text-decoration: none; }
+  .ph-stage :global(.ph-chip::before) { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tone-600); }
+  .ph-stage :global(.ph-rows) { list-style: none; padding: 0; margin: 0; }
+  .ph-stage :global(.ph-rows li) { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  .ph-stage :global(.ph-rows li:last-child) { border-bottom: 0; }
+  .ph-stage :global(.ph-rows span) { font-size: 0.93rem; }
+  .ph-stage :global(.ph-rows b) { font-family: var(--font-display); color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ph-stage :global(.ph-rows a) { text-decoration: none; color: inherit; }
+  .ph-stage :global(.ph-note) { font-size: 0.78rem; color: var(--ink-3); margin: var(--s3) 0 0; }
 </style>

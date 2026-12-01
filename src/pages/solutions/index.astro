@@ -10,7 +10,15 @@ import { formatGBP0 } from '../../data/site';
   description="Four ready-to-configure tools for the decisions that make or lose money: commission plan design, quote margin control, sales performance and investment cases."
   breadcrumbs={[{ label: 'Solutions' }]}
 >
-  <PageHero eyebrow="Solutions" title="Tools for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small mistakes cost the most. These four tools help directors get them right. Each starts from a tested core that we shape around your own rules, so you're not paying to build from scratch." />
+  <PageHero tone="mint" eyebrow="Solutions" title="Tools for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small mistakes cost the most. These four tools help directors get them right. Each starts from a tested core that we shape around your own rules, so you're not paying to build from scratch." >
+    <Fragment slot="aside">
+      <p class="ph-k">Four ready-to-configure tools</p>
+      <ul class="ph-rows">
+        {solutions.map((x, n) => <li><a href={solutionUrl(x)}><span class={`ph-chip tone-${['mint', 'sand', 'sky', 'slate'][n % 4]}`}>{x.name}</span></a><b>from {formatGBP0(x.priceFrom)}</b></li>)}
+      </ul>
+      <p class="ph-note">Each starts from a tested core, shaped around your rules.</p>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="wrap">
       <ol class="sol-list">

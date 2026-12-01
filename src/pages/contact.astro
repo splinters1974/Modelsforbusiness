@@ -27,7 +27,17 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
   description="Tell us what you're trying to work out. We'll reply with questions, a rough price and, if it makes sense, a fixed-price proposal. No obligation."
   breadcrumbs={[{ label: 'Contact' }]}
 >
-  <PageHero eyebrow="Contact" title="Tell us what you're working on" lede="What are you trying to calculate, track or improve? A few sentences is plenty to get started. We'll reply with questions and an honest view on whether a tool is the right answer." />
+  <PageHero tone="mint" eyebrow="Contact" title="Tell us what you're working on" lede="What are you trying to calculate, track or improve? A few sentences is plenty to get started. We'll reply with questions and an honest view on whether a tool is the right answer." >
+    <Fragment slot="aside">
+      <p class="ph-k">Prefer email?</p>
+      <p class="ph-sub"><a href={`mailto:${site.email}`}><strong>{site.email}</strong></a></p>
+      <ul class="ph-ticks">
+        <li>No obligation, and no sales pitch</li>
+        <li>An honest view, even if the answer is "keep your spreadsheet"</li>
+        <li>Please don't send confidential files yet. We'll arrange a secure way if we need them</li>
+      </ul>
+    </Fragment>
+  </PageHero>
 
   <section class="section">
     <div class="wrap contact-grid">
