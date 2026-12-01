@@ -211,3 +211,11 @@ Lattice was used as a reference for *how* colour is used, not which colours. The
 - Search priority is buyers: bespoke, spreadsheet, review, pricing and solution pages carry Service and FAQPage schema and open with a direct answer (what it is, who it's for, starting price).
 - Each free tool has a "How do I calculate..." FAQ with a worked example, for answer engines.
 - public/llms.txt lists tools, services and prices. **Update it when prices change.**
+
+## Guides (December 2026)
+
+- Insights renamed to Guides (/guides/). /insights/* redirects with a 301 in netlify.toml.
+- Every guide has a short answer (frontmatter `answer`), a worked example, FAQs (FAQPage schema), a related free tool and a related paid service.
+- Topics and colours are set in src/content.config.ts. A topic appears on /guides/ once it has a guide.
+- Written from general commercial experience. No employers, real schemes or client case studies are named.
+- The pricing guide ("How much does a custom business calculator cost?") quotes prices by hand. **Update it when prices change**, along with public/llms.txt.

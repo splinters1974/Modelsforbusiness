@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { guideTopics } from '../../content.config';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('guides')).sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const slug = (t: string) => t.toLowerCase().replace(/\s+/g, '-');
+const topics = (Object.keys(guideTopics) as (keyof typeof guideTopics)[]).filter((t) => posts.some((p) => p.data.topic === t));
+const blurb: Record<string, string> = {
+  Commission: 'Designing plans that reward the right behaviour and are easy to run.',
+  Pricing: 'Margin, mark-up, discounts and pricing work so it makes money.',
+  'Buying a tool': 'What custom tools cost, and how to choose a supplier.',
+  Spreadsheets: 'When to trust a spreadsheet, how to check it and when to replace it.',
+  'People costs': 'The true cost of employing someone, at current UK rates.',
+  Forecasting: 'Pipelines, forecasts and knowing early whether you will hit target.',
+};
+---
+<Base
+  title="Guides: Pricing, Commission and Business Numbers Explained"
+  description="Plain-English guides on pricing, margin, discounting, sales commission design and when a spreadsheet stops being good enough, with worked examples."
+  breadcrumbs={[{ label: 'Guides' }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guides', url: new URL('/guides/', site.url).href, hasPart: posts.map((p) => ({ '@type': 'Article', headline: p.data.title, url: new URL(`/guides/${p.id}/`, site.url).href })) }]}
+>
+  <section class="gi-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span>Guides</span></p>
+      <h1>Straight answers on the numbers behind your decisions</h1>
+      <p class="lede">Practical guides on pricing, commission and the spreadsheets businesses run on. Each one starts with the short answer, works through a real example and points you to a free tool to try it with your own figures.</p>
+      <nav class="gi-topics" aria-label="Guide topics">
+        {topics.map((t) => <a class={`tone-${guideTopics[t]}`} href={`#${slug(t)}`}>{t}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <a class={`gi-feat tone-${guideTopics[featured.data.topic]}`} href={`/guides/${featured.id}/`}>
+        <div>
+          <span class="gi-k">Start here · {featured.data.topic}</span>
+          <h2>{featured.data.title}</h2>
+          <p>{featured.data.answer}</p>
+          <span class="gi-go">Read the guide →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {topics.map((t, i) => (
+    <section class={`section section--tight gi-sec tone-${guideTopics[t]} ${i % 2 === 0 ? 'gi-sec--tint' : ''}`} id={slug(t)}>
+      <div class="wrap">
+        <div class="gi-sec-head">
+          <h2>{t}</h2>
+          <p>{blurb[t]}</p>
+        </div>
+        <ul class="gi-grid">
+          {posts.filter((p) => p.data.topic === t).map((p) => (
+            <li>
+              <a href={`/guides/${p.id}/`}>
+                <span class="gi-t">{p.data.title}</span>
+                <span class="gi-d">{p.data.description}</span>
+                <span class="gi-go">Read →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand heading="Want help with the numbers behind a decision?" text="If a guide has made you wonder about your own pricing, commission or spreadsheet, tell us about it. We'll give you an honest view on whether a tool would help." />
+</Base>
+<style>
+  .gi-hero { padding: var(--s4) 0 var(--s6); background: radial-gradient(55% 80% at 90% 10%, var(--mint-50), transparent 70%), radial-gradient(40% 60% at 100% 100%, var(--sand-50), transparent 70%); }
+  .gi-hero h1 { max-width: 20ch; }
+  .gi-topics { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+  .gi-topics a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--tone-50); border: 1px solid var(--tone-100); color: var(--tone-600); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+  .gi-topics a::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--tone-600); }
+  .gi-topics a:hover { background: var(--tone-100); }
+  .gi-feat { display: block; position: relative; overflow: hidden; isolation: isolate; background: var(--tone-100); border-radius: 14px; padding: clamp(1.5rem, 4vw, 3rem); text-decoration: none; color: var(--ink); }
+  .gi-feat::before { content: ''; position: absolute; z-index: -1; width: 26rem; aspect-ratio: 1; border-radius: 50%; background: var(--tone-50); right: -8rem; top: -10rem; }
+  .gi-feat > div { max-width: 46rem; }
+  .gi-feat h2 { font-size: var(--step-4); margin: var(--s3) 0; color: var(--navy); }
+  .gi-feat p { font-size: var(--step-1); color: var(--ink-2); }
+  .gi-k { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); }
+  .gi-go { font-family: var(--font-display); font-weight: 700; color: var(--tone-600); font-size: 0.95rem; }
+  .gi-sec { scroll-margin-top: 5rem; }
+  .gi-sec--tint { background: var(--tone-50); }
+  .gi-sec-head { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
+  @media (min-width: 56rem) { .gi-sec-head { grid-template-columns: 16rem 1fr; align-items: baseline; } }
+  .gi-sec-head h2 { margin: 0; font-size: var(--step-3); color: var(--navy); border-left: 4px solid var(--tone-600); padding-left: var(--s3); }
+  .gi-sec-head p { margin: 0; color: var(--ink-2); }
+  .gi-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 48rem) { .gi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 72rem) { .gi-grid { grid-template-columns: repeat(3, 1fr); } }
+  .gi-grid li { margin: 0; }
+  .gi-grid a { display: flex; flex-direction: column; gap: var(--s2); height: 100%; padding: var(--s5); background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--tone-600); border-radius: 8px; text-decoration: none; color: inherit; transition: box-shadow .15s; }
+  .gi-grid a:hover { box-shadow: 0 14px 28px -18px rgba(20, 40, 63, 0.45); }
+  .gi-t { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--navy); }
+  .gi-d { font-size: 0.92rem; color: var(--ink-2); flex: 1; }
+  .gi-grid a:hover .gi-t { color: var(--tone-600); }
+</style>

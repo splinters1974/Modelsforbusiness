@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { guideTopics } from '../../content.config';
+import { liveTools, toolUrl, categoryById } from '../../data/catalogue';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('guides');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const tone = guideTopics[d.topic];
+const tool = d.relatedTool ? liveTools.find((t) => t.slug === d.relatedTool) : undefined;
+const toolTone = tool ? categoryById(tool.category).tone : tone;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const modified = d.updated ?? d.date;
+const words = (post.body ?? '').split(/\s+/).length;
+const minutes = Math.max(2, Math.round(words / 220));
+const url = new URL(`/guides/${post.id}/`, site.url).href;
+
+const all = await getCollection('guides');
+const others = all.filter((p) => p.id !== post.id);
+const related = [...others.filter((p) => p.data.topic === d.topic), ...others.filter((p) => p.data.topic !== d.topic)].slice(0, 3);
+
+const jsonLd: Record<string, unknown>[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, abstract: d.answer, datePublished: d.date.toISOString(), dateModified: modified.toISOString(), inLanguage: 'en-GB', mainEntityOfPage: url, articleSection: d.topic, author: { '@type': 'Organization', name: site.name, url: site.url }, publisher: { '@type': 'Organization', name: site.name, url: site.url } },
+];
+if (d.faqs.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.title} description={d.description} breadcrumbs={[{ label: 'Guides', href: '/guides/' }, { label: d.title }]} jsonLd={jsonLd}>
+  <header class={`g-head tone-${tone}`}>
+    <div class="wrap--narrow">
+      <a class="g-topic" href={`/guides/#${d.topic.toLowerCase().replace(/\s+/g, '-')}`}>{d.topic}</a>
+      <h1>{d.title}</h1>
+      <p class="g-meta">{d.updated ? `Updated ${fmt(d.updated)}` : `Published ${fmt(d.date)}`} · {minutes} min read · By the Models for Business team</p>
+    </div>
+  </header>
+
+  <article class="section section--tight">
+    <div class="wrap--narrow">
+      <aside class={`g-answer tone-${tone}`} aria-label="Short answer">
+        <p class="g-answer-k">The short answer</p>
+        <p>{d.answer}</p>
+      </aside>
+
+      <div class="prose article"><Content /></div>
+
+      {(tool || d.relatedService) && (
+        <div class="g-next">
+          {tool && (
+            <a class={`g-card tone-${toolTone}`} href={toolUrl(tool)}>
+              <span class="g-card-k">Free tool</span>
+              <span class="g-card-t">{tool.name} →</span>
+              <span class="g-card-d">{tool.summary} Try it with your own figures.</span>
+            </a>
+          )}
+          {d.relatedService && (
+            <a class="g-card g-card--navy" href={d.relatedService.href}>
+              <span class="g-card-k">Built for you</span>
+              <span class="g-card-t">{d.relatedService.label} →</span>
+              <span class="g-card-d">{d.relatedService.text}</span>
+            </a>
+          )}
+        </div>
+      )}
+
+      {d.faqs.length > 0 && (
+        <section class="g-faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">Common questions</h2>
+          {d.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      )}
+    </div>
+  </article>
+
+  <section class="section section--paper section--tight">
+    <div class="wrap">
+      <div class="rel-head"><h2 class="h-sm">More guides</h2><a class="arrow-link" href="/guides/">All guides</a></div>
+      <ul class="g-rel">
+        {related.map((p) => (
+          <li class={`tone-${guideTopics[p.data.topic]}`}>
+            <a href={`/guides/${p.id}/`}>
+              <span class="g-rel-k">{p.data.topic}</span>
+              <span class="g-rel-t">{p.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .g-head { background: var(--tone-50); padding: var(--s6) 0 var(--s6); position: relative; overflow: hidden; isolation: isolate; }
+  .g-head::before { content: ''; position: absolute; z-index: -1; width: 20rem; aspect-ratio: 1; border-radius: 50%; background: var(--tone-100); right: -6rem; top: -8rem; }
+  .g-head h1 { font-size: var(--step-4); margin: var(--s3) 0; max-width: 24ch; }
+  .g-topic { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tone-600); background: var(--white); border: 1px solid var(--tone-100); border-radius: 999px; padding: 0.25rem 0.7rem; text-decoration: none; }
+  .g-meta { font-size: 0.85rem; color: var(--ink-2); margin: 0; }
+  .g-answer { background: var(--tone-50); border-left: 4px solid var(--tone-600); border-radius: 0 10px 10px 0; padding: var(--s5); margin-bottom: var(--s6); }
+  .g-answer-k { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); margin: 0 0 var(--s2); }
+  .g-answer p:last-child { margin: 0; font-size: var(--step-1); color: var(--ink); }
+  .article :global(table) { font-variant-numeric: tabular-nums; width: 100%; border-collapse: collapse; margin: var(--s5) 0; font-size: 0.95rem; }
+  .article :global(th), .article :global(td) { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .article :global(thead th) { background: var(--paper); font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .article :global(table) { display: block; overflow-x: auto; }
+  .g-next { display: grid; gap: var(--s4); margin: var(--s7) 0; }
+  @media (min-width: 44rem) { .g-next { grid-template-columns: 1fr 1fr; } }
+  .g-card { display: grid; gap: 0.3rem; padding: var(--s5); border-radius: 10px; text-decoration: none; background: var(--tone-50); border: 1px solid var(--tone-100); border-top: 4px solid var(--tone-600); color: var(--ink); }
+  .g-card--navy { background: var(--navy); border-color: var(--navy); color: #dbe3ea; }
+  .g-card-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); }
+  .g-card--navy .g-card-k { color: #5fd0c5; }
+  .g-card-t { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+  .g-card--navy .g-card-t { color: var(--white); }
+  .g-card-d { font-size: 0.92rem; }
+  .g-card:hover { transform: translateY(-2px); transition: transform .15s; }
+  @media (prefers-reduced-motion: reduce) { .g-card:hover { transform: none; } }
+  .g-faq h2 { font-size: var(--step-3); }
+  .g-faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  .g-faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .g-faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
+  .rel-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); margin-bottom: var(--s5); }
+  .rel-head h2 { margin: 0; }
+  .g-rel { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 48rem) { .g-rel { grid-template-columns: repeat(3, 1fr); } }
+  .g-rel li { margin: 0; }
+  .g-rel a { display: grid; gap: var(--s2); height: 100%; padding: var(--s5); background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--tone-600); border-radius: 8px; text-decoration: none; color: inherit; }
+  .g-rel-k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); }
+  .g-rel-t { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; color: var(--navy); }
+  .g-rel a:hover .g-rel-t { color: var(--tone-600); }
+</style>

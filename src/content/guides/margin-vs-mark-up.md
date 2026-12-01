@@ -2,6 +2,12 @@
 title: What is the difference between margin and mark-up?
 description: Margin and mark-up measure the same profit against different numbers. Confusing them is one of the most common and costly pricing errors. Here is how to get it right.
 date: 2026-11-30
+answer: Margin is profit as a share of the selling price. Mark-up is profit as a share of the cost. A product that costs £75 and sells for £100 has a 25% margin but a 33.3% mark-up, so adding 25% to cost only gives you a 20% margin.
+featured: false
+relatedService:
+  label: Quote Margin Guard
+  href: /solutions/quote-margin-guard/
+  text: Check every quote against your margin floor before it goes out.
 topic: Pricing
 relatedTool: gross-profit-margin-calculator
 ---
