@@ -7,35 +7,35 @@ const groups: { title: string; items: [string, string][] }[] = [
   {
     title: 'Free tools',
     items: [
-      ['Are the tools really free?', 'Yes. There is no registration and no catch. They show what we build, and some visitors ask us to adapt one for their business.'],
-      ['Do you see or store what I type?', 'No. The calculations run in your browser. Nothing you enter is sent to us or stored, and we never put your figures in web addresses or analytics.'],
-      ['How accurate are the results?', 'The calculations are tested against worked examples and each tool explains its method and assumptions. Results are estimates based on what you enter. They are not financial, tax or legal advice.'],
-      ['Can I save my figures?', 'You can export results to CSV or print them to PDF. Saved scenarios may come in a future version.'],
+      ['Are the tools really free?', "Yes. There's no sign-up and no catch. They show the kind of thing we build, and now and then someone asks us to adapt one for their business."],
+      ['Do you see or store what I type?', "No. The calculations run in your own browser. Nothing you enter is sent to us or stored, and your figures never go into web addresses or analytics."],
+      ['How accurate are the results?', "We test every calculation against worked examples, and each tool explains its method and assumptions so you can check them. Results are estimates based on what you enter, and they aren't financial, tax or legal advice."],
+      ['Can I save my figures?', 'You can export results to CSV or print them to PDF. We may add saved scenarios in a future version.'],
     ],
   },
   {
-    title: 'Bespoke work',
+    title: 'Custom tools',
     items: [
-      ['How much does a bespoke tool cost?', 'Most clients start with a Commercial Model Review at £495, credited against any build within 60 days. Focused decision tools start from £1,250, spreadsheet transformations from £1,950 and flagship applications from £3,500, all excluding VAT. You get a fixed price in writing before any build starts.'],
-      ['How long does it take?', 'It depends on scope. We agree a timescale in each proposal rather than publishing a standard turnaround.'],
-      ['Can you start from my existing spreadsheet?', 'Yes, and it is often the quickest route because the logic already exists. Describe it first; if we need the file we will arrange a secure transfer.'],
-      ['Who owns the finished tool?', 'That depends on the arrangement: a bespoke tool you own, a licensed version of one of ours, or a hosted subscription. It is agreed in writing before work starts.'],
-      ['Can you put a calculator on our website?', 'Yes. We can build customer-facing calculators that are embedded in your site or hosted under your brand.'],
-      ['Do you use AI?', 'We use modern development tools, including AI, where they help us work faster. What you are buying is a tested tool that solves a business problem.'],
+      ['How much does a custom business tool cost?', 'Focused tools start from £1,250, spreadsheet rebuilds from £1,950 and our configured applications from £3,500, all excluding VAT. If you want an expert view first, a Commercial Model Review costs £495 and is credited against any build within 60 days. You get a fixed price in writing before any build starts.'],
+      ['How long does it take?', 'It depends on the scope. We agree a timescale in each proposal rather than promising a standard turnaround, and you see a working prototype early.'],
+      ['Can you start from my existing spreadsheet?', "Yes, and it's often the quickest route because the logic already exists. Describe it to us first. If we need the file, we'll arrange a secure transfer."],
+      ['Who owns the finished tool?', 'That depends on the arrangement: a custom tool you own outright, a licensed version of one of ours, or a hosted subscription. We agree it in writing before work starts.'],
+      ['Can you put a calculator on our website?', 'Yes. We build quote, savings and ROI calculators that sit inside your website or on their own page in your branding.'],
+      ['Do you use AI?', "Yes, where it helps us work faster, the same way we use any modern development tool. Every calculation is still checked against worked examples, and a person who understands the commercial problem signs it off."],
     ],
   },
   {
     title: 'Hosting and support',
     items: [
-      ['Do I have to use your hosting?', 'No. We can host and maintain the tool from £39 a month, or hand it over for you to run.'],
-      ['What does support include?', 'Each plan covers hosting, security updates and an agreed level of help. Exact inclusions and response targets are set out in your agreement. Plans don\'t include unlimited development.'],
+      ['Do I have to use your hosting?', 'No. We can host and look after the tool from £39 a month, or hand it over for your team to run.'],
+      ['What does support include?', 'Each plan covers hosting, security updates and an agreed level of help. Exact inclusions and response times are set out in your agreement. Plans don\'t include unlimited development work.'],
     ],
   },
 ];
 ---
 <Base
-  title="Frequently Asked Questions"
-  description="Answers to common questions about our free business tools, bespoke development, pricing, ownership, data handling, hosting and support."
+  title="FAQs: Free Business Tools and Custom Calculators"
+  description="Straight answers about our free business calculators, custom tool prices, timescales, ownership, how we handle your data, hosting and support."
   breadcrumbs={[{ label: 'FAQs' }]}
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))) }]}
 >
@@ -50,7 +50,7 @@ const groups: { title: string; items: [string, string][] }[] = [
       ))}
     </div>
   </section>
-  <CtaBand heading="Question not answered here?" text="Ask us directly. We reply to every enquiry." primary={{ label: 'Contact us', href: '/contact/' }} />
+  <CtaBand heading="Question not answered here?" text="Just ask. Every message gets a reply from someone who knows the answer." primary={{ label: 'Contact us', href: '/contact/' }} />
 </Base>
 <style>
   .faq-group { margin-bottom: var(--s7); }

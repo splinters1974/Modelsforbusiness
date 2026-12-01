@@ -10,24 +10,24 @@ const toolTypes = [
   ['quote-margin-guard', 'Quote Margin Guard'],
   ['commercial-performance-hub', 'Commercial Performance Hub'],
   ['investment-case-builder', 'Investment Case Builder'],
-  ['bespoke', 'A bespoke calculator or tool'],
-  ['spreadsheet', 'Transform an existing spreadsheet'],
+  ['bespoke', 'A custom calculator or tool'],
+  ['spreadsheet', 'Rebuild an existing spreadsheet'],
   ['dashboard', 'A management dashboard'],
   ['model', 'A financial or commercial model'],
   ['customer', 'A customer-facing calculator for our website'],
-  ['whitelabel', 'White-labelled tools for my clients'],
+  ['whitelabel', 'White-label tools for my clients'],
   ['customise', 'Customise one of your free tools'],
-  ['estimate', 'Following up my cost estimate'],
+  ['estimate', 'Following up on my cost estimate'],
   ['other', 'Not sure yet'],
 ];
 const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '£7,500 to £15,000', 'Over £15,000', 'Not sure yet'];
 ---
 <Base
-  title="Contact Us: Discuss Your Project"
-  description="Tell us about the business problem you want to solve. We'll reply with questions, an indicative price and, where it makes sense, a proposal."
+  title="Contact Us: Talk to Us About a Custom Business Tool"
+  description="Tell us what you're trying to work out. We'll reply with questions, a rough price and, if it makes sense, a fixed-price proposal. No obligation."
   breadcrumbs={[{ label: 'Contact' }]}
 >
-  <PageHero eyebrow="Contact" title="Discuss your project" lede="Tell us what you're trying to calculate, track or improve. A few sentences is enough to start. We'll reply with questions and an honest view of whether a tool is the right answer." />
+  <PageHero eyebrow="Contact" title="Tell us what you're working on" lede="What are you trying to calculate, track or improve? A few sentences is plenty to get started. We'll reply with questions and an honest view on whether a tool is the right answer." />
 
   <section class="section">
     <div class="wrap contact-grid">
@@ -54,7 +54,7 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
         </fieldset>
 
         <fieldset class="enq-set">
-          <legend>Your requirement</legend>
+          <legend>What you need</legend>
           <div class="field">
             <label for="f-type">What kind of tool do you need?</label>
             <select class="select" id="f-type" name="tool_type" required>
@@ -63,27 +63,27 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
             </select>
           </div>
           <div class="field">
-            <label for="f-challenge">Describe the business challenge</label>
-            <span class="hint" id="h-challenge">What are you trying to calculate, track or decide? Who will use it?</span>
+            <label for="f-challenge">What's the problem you want to solve?</label>
+            <span class="hint" id="h-challenge">What are you trying to work out, track or decide, and who will use the tool?</span>
             <textarea class="textarea" id="f-challenge" name="challenge" required aria-describedby="h-challenge"></textarea>
           </div>
           <div class="field">
             <label for="f-current">Existing spreadsheet or process <span class="opt">(optional)</span></label>
-            <span class="hint" id="h-current">Describe it briefly: what it does, how many tabs, who maintains it. Please don't paste confidential data. If we need the file, we'll arrange secure transfer.</span>
+            <span class="hint" id="h-current">A quick description is fine: what it does, roughly how many tabs, who looks after it. Please don't paste confidential figures. If we need the file, we'll set up a secure way to share it.</span>
             <textarea class="textarea textarea--sm" id="f-current" name="current_process" aria-describedby="h-current"></textarea>
           </div>
           <div class="grid grid--2">
             <div class="field">
-              <label for="f-budget">Indicative budget</label>
+              <label for="f-budget">Rough budget</label>
               <select class="select" id="f-budget" name="budget"><option value="">Choose a range</option>{budgets.map((b) => <option>{b}</option>)}</select>
             </div>
             <div class="field">
-              <label for="f-date">Preferred completion date <span class="opt">(optional)</span></label>
+              <label for="f-date">When would you like it by? <span class="opt">(optional)</span></label>
               <input class="input" id="f-date" type="month" name="completion" />
             </div>
           </div>
           <div class="field">
-            <label for="f-extra">Additional requirements <span class="opt">(optional)</span></label>
+            <label for="f-extra">Anything else we should know? <span class="opt">(optional)</span></label>
             <textarea class="textarea textarea--sm" id="f-extra" name="additional"></textarea>
           </div>
         </fieldset>
@@ -100,11 +100,11 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
       <aside class="contact-aside">
         <h2>What happens next</h2>
         <ol>
-          <li>We read your enquiry and reply by email, usually with a few questions.</li>
-          <li>If it helps, we arrange a short call to understand the requirement.</li>
-          <li>You receive an indicative price, or a written proposal with a fixed price.</li>
+          <li>We read what you've sent and reply by email, usually with a few questions.</li>
+          <li>If it would help, we'll set up a short call to talk it through.</li>
+          <li>You get a rough price, or a written proposal with a fixed price.</li>
         </ol>
-        <p>No obligation, and if a spreadsheet or an off-the-shelf product would serve you better, we'll say so.</p>
+        <p>There's no obligation. And if a spreadsheet or an off-the-shelf product would suit you better, we'll tell you.</p>
         <hr />
         <p>Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p class="hint">Not sure what you need? <a href="/business-tools/#finder">Find the right tool</a> or <a href="/pricing/#estimator">estimate the cost</a>.</p>

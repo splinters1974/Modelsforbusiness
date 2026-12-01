@@ -17,7 +17,7 @@ const items = liveTools
 const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }));
 ---
 <Base
-  title="Free Business Tools and Calculators"
+  title="Free Business Calculators: Margin, Commission, NPV and Cash Flow"
   description="Free online business calculators, financial models and dashboards for UK businesses: margin, commission, pipeline, NPV, break-even, cash flow, employee cost and more."
   breadcrumbs={[{ label: 'Business Tools' }]}
   jsonLd={[{
@@ -29,15 +29,15 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }
     <div class="wrap">
       <Eyebrow label="Business tools library" />
       <h1>Free business tools</h1>
-      <p class="lede">Practical calculators, models and dashboards for everyday commercial decisions. No registration. Everything runs in your browser, and every tool explains exactly how it calculates.</p>
+      <p class="lede">Free calculators, models and dashboards for everyday commercial decisions, from pricing a job to costing a new hire. There's no sign-up, everything runs in your browser, and every tool shows exactly how it reaches its answer.</p>
     </div>
   </section>
   <section class="section section--sky section--tight">
     <div class="wrap">
       <ToolLibrary client:load items={items} categories={cats} />
       <div class="finder-wrap" id="finder">
-        <h2>Find the right tool for your business</h2>
-        <p class="lede">Four quick questions. We'll point you to the free tools and services most likely to help.</p>
+        <h2>Not sure which tool you need?</h2>
+        <p class="lede">Answer four quick questions and we'll point you to the free tools and services most likely to help.</p>
         <ToolFinder client:visible />
       </div>
       <div class="lib-browse">
@@ -48,7 +48,7 @@ const cats = liveCategories.map((c) => ({ id: c.id, name: c.name, tone: c.tone }
       </div>
     </div>
   </section>
-  <CtaBand heading="Need a tool that isn't here?" text="Most of our bespoke work starts from a problem like yours. Tell us what you need to calculate, track or report." primary={{ label: 'Build Your Own Calculator', href: '/contact/' }} secondary={{ label: 'See bespoke solutions', href: '/bespoke-solutions/' }} />
+  <CtaBand heading="Need a tool that isn't here?" text="Tell us what you need to work out, track or report. If it would help other businesses too, we may even add it here." primary={{ label: 'Ask us to build one', href: '/contact/' }} secondary={{ label: 'What we can build', href: '/bespoke-solutions/' }} />
 </Base>
 <style is:global>
   .lib-controls { display: grid; gap: var(--s3); margin-bottom: var(--s4); }

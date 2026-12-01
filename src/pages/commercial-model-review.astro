@@ -5,26 +5,26 @@ import Eyebrow from '../components/Eyebrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const checks = [
-  ['Calculation errors', 'Broken references, hard-coded numbers in formulas, ranges that stop short, totals that double count.'],
-  ['Pricing logic', 'Margin confused with mark-up, overheads and contingency missing or applied to the wrong base, discounts with no floor.'],
-  ['Incentive effects', 'Commission plans that reward discounting, pay twice for the same deal, or cost far more than expected in a strong year.'],
-  ['Forecast honesty', 'Contracted revenue mixed with pipeline, probabilities nobody can justify, close dates that never move.'],
-  ['Hidden assumptions', 'Rates, inflation, payment terms and thresholds buried in formulas instead of shown as inputs.'],
-  ['Control and risk', 'Who can change what, how many versions exist, and what happens when the one person who understands it is away.'],
+  ['Calculation errors', 'Broken references, numbers typed into formulas, ranges that stop a row short and totals that count things twice.'],
+  ['Pricing logic', "Margin mixed up with mark-up, overheads or contingency missing or added to the wrong figure, and discounts with no floor."],
+  ['What the commission plan really rewards', 'Plans that reward discounting, pay twice for the same deal, or cost far more than anyone expected in a good year.'],
+  ['How honest the forecast is', "Signed work mixed in with pipeline, win probabilities nobody can explain, and close dates that never move."],
+  ['Hidden assumptions', 'Rates, inflation, payment terms and limits buried inside formulas where nobody can see or question them.'],
+  ['Control and risk', 'Who can change what, how many versions are in circulation, and what happens when the one person who understands it is on holiday.'],
 ];
 const steps = [
   ['Tell us about it', 'Describe the spreadsheet or process and the decision it supports. A few sentences is enough.'],
-  ['Agree how we see it', 'A screen-share walkthrough, or a secure file transfer agreed in writing. We sign an NDA on request. We never ask you to upload files through this website.'],
-  ['We review it', 'We work through the logic, test it against worked examples and note every issue with the money at stake.'],
-  ['You get a written report', 'Findings ranked by commercial impact, fixes you can make yourself, and, if it is worth doing, an outline and fixed price for a better tool.'],
+  ['Agree how we see it', "You can walk us through it on a screen share, or we'll agree a secure file transfer in writing. We're happy to sign an NDA, and we never ask you to upload files through this website."],
+  ['We review it', 'We work through the logic, test it against worked examples and note every issue alongside the money at stake.'],
+  ['You get a written report', "Findings ranked by how much they matter commercially, fixes you can make yourself and, if it's worth doing, an outline and fixed price for a better tool."],
 ];
 ---
 <Base
-  title="Commercial Model Review: Check Your Pricing, Commission or Forecast Spreadsheet"
-  description="A fixed-price written review of the spreadsheet behind your pricing, commission, forecast or investment decisions. £495, credited against any build within 60 days."
+  title="Spreadsheet Review for Pricing, Commission and Forecasts (£495)"
+  description="An independent, fixed-price review of the spreadsheet behind your pricing, commission, forecast or investment decisions. £495, credited against any build."
   breadcrumbs={[{ label: 'Commercial Model Review' }]}
 >
-  <PageHero eyebrow="Commercial Model Review" title="Find out what your spreadsheet is really telling you" lede="A fixed-price written review of the spreadsheet or process behind a commercial decision: pricing, commission, forecasting, budgets or investment cases. Reviewed by people who have run those processes, not just built them.">
+  <PageHero eyebrow="Commercial Model Review" title="Find out what your spreadsheet is really telling you" lede="The Commercial Model Review is a written, fixed-price check of the spreadsheet behind an important decision: pricing, commission, forecasts, budgets or investment cases. It's done by people who've run those processes day to day, so we look at whether the numbers make commercial sense as well as whether the formulas work.">
     <div class="review-price">
       <span class="num">£495</span>
       <span>fixed fee, ex VAT. Credited in full against any build that starts within 60 days.</span>
@@ -35,7 +35,7 @@ const steps = [
   <section class="section" id="what-we-check">
     <div class="wrap">
       <Eyebrow idx="01" label="What we check" />
-      <h2>Six things that quietly cost money</h2>
+      <h2>Six things that quietly cost businesses money</h2>
       <div class="ruled ruled--3 mt-6">
         {checks.map(([t, d]) => <div><h3 class="rv-h">{t}</h3><p class="rv-d">{d}</p></div>)}
       </div>
@@ -46,8 +46,8 @@ const steps = [
     <div class="wrap split2">
       <div>
         <Eyebrow idx="02" label="How it works" />
-        <h2>Four steps</h2>
-        <p class="lede">We agree the timescale when you book, based on the size of what we are reviewing.</p>
+        <h2>Four simple steps</h2>
+        <p class="lede">We agree the timescale when you book, depending on the size of what we're reviewing.</p>
       </div>
       <ol class="proc">
         {steps.map(([t, d], i) => <li><span class="proc-n num">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
@@ -62,14 +62,14 @@ const steps = [
         <h2>Sometimes the answer is "keep the spreadsheet"</h2>
       </div>
       <div class="prose">
-        <p>The review is worth having whether or not you build anything. If the right answer is a few fixes and better discipline in Excel, the report says so and shows you how.</p>
-        <p>If a tool would pay for itself, you get a clear outline of what it would do and a fixed price, and the £495 comes off that price if you go ahead within 60 days.</p>
-        <p>Your files are used only for the review and deleted when it is finished, unless you ask us to keep them.</p>
+        <p>The review is useful whether or not you build anything. If the answer is a few fixes and a tidier spreadsheet, the report says so and shows you how to do it.</p>
+        <p>If a tool would pay for itself, you'll get a clear outline of what it would do and a fixed price. The £495 comes off that price if you go ahead within 60 days.</p>
+        <p>We use your files only for the review and delete them when it's finished, unless you ask us to keep them.</p>
       </div>
     </div>
   </section>
 
-  <CtaBand heading="Have a spreadsheet you're not sure you trust?" text="Tell us what it does and which decisions depend on it." primary={{ label: 'Book a review', href: '/contact/?type=review' }} secondary={{ label: 'See the solutions', href: '/solutions/' }} />
+  <CtaBand heading="Have a spreadsheet you're not sure you trust?" text="Tell us what it does and which decisions depend on it. We'll let you know if a review is worth your money before you book." primary={{ label: 'Book a review', href: '/contact/?type=review' }} secondary={{ label: 'See the solutions', href: '/solutions/' }} />
 </Base>
 <style>
   .review-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s5); padding: var(--s4) var(--s5); background: var(--paper); border-left: 4px solid var(--teal); max-width: 40rem; }

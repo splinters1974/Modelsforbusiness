@@ -18,7 +18,7 @@ const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month:
   title={post.data.title}
   description={post.data.description}
   breadcrumbs={[{ label: 'Insights', href: '/insights/' }, { label: post.data.title }]}
-  jsonLd={[{ '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: post.data.date.toISOString(), inLanguage: 'en-GB', mainEntityOfPage: new URL(`/insights/${post.id}/`, site.url).href, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }]}
 >
   <article class="section section--tight">
     <div class="wrap--narrow">

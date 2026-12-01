@@ -4,45 +4,60 @@ import PageHero from '../components/PageHero.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { developmentPrices, formatGBP0, site } from '../data/site';
+
+const price = (svc: string) => formatGBP0(developmentPrices.find((p) => p.service === svc)!.from as number);
 
 const services = [
-  { t: 'Bespoke calculators', d: 'Your pricing rules, rates or eligibility criteria turned into a tool anyone in the team can use correctly.' },
-  { t: 'Financial models', d: 'Investment cases, business plans and scenario models with the assumptions in plain view.' },
-  { t: 'Sales and commission tools', d: 'Commission and incentive plans calculated consistently, with statements people can check.' },
-  { t: 'Management dashboards', d: 'Targets, actuals and forecasts on one page, with honest red, amber and green status.' },
-  { t: 'Customer-facing quotation tools', d: 'Instant quotes, savings estimates or ROI calculators for your website, in your branding.' },
-  { t: 'Project assessment tools', d: 'Consistent scoring of opportunities, bids and projects against your criteria.' },
-  { t: 'Business approval applications', d: 'Margin and value thresholds, approval routes and printable sign-off records.' },
-  { t: 'Procurement and supplier assessment', d: 'Weighted evaluation, price comparison and supplier ranking.' },
-  { t: 'Spreadsheet transformation', d: 'A critical spreadsheet rebuilt as a protected, tested browser tool.' },
-  { t: 'Operational management tools', d: 'Capacity, scheduling and resource planning shaped around how you work.' },
-  { t: 'White-labelled applications', d: 'Tools you can offer your own clients under your own brand.' },
-  { t: 'Data visualisation and reporting', d: 'Charts and reports that answer the question the reader is actually asking.' },
+  { t: 'Custom calculators', d: 'Your pricing rules, rates or eligibility checks in a tool anyone on the team can use without getting it wrong.' },
+  { t: 'Financial models', d: 'Investment cases, business plans and scenario models, with every assumption where people can see it.' },
+  { t: 'Sales and commission tools', d: 'Commission and incentive plans worked out the same way every time, with statements your sales team can check.' },
+  { t: 'Management dashboards', d: 'Targets, actuals and forecasts on one page, with red, amber and green status that tells the truth.' },
+  { t: 'Quote and ROI calculators for your website', d: 'Let prospects price a job, estimate a saving or check they qualify, in your branding.' },
+  { t: 'Bid and project scoring', d: 'Opportunities, bids and projects scored against the same criteria, so go and no-go calls are consistent.' },
+  { t: 'Approval tools', d: 'Margin and value thresholds, who signs off what, and a printable record of each approval.' },
+  { t: 'Supplier evaluation', d: 'Weighted scoring, price comparison and a clear ranking you can defend.' },
+  { t: 'Spreadsheet replacement', d: 'A spreadsheet the business relies on, rebuilt as a protected, tested tool in the browser.' },
+  { t: 'Operations planning', d: 'Capacity, scheduling and resource plans that follow how your team really works.' },
+  { t: 'White-label tools', d: 'Tools you can offer your own clients under your name.' },
+  { t: 'Reports and charts', d: 'Reporting built around the question the reader is asking, not around the data you happen to have.' },
+];
+
+const faqs: [string, string][] = [
+  ['How much does a custom business calculator cost?', `A focused tool built around your own rules starts from ${price('Focused decision tool')}. Rebuilding an existing spreadsheet starts from ${price('Spreadsheet transformation')}, and our configured applications start from ${price('Flagship application, configured')}. Prices exclude VAT, and you get a fixed price in writing before any work starts.`],
+  ['Can you build it from our existing spreadsheet?', "Yes. It's often the quickest route, because the logic already exists. We'll work through what it calculates, keep what's right and fix what isn't."],
+  ['How long does a custom tool take?', 'It depends on the scope. We agree a timescale in each proposal rather than quoting a standard turnaround, and you see a working prototype early.'],
+  ['Who owns the finished tool?', 'That depends on the arrangement: a tool you own outright, a licensed version of one of ours, or a hosted subscription. We agree it in writing before work starts.'],
+  ['Can you put a calculator on our website?', 'Yes. We build quote, savings and ROI calculators that sit in your existing site or on their own branded page.'],
 ];
 
 const process = [
-  ['Describe the problem', 'Tell us what you are trying to calculate, track or decide, and who will use the tool.'],
-  ['Share what you have', 'An existing spreadsheet, a process map, or just an example. We arrange secure transfer of any files separately.'],
-  ['Agree the functionality', 'We talk through what the tool must do, what would be nice, and what can wait.'],
-  ['Receive a proposal', 'A written scope, a fixed price and a timescale, before any work starts.'],
-  ['Review a working prototype', 'You test the real thing with your own figures, early, and tell us what to change.'],
-  ['Approve the finished tool', 'Calculations are checked against your examples and the method is documented.'],
-  ['Choose hosting and support', 'We can host and maintain it for a monthly fee, or hand it over to you.'],
+  ['Tell us the problem', "What are you trying to work out, track or decide, and who'll use the tool? A few sentences is plenty."],
+  ['Show us what you have', "An existing spreadsheet, a process map or just a worked example. If we need files, we'll set up a secure way to share them."],
+  ['Agree what it needs to do', 'We talk through what the tool must do, what would be nice to have, and what can wait for later.'],
+  ['Get a fixed price', "You'll have a written scope, a fixed price and a timescale before any work starts."],
+  ['Try a working prototype', 'You test the real thing with your own figures early on, and tell us what to change.'],
+  ['Sign it off', 'We check every calculation against your own examples and write up the method in plain English.'],
+  ['Decide who runs it', 'We can host and look after it for a monthly fee, or hand it over to your team.'],
 ];
 ---
 <Base
-  title="Bespoke Business Tools, Calculators and Dashboards"
-  description="Custom business calculators, financial models, dashboards and applications built around how your business works. Fixed-price proposals, working prototypes, UK-based."
+  title="Custom Business Calculators and Tools for UK Businesses"
+  description="Bespoke calculators, commission tools, dashboards and financial models built around your rules. Fixed price in writing, working prototype early. UK-based."
   breadcrumbs={[{ label: 'Bespoke Solutions' }]}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Custom business calculators and tools', serviceType: 'Bespoke business software development', provider: { '@type': 'Organization', name: site.name, url: site.url }, areaServed: { '@type': 'Country', name: 'United Kingdom' }, description: 'Custom calculators, commission tools, dashboards, financial models and website quote tools built around a business\'s own rules and data, at a fixed price.', offers: { '@type': 'Offer', priceCurrency: 'GBP', price: String(developmentPrices.find((p) => p.service === 'Focused decision tool')!.from), description: 'Starting price for a focused decision tool, excluding VAT' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ]}
 >
-  <PageHero eyebrow="Bespoke solutions" title="Business tools built around the way you work" lede="We understand the commercial requirement before we design anything. Then we build a tool that fits your process, your calculations and your brand, starting from one of our existing applications or from scratch.">
-    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=bespoke">Discuss Your Requirements</a><a class="btn btn--secondary" href="/pricing/">See pricing</a></div>
+  <PageHero eyebrow="Bespoke tools" title="Business tools built around the way you work" lede={`We build custom calculators, commission tools, dashboards and financial models for UK businesses, using your own rules and figures. We get to know how you make money first, then build. A focused tool starts from ${price('Focused decision tool')} plus VAT, and you'll have a fixed price before we begin.`}>
+    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=bespoke">Talk to us about your tool</a><a class="btn btn--secondary" href="/pricing/">See pricing</a></div>
   </PageHero>
 
   <section class="section">
     <div class="wrap">
       <Eyebrow idx="01" label="What we build" />
-      <h2>Twelve kinds of tool, one approach</h2>
+      <h2>What we can build for you</h2>
       <div class="ruled ruled--3 mt-6">
         {services.map((s) => <div><h3 class="svc">{s.t}</h3><p class="svc-d">{s.d}</p></div>)}
       </div>
@@ -52,9 +67,9 @@ const process = [
   <section class="section section--paper">
     <div class="wrap split2">
       <div>
-        <Eyebrow idx="02" label="How we engage" />
+        <Eyebrow idx="02" label="How it works" />
         <h2>From problem to working tool</h2>
-        <p class="lede">Most projects follow the same seven steps. You see a working prototype early, so there are no surprises at the end.</p>
+        <p class="lede">Most projects follow these seven steps. You see a working version early, so nothing comes as a surprise at the end.</p>
       </div>
       <ol class="proc">
         {process.map(([t, d], i) => <li><span class="proc-n num">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
@@ -65,12 +80,12 @@ const process = [
   <section class="section">
     <div class="wrap split2">
       <div>
-        <Eyebrow idx="03" label="Commercial first" />
-        <h2>Why commercial understanding comes first</h2>
+        <Eyebrow idx="03" label="Why us" />
+        <h2>The hard part isn't the code</h2>
       </div>
       <div class="prose">
-        <p>The hardest part of a business tool is rarely the technology. It is deciding which numbers matter, how a margin should be protected, where an approval threshold should sit, and what a director or customer will challenge.</p>
-        <p>We have spent more than 30 years in sales, commercial management and business performance. That means we ask the awkward questions before we build, and the tool you get reflects how your business actually makes money.</p>
+        <p>Most of the work in a good business tool happens before anyone writes code. Which numbers matter? How should margin be protected? Where should the approval limit sit? What will a director or a customer push back on?</p>
+        <p>We've spent more than 30 years in sales, commercial management and business performance, so we'll ask those awkward questions early. The tool you end up with reflects how your business really makes money.</p>
         <ul class="ticks">
           <li><Icon name="check" size={18} /> Written scope and fixed price before work starts</li>
           <li><Icon name="check" size={18} /> Calculations tested against your own worked examples</li>
@@ -84,20 +99,30 @@ const process = [
   <section class="section section--paper section--tight">
     <div class="wrap">
       <Eyebrow idx="04" label="Customer-facing tools" />
-      <h2>Calculators for your own website</h2>
+      <h2>Quote and savings calculators for your website</h2>
       <div class="grid grid--2 mt-5">
-        <p class="lede">A good calculator on your website lets prospects work out what you could save them, what a project would cost, or whether they qualify, before they call you. It qualifies leads and shortens the sales conversation.</p>
+        <p class="lede">A good calculator on your website lets prospects see what you could save them, what a job might cost or whether they qualify, before they pick up the phone. They arrive better informed, and your sales conversations get shorter.</p>
         <ul class="ticks">
-          <li><Icon name="check" size={18} /> Embedded in your existing site</li>
-          <li><Icon name="check" size={18} /> Hosted under your brand on its own page</li>
-          <li><Icon name="check" size={18} /> Handed over for your developers to host</li>
-          <li><Icon name="check" size={18} /> Optional enquiry capture with your consent wording</li>
+          <li><Icon name="check" size={18} /> Embedded in your existing website</li>
+          <li><Icon name="check" size={18} /> Or on its own page, in your branding</li>
+          <li><Icon name="check" size={18} /> Or handed over for your developers to host</li>
+          <li><Icon name="check" size={18} /> Optional enquiry form, using your own consent wording</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <CtaBand heading="Tell us what you need to calculate" text="Describe the problem in a few sentences. We'll come back with questions, an indicative price and, if it makes sense, a proposal." primary={{ label: 'Request a Quote', href: '/contact/?type=bespoke' }} secondary={{ label: 'Estimate the cost', href: '/pricing/#estimator' }} />
+  <section class="section section--tight">
+    <div class="wrap--narrow">
+      <Eyebrow idx="05" label="Questions" />
+      <h2>Common questions about custom tools</h2>
+      <div class="faq mt-5">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Tell us what you need to work out" text="Describe the problem in a few sentences. We'll come back with questions, a rough price and, if it makes sense, a proposal." primary={{ label: 'Ask for a quote', href: '/contact/?type=bespoke' }} secondary={{ label: 'Estimate the cost', href: '/pricing/#estimator' }} />
 </Base>
 <style>
   .svc { font-size: 1.05rem; margin-bottom: var(--s2); }
@@ -112,4 +137,7 @@ const process = [
   .ticks { list-style: none; padding: 0; }
   .ticks li { display: flex; gap: var(--s2); align-items: flex-start; }
   .ticks :global(.icon) { color: var(--teal); flex: none; margin-top: 0.2rem; }
+  .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
 </style>

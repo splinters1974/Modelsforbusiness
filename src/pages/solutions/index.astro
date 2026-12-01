@@ -6,11 +6,11 @@ import { solutions, solutionUrl } from '../../data/solutions';
 import { formatGBP0 } from '../../data/site';
 ---
 <Base
-  title="Commercial Decision Applications"
-  description="Applications for the decisions that make or lose money: commission plan design, quote margin control, commercial performance and investment cases. Built around your rules."
+  title="Commission, Quote Approval, Dashboard and Investment Tools"
+  description="Four ready-to-configure tools for the decisions that make or lose money: commission plan design, quote margin control, sales performance and investment cases."
   breadcrumbs={[{ label: 'Solutions' }]}
 >
-  <PageHero eyebrow="Solutions" title="Applications for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small errors cost the most. We build the tools directors use to get them right, from a tested core shaped around your own rules." />
+  <PageHero eyebrow="Solutions" title="Tools for the decisions that make or lose money" lede="Pricing, commission, forecasting and investment are where small mistakes cost the most. These four tools help directors get them right. Each starts from a tested core that we shape around your own rules, so you're not paying to build from scratch." />
   <section class="section">
     <div class="wrap">
       <ol class="sol-list">
@@ -25,12 +25,12 @@ import { formatGBP0 } from '../../data/site';
             <div class="sol-meta">
               {s.demo ? <span class="tag tag--free">Working demo</span> : <span class="tag">Core models live</span>}
               <span class="sol-price num">from {formatGBP0(s.priceFrom)}</span>
-              <a class="arrow-link" href={solutionUrl(s)}>{s.demo ? 'Try the demo' : 'See the solution'}</a>
+              <a class="arrow-link" href={solutionUrl(s)}>{s.demo ? 'Try the demo' : 'Find out more'}</a>
             </div>
           </li>
         ))}
       </ol>
-      <p class="note mt-6">Prices exclude VAT and are starting points for a bespoke version built around your rules. You get a fixed price in writing before any work starts. Not sure which fits? Start with a <a href="/commercial-model-review/">Commercial Model Review</a>.</p>
+      <p class="note mt-6">Prices exclude VAT and are starting points for a version built around your rules. You'll get a fixed price in writing before any work starts. Not sure which one fits? A <a href="/commercial-model-review/">Commercial Model Review</a> is a good place to start.</p>
     </div>
   </section>
   <CtaBand />

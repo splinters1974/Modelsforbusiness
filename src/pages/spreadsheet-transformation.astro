@@ -4,34 +4,48 @@ import PageHero from '../components/PageHero.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import SpreadsheetCompare from '../components/SpreadsheetCompare.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { developmentPrices, formatGBP0, site } from '../data/site';
+
+const fromPrice = formatGBP0(developmentPrices.find((p) => p.service === 'Spreadsheet transformation')!.from as number);
+const reviewPrice = formatGBP0(developmentPrices.find((p) => p.service === 'Commercial Model Review')!.from as number);
+const faqs: [string, string][] = [
+  ['Can you turn an Excel spreadsheet into a web app?', `Yes. We rebuild the spreadsheet's logic as a tool that runs in the browser, with clear inputs, protected calculations and print-ready reports. Rebuilds start from ${fromPrice} plus VAT, with a fixed price agreed before we start.`],
+  ['Will the new tool give the same answers as our spreadsheet?', "It will give the right answers. We test every calculation against your own worked examples. Rebuilding usually turns up at least one rule that isn't quite right, and we agree any correction with you before the tool goes live."],
+  ['Do we need to send you the file?', "Not at first. Describe what the spreadsheet does and who uses it. If we need to see it, we'll arrange a secure transfer and agree in writing how it's stored and when it's deleted."],
+  ['What if we only want advice on the spreadsheet?', `Our Commercial Model Review (${reviewPrice}) is a written review of what the spreadsheet gets wrong, the risks and what a better tool would look like. It's credited in full against a build started within 60 days.`],
+];
 
 const benefits = [
-  ['Simpler to use', 'Clear inputs and outputs. People who never open the formula bar can use it safely.'],
-  ['One calculation method', 'Everyone gets the same answer from the same inputs, every time.'],
-  ['Less manual administration', 'No copying data between tabs or rebuilding charts each month.'],
-  ['Better presentation', 'Charts and summaries designed for the person reading them.'],
-  ['Controlled inputs', 'Validation stops impossible values before they reach the calculation.'],
-  ['Better reporting', 'Print-ready reports and CSV exports in a consistent format.'],
-  ['No accidental changes', 'The calculation logic cannot be overwritten by a stray keystroke.'],
-  ['Any device', 'Works in a browser on desktop, tablet and phone.'],
-  ['Optional access controls', 'Restrict who can see or use the tool, where that is needed.'],
-  ['Easy to distribute', 'Share a link instead of emailing a file and hoping people use the latest version.'],
+  ['Anyone can use it', "Clear boxes to fill in and clear answers back. People who'd never touch the formula bar can use it with confidence."],
+  ['Everyone gets the same answer', 'One method, applied the same way every time, whoever is using it.'],
+  ['Less copying and pasting', 'No more moving figures between tabs or rebuilding the same charts each month.'],
+  ['Easier to read', 'Charts and summaries laid out for the person who has to act on them.'],
+  ['Mistakes caught early', 'Impossible values are stopped at the door, before they reach the calculation.'],
+  ['Reports that look the same every time', 'Print-ready reports and CSV exports in a consistent format.'],
+  ['Nothing gets overwritten', "The calculations can't be broken by a stray keystroke or a well-meant tweak."],
+  ['Works on any device', 'Runs in a browser on a laptop, tablet or phone.'],
+  ['Access when you need it', 'Limit who can see or use the tool, where that matters.'],
+  ['Always the latest version', 'Share a link instead of emailing a file and hoping everyone opens the right one.'],
 ];
 const examples = [
-  ['Commission spreadsheet', 'Commission calculator', 'Plan rules, thresholds and accelerators applied consistently, with a statement per salesperson.', '/business-tools/sales-commercial/sales-commission-calculator/'],
-  ['Monthly reporting workbook', 'Interactive dashboard', 'Targets, actuals and forecast on one page, updated as soon as figures are entered.', '/business-tools/business-performance/revenue-performance-dashboard/'],
-  ['Pricing spreadsheet', 'Customer quotation tool', 'Cost build-up and margin rules behind a simple quote screen.', '/business-tools/sales-commercial/project-pricing-calculator/'],
+  ['Commission spreadsheet', 'Commission calculator', 'Plan rules, thresholds and accelerators applied the same way for everyone, with a statement for each salesperson.', '/business-tools/sales-commercial/sales-commission-calculator/'],
+  ['Monthly reporting workbook', 'Interactive dashboard', 'Targets, actuals and forecast on one page, updated the moment figures go in.', '/business-tools/business-performance/revenue-performance-dashboard/'],
+  ['Pricing spreadsheet', 'Customer quotation tool', 'Your cost build-up and margin rules sitting behind a simple quote screen.', '/business-tools/sales-commercial/project-pricing-calculator/'],
   ['Financial model', 'Investment modeller', 'NPV, IRR and payback with sensitivity analysis and a printable report.', '/business-tools/finance-investment/business-investment-calculator/'],
-  ['Project approval spreadsheet', 'Governance application', 'Risk scoring, margin thresholds and approval routes with a sign-off record.', null],
+  ['Project approval spreadsheet', 'Governance application', 'Risk scoring, margin limits and approval routes, with a record of who signed off.', null],
 ];
 ---
 <Base
-  title="Convert Excel Spreadsheets into Web Applications"
-  description="We turn critical Excel spreadsheets into clear, protected, browser-based business tools: consistent calculations, controlled inputs and better reporting. UK service."
+  title="Turn Excel Spreadsheets into Web Apps: Spreadsheet Replacement"
+  description="We rebuild business-critical Excel spreadsheets as protected, tested browser tools: one method, controlled inputs, clean reports. From £1,950, fixed price."
   breadcrumbs={[{ label: 'Spreadsheet Transformation' }]}
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Spreadsheet to web app conversion', serviceType: 'Excel spreadsheet replacement', provider: { '@type': 'Organization', name: site.name, url: site.url }, areaServed: { '@type': 'Country', name: 'United Kingdom' }, description: 'Business-critical Excel spreadsheets rebuilt as protected, tested browser applications with documented calculations.', offers: { '@type': 'Offer', priceCurrency: 'GBP', price: String(developmentPrices.find((p) => p.service === 'Spreadsheet transformation')!.from), description: 'Starting price, excluding VAT' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ]}
 >
-  <PageHero eyebrow="Spreadsheet transformation" title="Turn complex spreadsheets into simple business tools" lede="Many businesses depend on spreadsheets for critical processes. Over time they become complicated, hard to maintain and easy to break. We rebuild them as clear, protected browser applications, with the logic written down and tested.">
-    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=spreadsheet">Transform Your Spreadsheet</a><a class="btn btn--secondary" href="#examples">See examples</a></div>
+  <PageHero eyebrow="Spreadsheet transformation" title="Turn the spreadsheet everyone relies on into a tool nobody can break" lede={`Most businesses have one: the workbook that prices the jobs, pays the commission or runs the forecast, which only one person really understands. We rebuild it as a simple web app with protected calculations, tested against your own figures and written up in plain English. Rebuilds start from ${fromPrice} plus VAT.`}>
+    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=spreadsheet">Tell us about your spreadsheet</a><a class="btn btn--secondary" href="#examples">See examples</a></div>
   </PageHero>
 
   <section class="section section--navy">
@@ -40,8 +54,8 @@ const examples = [
 
   <section class="section">
     <div class="wrap">
-      <Eyebrow idx="01" label="Benefits" />
-      <h2>What changes when a spreadsheet becomes a tool</h2>
+      <Eyebrow idx="01" label="What changes" />
+      <h2>What you gain when a spreadsheet becomes a tool</h2>
       <div class="ruled ruled--2 mt-6">
         {benefits.map(([t, d]) => <div class="ben"><h3>{t}</h3><p>{d}</p></div>)}
       </div>
@@ -50,16 +64,16 @@ const examples = [
 
   <section class="section section--paper" id="examples">
     <div class="wrap">
-      <Eyebrow idx="02" label="Example transformations" />
-      <h2>Five common transformations</h2>
-      <p class="note mt-5">These are illustrative demonstrations, not completed customer projects.</p>
+      <Eyebrow idx="02" label="Examples" />
+      <h2>Five spreadsheets we often see, and what they become</h2>
+      <p class="note mt-5">These are illustrations of the kind of work we do, not finished client projects. Where there's a link, you can try a free version.</p>
       <div class="ex-list">
         {examples.map(([from, to, d, href]) => (
           <div class="ex">
             <span class="ex-from">{from}</span>
             <span class="ex-arrow" aria-hidden="true">→</span>
             <span class="ex-to">{to}</span>
-            <p>{d} {href && <a href={href}>Try the demonstration</a>}</p>
+            <p>{d} {href && <a href={href}>Try the free version</a>}</p>
           </div>
         ))}
       </div>
@@ -73,9 +87,9 @@ const examples = [
         <h2>When Excel is still the right answer</h2>
       </div>
       <div class="prose">
-        <p>A browser application is not automatically better than a spreadsheet. If the logic changes every week, if one capable person uses it, or if the stakes are low, Excel is often the right tool, and we will tell you so.</p>
-        <p>Sometimes the best fix is simply better spreadsheet discipline: a single inputs tab, locked formulas, version control and a written method. We can help with that too.</p>
-        <p>Transformation makes sense when a spreadsheet has become critical, is shared with people who didn't build it, or costs real time to maintain. <a href="/insights/when-to-replace-a-spreadsheet/">Six signs a spreadsheet has outgrown itself</a>.</p>
+        <p>A web app isn't automatically better than a spreadsheet. If the logic changes every week, if one capable person is the only user, or if little rides on the answer, Excel is often the right tool. We'll tell you if that's the case.</p>
+        <p>Sometimes the best fix is a tidier spreadsheet: one inputs tab, locked formulas, proper version control and a written method. We're happy to help with that too.</p>
+        <p>A rebuild earns its keep when the spreadsheet has become critical, is used by people who didn't build it, or eats real time every month. <a href="/insights/when-to-replace-a-spreadsheet/">Six signs a spreadsheet has outgrown itself</a>.</p>
       </div>
     </div>
   </section>
@@ -87,13 +101,23 @@ const examples = [
         <h2>How we handle your spreadsheet</h2>
       </div>
       <div class="prose">
-        <p>We don't ask you to upload files through this website. Start by describing the spreadsheet and what it does. If we need to see it, we arrange a secure transfer and agree in writing how it will be stored, who can access it and when it will be deleted.</p>
-        <p>Rebuilding usually uncovers at least one rule that isn't quite right. We document every calculation and agree any corrections with you before the new tool goes live.</p>
+        <p>You don't upload anything through this website. Start by telling us what the spreadsheet does. If we need to see it, we'll arrange a secure transfer and agree in writing how it's stored, who can see it and when it's deleted.</p>
+        <p>Rebuilding a spreadsheet almost always turns up at least one rule that isn't quite right. We write down every calculation and agree any corrections with you before the new tool goes live.</p>
       </div>
     </div>
   </section>
 
-  <CtaBand heading="Have a spreadsheet that's become a risk?" text="Tell us what it does, who uses it and what goes wrong. We'll tell you honestly whether it's worth transforming." primary={{ label: 'Transform Your Spreadsheet', href: '/contact/?type=spreadsheet' }} secondary={{ label: 'See pricing', href: '/pricing/' }} />
+  <section class="section section--tight">
+    <div class="wrap--narrow">
+      <Eyebrow idx="05" label="Questions" />
+      <h2>Common questions</h2>
+      <div class="faq mt-5">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Got a spreadsheet that's become a risk?" text="Tell us what it does, who uses it and what goes wrong. We'll tell you honestly whether it's worth rebuilding." primary={{ label: 'Tell us about your spreadsheet', href: '/contact/?type=spreadsheet' }} secondary={{ label: 'See pricing', href: '/pricing/' }} />
 </Base>
 <style>
   .ben h3 { font-size: 1.05rem; margin-bottom: var(--s2); }
@@ -107,4 +131,7 @@ const examples = [
   .ex p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
   .split2 { display: grid; gap: var(--s6); }
   @media (min-width: 60rem) { .split2 { grid-template-columns: 1fr 1.2fr; gap: var(--s8); } }
+  .faq details { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; }
+  .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--navy); }
+  .faq details p { margin: var(--s3) 0 0; color: var(--ink-2); }
 </style>

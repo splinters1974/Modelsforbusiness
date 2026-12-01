@@ -8,7 +8,7 @@ export const site = {
   url: 'https://modelsforbusiness.co.uk',
   strapline: 'Practical tools. Better business decisions.',
   description:
-    'Commercial decision applications for UK businesses: commission plan design, quote margin control, performance dashboards and investment cases, built around your rules by people who have run commercial teams.',
+    'Free business calculators, plus custom commission, pricing, forecasting and investment tools built around your rules by people who have run commercial teams.',
   email: 'enquiries@modelsforbusiness.co.uk',
   // Not published until the business owner confirms these details.
   companyNumber: null as string | null,

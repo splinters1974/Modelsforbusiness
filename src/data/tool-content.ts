@@ -30,10 +30,11 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['All figures exclude VAT.', 'Direct cost means costs that vary with the sale. Overheads are not included.'],
     faqs: [
+      { q: 'How do you calculate margin from cost and selling price?', a: 'Take the cost away from the selling price to get gross profit, then divide that by the selling price. A job that sells for £1,000 and costs £750 makes £250 gross profit, which is a 25% margin (and a 33.3% mark-up).' },
       { q: 'What is a good gross margin?', a: 'It depends entirely on the sector. Software and professional services often run above 60%; distribution and construction can be below 20%. Compare against your own history and direct competitors, not a general benchmark.' },
       { q: 'Why does a small discount need so much more volume?', a: 'Because the discount comes straight out of profit, not out of price. On a 30% margin, a 10% discount removes a third of your profit on each sale.' },
     ],
-    customise: 'A bespoke version could hold your product list and cost prices, apply customer-specific discounts and flag any quote that falls below your minimum margin.',
+    customise: 'A custom version, built around your business, could hold your product list and cost prices, apply customer-specific discounts and flag any quote that falls below your minimum margin.',
     related: 'margin-vs-mark-up',
   },
   'break-even-calculator': {
@@ -49,10 +50,11 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Price and variable cost per unit stay the same at all volumes.', 'Fixed costs do not change within the range shown. In reality they step up as you grow.', 'Break-even units are rounded up to the next whole unit.'],
     faqs: [
+      { q: 'How do I work out my break-even point?', a: 'Divide your fixed costs by the contribution each sale makes, which is price minus variable cost. With £60,000 of fixed costs and £40 of contribution per unit, you break even at 1,500 units.' },
       { q: 'What counts as a fixed cost?', a: 'Anything you pay regardless of how much you sell in the period: rent, salaried staff, insurance, software subscriptions, loan repayments.' },
       { q: 'Can I use this for a service business?', a: 'Yes. Treat a unit as a billable hour, day or job, and the variable cost as the direct cost of delivering it.' },
     ],
-    customise: 'A bespoke version could model several products with different contributions, step changes in fixed costs, and volume-based pricing.',
+    customise: 'A custom version, built around your business, could model several products with different contributions, step changes in fixed costs, and volume-based pricing.',
   },
   'project-pricing-calculator': {
     title: 'Project Pricing Calculator: Price from Target Margin',
@@ -66,16 +68,17 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['All figures exclude VAT unless you switch the VAT display on (standard rate, 20%).', 'Overheads are recovered as a percentage of direct cost.'],
     faqs: [
+      { q: 'How do I price a project to make a 25% margin?', a: 'Divide the total cost by 0.75 (that is, 1 minus the margin). A project costing £30,000 should be priced at £40,000, giving £10,000 profit, which is 25% of the price. Adding 25% to cost gives £37,500, which is only a 20% margin.' },
       { q: 'Should contingency be included in the cost or the margin?', a: 'In the cost, priced separately and controlled separately. If contingency is hidden in the margin it tends to get negotiated away.' },
       { q: 'How much contingency should I add?', a: 'It should reflect the real risk in the project. Fixed-price work with unknowns, such as refurbishment or new technology, warrants more than repeat work you have delivered many times.' },
     ],
-    customise: 'A bespoke version could hold your labour rates and supplier prices, apply approval thresholds by margin and value, and produce a branded quotation.',
+    customise: 'A custom version, built around your business, could hold your labour rates and supplier prices, apply approval thresholds by margin and value, and produce a branded quotation.',
     related: 'margin-vs-mark-up',
   },
   'sales-commission-calculator': {
     title: 'Sales Commission Calculator with Accelerators',
     description: 'Model tiered sales commission with revenue and gross profit weightings, thresholds, accelerators, caps and staged payments. Free, fully editable.',
-    intro: 'A commission plan should be simple enough for the salesperson to calculate in their head and robust enough not to pay for the wrong behaviour. This calculator lets you build and test a plan: thresholds, accelerators above target, caps and a split between revenue, gross profit and team performance.',
+    intro: 'A good commission plan is simple enough for a salesperson to work out in their head, and sturdy enough that it never pays for the wrong behaviour. This calculator lets you build and test a plan: thresholds, accelerators above target, caps and a split between revenue, gross profit and team performance.',
     whoFor: 'Sales directors, finance directors and HR teams designing or checking a commission scheme.',
     method: [
       { heading: 'Attainment', body: 'Each measure is scored as <code>actual ÷ target</code>.' },
@@ -85,11 +88,12 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Once a measure passes its threshold, it pays from zero attainment (the threshold is a gate, not a deduction).', 'The same payout curve applies to every measure.', 'Commission is shown before tax and employer National Insurance.'],
     faqs: [
+      { q: 'How is sales commission calculated?', a: "Most plans start with an on-target commission figure. Each measure, such as revenue or gross profit, is scored as actual divided by target, turned into a payout using the plan's thresholds and rates, then weighted and added up. This calculator works through each step and shows you the working." },
       { q: 'Should commission be paid on revenue or gross profit?', a: 'Paying on revenue alone rewards discounting. Including gross profit protects margin. Many businesses blend the two, as this calculator does by default.' },
       { q: 'What is an accelerator?', a: 'A higher rate paid on performance above target, so the last pound sold above plan earns more than the first. It rewards over-performance without raising the cost of hitting plan.' },
       { q: 'Do I need a cap?', a: 'A cap limits exposure on windfall deals the salesperson did little to influence. Set it too low and top performers stop selling once they hit it.' },
     ],
-    customise: 'A bespoke version could handle your actual plan rules, multiple roles, quarterly true-ups, clawbacks and a statement for each salesperson.',
+    customise: 'A custom version, built around your business, could handle your actual plan rules, multiple roles, quarterly true-ups, clawbacks and a statement for each salesperson.',
   },
   'sales-pipeline-forecast': {
     title: 'Sales Pipeline Forecasting Tool (Weighted Pipeline)',
@@ -105,10 +109,11 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Revenue is recognised in the expected close month.', 'Only opportunities closing within the 12-month period are counted.', 'Stage probabilities are defaults. Overwrite them with your own conversion rates.'],
     faqs: [
+      { q: 'How do you calculate a weighted pipeline forecast?', a: "Multiply each open opportunity's value by its chance of being won, add those up, then add the revenue you've already won. A £100,000 opportunity at 40% counts as £40,000 in the forecast." },
       { q: 'Where should stage probabilities come from?', a: 'Ideally from your own history: of the opportunities that reached each stage, what share were won? Defaults are a starting point, not evidence.' },
       { q: 'Is my CSV uploaded anywhere?', a: 'No. The file is read by your browser and never leaves your device.' },
     ],
-    customise: 'A bespoke version could connect to your CRM export, apply your own stage rules and conversion rates, and produce a weekly forecast pack.',
+    customise: 'A custom version, built around your business, could connect to your CRM export, apply your own stage rules and conversion rates, and produce a weekly forecast pack.',
   },
   'revenue-performance-dashboard': {
     title: 'Revenue Performance Dashboard: Targets vs Actuals',
@@ -122,15 +127,16 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Forecast should already be risk-adjusted (for example, a weighted pipeline).', 'Quarterly targets need not be equal.'],
     faqs: [
-      { q: 'Why separate contracted from forecast revenue?', a: 'Contracted revenue is signed; forecast is not. Mixing them makes a weak year look secure until it is too late to act.' },
-      { q: 'Can this connect to my accounts system?', a: 'This public version uses figures you enter. A bespoke version can import from your accounting or CRM system.' },
+      { q: 'How do you track revenue against target?', a: "Compare actual revenue with target for the quarters already finished. Then, for the rest of the year, add revenue that's signed and revenue you expect, to see the likely full-year result and the size of any gap." },
+      { q: 'Why separate contracted from forecast revenue?', a: 'Contracted revenue is signed; forecast is not. Mixing them makes a weak year look safe until it\'s too late to do anything about it.' },
+      { q: 'Can this connect to my accounts system?', a: 'This public version uses figures you enter. A custom version can import from your accounting or CRM system.' },
     ],
-    customise: 'A bespoke version could cover multiple teams, regions or products, monthly reporting, gross profit alongside revenue, and a board-ready PDF.',
+    customise: 'A custom version, built around your business, could cover multiple teams, regions or products, monthly reporting, gross profit alongside revenue, and a board-ready PDF.',
   },
   'business-investment-calculator': {
     title: 'Business Investment Calculator: NPV, IRR and Payback',
     description: 'Appraise a capital investment with payback, ROI, net present value and IRR, including inflation and sensitivity analysis. Free online tool.',
-    intro: 'Whether it is new equipment, software or an energy project, an investment should be judged on the value it creates, not just how quickly it pays back. This calculator gives you payback, return on investment, net present value and internal rate of return, with a sensitivity chart showing which assumptions matter most.',
+    intro: 'New equipment, software or an energy project should be judged on the value it creates over its life, as well as how quickly it pays back. This calculator gives you payback, return on investment, net present value and internal rate of return, with a sensitivity chart showing which assumptions matter most.',
     whoFor: 'Finance directors, business owners and managers preparing an investment case.',
     method: [
       { heading: 'Cash flow timing', body: 'Capital cost is paid at the start (year 0). Each year\'s savings, less operating cost, are treated as arriving at the end of that year. Residual value is added in the final year.' },
@@ -141,10 +147,11 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Tax, capital allowances and financing costs are not modelled.', 'Figures are nominal (inflation included), so the discount rate should be a nominal rate too.'],
     faqs: [
+      { q: 'How do you calculate NPV for a business investment?', a: "Discount each year's net cash flow back to today's money using your discount rate, then add them up, counting the upfront cost as a negative. For example, £10,000 spent today that returns £4,000 a year for three years has an NPV of about £308 at an 8% discount rate." },
       { q: 'What discount rate should I use?', a: 'Your cost of capital or the return you could earn elsewhere at similar risk. Many smaller businesses use 6% to 12%; use higher rates for riskier projects.' },
       { q: 'Why does IRR sometimes show "not meaningful"?', a: 'If cash flows switch between negative and positive more than once, for example a mid-life refurbishment, there can be more than one IRR. NPV is still valid.' },
     ],
-    customise: 'A bespoke version could add tax and capital allowances, financing, multiple options side by side, risk scoring and a professional investment report.',
+    customise: 'A custom version, built around your business, could add tax and capital allowances, financing, multiple options side by side, risk scoring and a professional investment report.',
   },
   'cash-flow-forecast': {
     title: '12-Month Cash Flow Forecast Tool',
@@ -159,10 +166,11 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Corporation tax, PAYE timing, loan repayments and dividends are not modelled.', 'Standard VAT accounting on invoices (not cash accounting).', 'Debtor and creditor days are rounded to the nearest 30.'],
     faqs: [
+      { q: 'How do I make a cash flow forecast?', a: "Start with today's bank balance. For each month, add the cash you expect to receive and take away what you expect to pay, based on when money actually moves rather than when invoices are raised. Each month's closing balance becomes the next month's opening balance." },
       { q: 'Why does my balance look healthy and then drop?', a: 'Often VAT. You hold VAT collected from customers until the quarterly return, which flatters the balance until it is paid.' },
       { q: 'How far ahead should I forecast?', a: 'Thirteen weeks in detail for day-to-day control, and twelve months to see seasonal pressure and plan funding.' },
     ],
-    customise: 'A bespoke version could import from your accounting system, model loans, PAYE and corporation tax, and roll forward each month with actuals.',
+    customise: 'A custom version, built around your business, could import from your accounting system, model loans, PAYE and corporation tax, and roll forward each month with actuals.',
   },
   'employee-cost-calculator': {
     title: 'Employee Cost Calculator UK 2026/27 (Employer NI and Pension)',
@@ -180,7 +188,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'How much does an employee cost on top of salary?', a: 'For a UK employee on £30,000 to £50,000 with a 3% to 5% employer pension, employer NI and pension alone add roughly 15% to 18% (2026/27 rates). Recruitment, equipment and benefits take the total higher.' },
       { q: 'Are these rates up to date?', a: 'Rates are version-controlled by tax year and checked against HMRC and The Pensions Regulator. The tax year in use is shown in the calculator.' },
     ],
-    customise: 'A bespoke version could cost a whole team or department, compare locations and roles, and feed a workforce plan or pricing model.',
+    customise: 'A custom version, built around your business, could cost a whole team or department, compare locations and roles, and feed a workforce plan or pricing model.',
     sources: [
       { label: 'HMRC: Rates and thresholds for employers 2026 to 2027', url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027' },
       { label: 'The Pensions Regulator: Earnings thresholds', url: 'https://www.thepensionsregulator.gov.uk/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/declare-your-compliance/ongoing-duties-for-employers/earnings-thresholds' },
@@ -199,8 +207,9 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     assumptions: ['Actuals are entered as a year-to-date total per line.', 'Figures exclude VAT.'],
     faqs: [
-      { q: 'How often should I update a budget forecast?', a: 'Monthly, as soon as the month\'s actuals are known. A forecast that is a quarter out of date is a history lesson.' },
+      { q: 'How do you calculate budget variance?', a: 'Variance is the actual figure minus the budget for the same period. For income, coming in above budget is favourable. For costs, spending less than budget is favourable.' },
+      { q: 'How often should I update a budget forecast?', a: 'Monthly, as soon as the month\'s actuals are known. A forecast that\'s a quarter out of date is a history lesson, not a forecast.' },
     ],
-    customise: 'A bespoke version could handle cost centres, monthly actuals imported from your accounts, budget-holder sign-off and a management report pack.',
+    customise: 'A custom version, built around your business, could handle cost centres, monthly actuals imported from your accounts, budget-holder sign-off and a management report pack.',
   },
 };
