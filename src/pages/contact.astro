@@ -31,10 +31,10 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
 
   <section class="section">
     <div class="wrap contact-grid">
-      <form name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" class="enq" id="enquiry-form">
+      <form name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" class="enq" id="enquiry-form">
         <input type="hidden" name="form-name" value="enquiry" />
         <input type="hidden" name="tool" id="f-tool" />
-        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+        <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label></p>
 
         <fieldset class="enq-set">
           <legend>About you</legend>
