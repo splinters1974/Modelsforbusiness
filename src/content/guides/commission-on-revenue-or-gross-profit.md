@@ -1,8 +1,10 @@
 ---
 title: Should sales commission be paid on revenue or gross profit?
-description: Paying commission on revenue alone quietly rewards discounting. Paying on gross profit protects margin but brings its own problems. Here's how to choose, with a worked example.
+seoTitle: "Commission on Revenue or Gross Profit? Pros, Cons and a Worked Example"
+description: Revenue-only commission quietly rewards discounting. Gross profit commission protects margin but has its own problems. How to choose, with a worked example.
 answer: Paying on revenue is simple, but it means a salesperson barely feels the cost of a discount. Paying on gross profit makes them share the hit, which protects margin, but only works if they can see and influence the margin. For most businesses a blend of the two, or revenue with a margin floor, gives the best balance.
 date: 2026-12-01
+updated: 2026-12-16
 topic: Commission
 relatedTool: sales-commission-calculator
 relatedService:

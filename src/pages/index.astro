@@ -21,17 +21,21 @@ const problems = [
   { tone: 'sage', title: 'Manual reporting', text: 'Hours each month copying figures into the same report, which arrives after the quarter has gone.', fix: 'See plan against actual', href: toolUrl(bySlug('revenue-performance-dashboard')) },
 ];
 
+const qmg = solutions.find((x) => x.slug === 'quote-margin-guard')!;
+const cid = solutions.find((x) => x.slug === 'commission-incentive-designer')!;
+const supporting = solutions.filter((x) => x !== qmg && x !== cid);
+
 const steps = [
-  { tone: 'sky', n: '01', title: 'Understand', text: 'We get to know the decision the tool supports and how you handle it today.' },
+  { tone: 'sky', n: '01', title: 'Talk', text: 'A free 20-minute call about the decision the tool supports and how you handle it today.' },
   { tone: 'sand', n: '02', title: 'Agree', text: 'Scope, functionality and a fixed price, in writing, before we start.' },
   { tone: 'clay', n: '03', title: 'Build and test', text: 'You try a working prototype, and we check every calculation against your own examples.' },
   { tone: 'mint', n: '04', title: 'Launch and support', text: 'We launch the tool and, if you want us to, host and look after it.' },
 ];
 ---
 <Base
-  title="Free Business Calculators and Custom Business Tools | Models for Business"
+  title="Quote Approval, Commission and Pricing Tools for UK Businesses | Models for Business"
   brandTitle={false}
-  description={site.description}
+  description="Quote approval, commission design, pricing and forecasting tools built around your rules by people with 30+ years in commercial leadership. Free calculators too."
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }]}
 >
   <!-- 1. Hero -->
@@ -39,12 +43,12 @@ const steps = [
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>When a decision is worth real money, a spreadsheet isn't good enough.</h1>
-        <p class="lede hero-lede">We build the models and tools you use to price work, plan budgets, back an investment and pay your people. Each one is built around your own rules and tested against your own figures. Fixed price from {focusedFrom}, or start with a free calculator.</p>
+        <p class="lede hero-lede">We build the tools directors use to price work, approve quotes, pay their sales teams and forecast revenue. Each one runs on your own rules and is tested against your own figures, by people with more than 30 years in sales and commercial leadership. Fixed price from {focusedFrom}.</p>
         <div class="paths">
-          <a class="path path--free" href="/contact/?type=bespoke">
-            <span class="path-k">Built for you</span>
-            <span class="path-t">Discuss your tool <span aria-hidden="true">→</span></span>
-            <span class="path-d">Your rules and data, in your branding, at a fixed price.</span>
+          <a class="path path--free" href="/contact/?type=call" data-track="call-request">
+            <span class="path-k">Free, no obligation</span>
+            <span class="path-t">Book a 20-minute call <span aria-hidden="true">→</span></span>
+            <span class="path-d">Talk through a pricing, commission or forecasting problem.</span>
           </a>
           <a class="path path--build" href="/business-tools/">
             <span class="path-k">Use now, free</span>
@@ -61,6 +65,54 @@ const steps = [
         </div>
         <p class="stage-cap"><span class="dot-live" aria-hidden="true"></span>That £4,400 gap is the kind of mistake our tools stop. This is a working tool, so try changing the numbers.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- 1b. Who it's for -->
+  <section class="who" aria-label="Who we work with">
+    <div class="wrap who-grid">
+      <p class="who-for">For managing, commercial, sales and finance directors in construction and engineering, facilities management, manufacturing and professional services.</p>
+      <ul class="who-proof">
+        <li><strong>30+ years</strong> in sales and commercial leadership</li>
+        <li><strong>Fixed price</strong> in writing before we start</li>
+        <li><strong>No sign-up</strong> for the free tools, and your figures stay in your browser</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1c. Flagship applications -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Flagship applications" title="Two places margin quietly disappears" lede="Pricing and commission decide how much of every sale you keep. Both are usually run from a spreadsheet that nobody checks until the money has gone." action={{ label: 'All applications', href: '/solutions/' }} />
+      <div class="flag-grid">
+        <article class="flag tone-sand">
+          <p class="flag-k">Quotes and approvals</p>
+          <h3><a href={solutionUrl(qmg)}>{qmg.name}</a></h3>
+          <p class="flag-short">{qmg.short}</p>
+          <div class="flag-ex">
+            <p class="flag-ex-k">Worked example <span>fictional figures</span></p>
+            <p>A £250,000 job is priced at a 20% margin. A 5% discount agreed on the phone cuts the profit from <strong>£50,000 to £37,500</strong>: a quarter of the profit gone, and nobody senior saw it.</p>
+          </div>
+          <div class="flag-act">
+            <a class="btn btn--primary" href={`${solutionUrl(qmg)}#demo`} data-track="flagship-demo" data-tool={qmg.slug}>Try the working demo</a>
+            <span class="flag-from">Built for you from <strong>{formatGBP0(qmg.priceFrom)}</strong> ex VAT</span>
+          </div>
+        </article>
+        <article class="flag tone-mint">
+          <p class="flag-k">Commission and incentives</p>
+          <h3><a href={solutionUrl(cid)}>{cid.name}</a></h3>
+          <p class="flag-short">{cid.short}</p>
+          <div class="flag-ex">
+            <p class="flag-ex-k">Worked example <span>fictional figures</span></p>
+            <p>Two salespeople each sell £500,000. One holds a 35% gross margin, the other discounts down to 20%. Pay 5% of revenue and both earn <strong>£25,000</strong>, though one made the business £75,000 less gross profit.</p>
+          </div>
+          <div class="flag-act">
+            <a class="btn btn--primary" href={`${solutionUrl(cid)}#demo`} data-track="flagship-demo" data-tool={cid.slug}>Try the working demo</a>
+            <span class="flag-from">Built for you from <strong>{formatGBP0(cid.priceFrom)}</strong> ex VAT</span>
+          </div>
+        </article>
+      </div>
+      <p class="flag-more">Also available: {supporting.map((x, i) => <>{i > 0 && ' and '}<a href={solutionUrl(x)}>{x.name}</a> (from {formatGBP0(x.priceFrom)})</>)}.</p>
     </div>
   </section>
 
@@ -164,16 +216,17 @@ const steps = [
       <div>
         <SectionHead eyebrow="Pricing" title="Clear starting prices" lede="These are starting points. You'll get a fixed price in writing before any build begins." />
         <div class="cta-card">
-          <h3>Got a problem that needs a better tool?</h3>
-          <p>Tell us what you're trying to work out, track or decide. A few sentences is plenty to get started.</p>
+          <h3>Got a pricing, commission or forecasting problem?</h3>
+          <p>Book a free 20-minute call. We'll ask how you handle it today and tell you honestly whether a tool would help. No slides, no obligation.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="/contact/">Talk to us about it</a>
+            <a class="btn btn--primary" href="/contact/?type=call" data-track="call-request">Book a free 20-minute call</a>
             <a class="btn btn--ghost" href="/business-tools/">Explore free tools</a>
           </div>
         </div>
       </div>
       <div>
         <div class="price-table" role="table" aria-label="Indicative starting prices">
+          <div class="price-row" role="row"><span role="cell" class="price-name">Discovery call, 20 minutes</span><span role="cell" class="price-from num">Free</span></div>
           {developmentPrices.filter((p) => p.from !== null).map((p) => (
             <div class="price-row" role="row">
               <span role="cell" class="price-name">{p.service}</span>
@@ -212,6 +265,34 @@ const steps = [
   .path--free:hover { color: var(--white); background: var(--teal-dark); }
   .path--build:hover { color: var(--navy); }
   @media (prefers-reduced-motion: reduce) { .path:hover { transform: none; } }
+
+  .who { background: var(--navy); color: #c7d3de; padding: var(--s5) 0; }
+  .who-grid { display: grid; gap: var(--s4); align-items: center; }
+  @media (min-width: 62rem) { .who-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s7); } }
+  .who-for { margin: 0; font-size: 0.98rem; }
+  .who-proof { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 0.9rem; }
+  @media (min-width: 40rem) { .who-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .who-proof li { margin: 0; padding-left: var(--s3); border-left: 2px solid #5fd0c5; }
+  .who-proof strong { display: block; color: var(--white); font-family: var(--font-display); font-size: 1.05rem; }
+
+  .flag-grid { display: grid; gap: var(--s5); }
+  @media (min-width: 56rem) { .flag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .flag { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); background: var(--tone-50); border-top: 4px solid var(--tone-600); border-radius: 0 0 12px 12px; }
+  .flag-k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); margin: 0; }
+  .flag h3 { font-size: var(--step-3); margin: 0; }
+  .flag h3 a { color: var(--navy); text-decoration: none; }
+  .flag h3 a:hover { color: var(--tone-600); }
+  .flag-short { color: var(--ink-2); margin: 0; }
+  .flag-ex { background: var(--white); border-radius: 8px; padding: var(--s4) var(--s5); border: 1px solid var(--tone-100); flex: 1; }
+  .flag-ex p { margin: 0; font-size: 0.95rem; }
+  .flag-ex strong { color: var(--navy); }
+  .flag-ex-k { font-family: var(--font-display); font-weight: 700; color: var(--navy); margin-bottom: var(--s2) !important; }
+  .flag-ex-k span { font-family: var(--font-body, inherit); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-left: var(--s2); }
+  .flag-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+  .flag-from { font-size: 0.88rem; color: var(--ink-2); }
+  .flag-from strong { font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
+  .flag-more { margin: var(--s5) 0 0; font-size: 0.94rem; color: var(--ink-2); }
+  .flag-more a { font-weight: 600; }
 
   .probs { display: grid; gap: var(--s4); }
   @media (min-width: 40rem) { .probs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

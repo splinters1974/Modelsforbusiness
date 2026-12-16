@@ -1,8 +1,10 @@
 ---
 title: How to check a pricing spreadsheet before you trust it
-description: Eight things to check in the spreadsheet you use to price work, and three quick tests that catch most errors, before it costs you money.
+seoTitle: "How to Check a Pricing Spreadsheet: 8 Checks and 3 Quick Tests"
+description: Eight things to check in the spreadsheet you price work from, and three quick tests that catch most errors before they cost you margin.
 answer: Check that margin is calculated on the selling price, that overheads and contingency are applied to the right figures, and that no numbers are typed directly into formulas. Then run three quick tests. Price one job by hand and compare, set an input to zero, and change one input to see whether everything that should move does.
 date: 2026-12-01
+updated: 2026-12-16
 topic: Spreadsheets
 relatedTool: gross-profit-margin-calculator
 relatedService:

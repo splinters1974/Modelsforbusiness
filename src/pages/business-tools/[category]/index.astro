@@ -12,7 +12,7 @@ const { category } = Astro.props as { category: Category };
 const tools = toolsIn(category.id);
 ---
 <Base
-  title={`Free ${category.name} Calculators and Tools for UK Businesses`}
+  title={`Free ${category.name.replace(/\b(\w)(\w*)/g, (w, a, b) => (w === 'and' ? w : a.toUpperCase() + b))} Calculators for UK Businesses`}
   description={`${category.description} Free, no sign-up.`}
   breadcrumbs={[{ label: 'Business Tools', href: '/business-tools/' }, { label: category.name }]}
 >

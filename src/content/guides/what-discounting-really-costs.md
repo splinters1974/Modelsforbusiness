@@ -1,8 +1,10 @@
 ---
 title: What does a discount really cost your business?
-description: A 10% discount doesn't cost 10% of your profit. At a 30% margin it costs a third, and you'd need to sell 50% more to make it back. Here's how to work it out.
+seoTitle: "What a Discount Really Costs: Profit Lost and Extra Sales Needed"
+description: At a 30% margin, a 10% discount costs a third of your profit, and you'd need to sell 50% more to make it back. A worked example and table.
 answer: A discount comes straight out of profit, not out of the price. On a 30% gross margin, a 10% discount cuts the profit on each sale by a third, so you'd need to sell 50% more just to make the same gross profit. The lower your margin, the more a discount costs.
 date: 2026-12-01
+updated: 2026-12-16
 topic: Pricing
 relatedTool: gross-profit-margin-calculator
 relatedService:

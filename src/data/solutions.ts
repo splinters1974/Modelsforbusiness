@@ -17,6 +17,10 @@ export interface Solution {
   shows: string[];
   bespoke: string[];
   priceFrom: number;
+  /** A worked example with fictional figures, showing what the problem costs. */
+  example?: { heading: string; rows: [string, string][]; result: string };
+  /** What we set up when we configure it for a customer, in order. */
+  configure?: string[];
   faqs: { q: string; a: string }[];
 }
 
@@ -44,6 +48,22 @@ export const solutions: Solution[] = [
       'Approval workflow and an audit trail for HR and finance',
     ],
     priceFrom: 3500,
+    example: {
+      heading: 'Two salespeople, the same pay, very different profit',
+      rows: [
+        ['Salesperson A: sales at 35% gross margin', '£500,000 sales, £175,000 gross profit'],
+        ['Salesperson B: discounts to win, 20% gross margin', '£500,000 sales, £100,000 gross profit'],
+        ['Plan 1: 5% of revenue', 'A earns £25,000, B earns £25,000'],
+        ['Plan 2: 14% of gross profit', 'A earns £24,500, B earns £14,000'],
+      ],
+      result: 'Plan 1 pays B the same as A for £75,000 less gross profit, which rewards discounting. Plan 2 pays A almost the same and pays B £11,000 less, so pay follows the profit the business keeps. The designer shows this across your whole team before you announce anything.',
+    },
+    configure: [
+      'Your current plan and the proposed one written up as rules: roles, rates, tiers, caps, accelerators and clawbacks',
+      'Last year\'s results loaded from a CRM or finance export, so both plans are tested on what really happened',
+      'Reports set up for finance, HR and each salesperson',
+      'Every payout checked against your own worked examples before handover',
+    ],
     faqs: [
       { q: 'Can it use our real sales data?', a: "Yes. The version we build for you imports your CRM or finance export, so you can test a new plan against what really happened last year. The demo here uses made-up data, and nothing you enter leaves your browser." },
       { q: 'Does it work out tax and National Insurance?', a: "Not in the demo. It shows the cost of commission to the business before employer on-costs. The version we build for you can add employer National Insurance and pension." },
@@ -54,8 +74,8 @@ export const solutions: Solution[] = [
     slug: 'quote-margin-guard',
     name: 'Quote Margin Guard',
     short: 'Every quote checked against your margin, value and risk rules before it goes out.',
-    title: 'Quote Approval and Margin Control Software',
-    description: 'Check every quote against your margin floor, value limits and commercial risks, see who must approve it, and print an approval record. Built for project-based businesses.',
+    title: 'Quote Approval Software for Construction and Project Businesses',
+    description: 'Check every quote against your margin floor, value limits and risks, see who must approve it, and keep an approval record. Built for project businesses.',
     problem: "Margin is usually lost before the work even starts. A quote gets priced by adding a margin percentage to cost, a discount is agreed on the phone, or a risky fixed price goes out without anyone senior seeing it. The approval rules exist in a policy document somewhere, but nothing checks them at the moment the quote is built.",
     forWho: 'Commercial directors, managing directors and estimating teams in construction, engineering, installation and other project businesses.',
     demo: 'quote-margin-guard',
@@ -74,6 +94,22 @@ export const solutions: Solution[] = [
       'Reporting on approvals, discounts and margin by person',
     ],
     priceFrom: 3500,
+    example: {
+      heading: 'What a 5% discount does to a 20% margin',
+      rows: [
+        ['Cost of the job', '£200,000'],
+        ['Price at a 20% margin', '£250,000, profit £50,000'],
+        ['5% discount agreed on the phone', '£237,500, profit £37,500'],
+        ['Margin after the discount', '15.8%, below an 18% floor'],
+      ],
+      result: 'A 5% discount took a quarter of the profit. Quote Margin Guard would have flagged the quote as below the floor and sent it to the person allowed to approve it, with the reason recorded.',
+    },
+    configure: [
+      'Your cost rates, overheads, contingency rules and margin floor',
+      'Approval levels by margin, value and risk, with named approvers',
+      'Your risk questions, discount ladder and quotation layout',
+      'Tested against a set of your past quotes before handover',
+    ],
     faqs: [
       { q: 'We already have a CRM. Why not use that?', a: "Most small-business CRMs record a price but don't check it. Quote Margin Guard sits alongside your CRM and can pass the approved quote into it." },
       { q: 'Can we change the approval rules later?', a: "Yes. Limits, roles and risk questions are settings you can change yourself, so you can tighten or relax them as the business changes." },

@@ -219,3 +219,16 @@ Lattice was used as a reference for *how* colour is used, not which colours. The
 - Topics and colours are set in src/content.config.ts. A topic appears on /guides/ once it has a guide.
 - Written from general commercial experience. No employers, real schemes or client case studies are named.
 - The pricing guide ("How much does a custom business calculator cost?") quotes prices by hand. **Update it when prices change**, along with public/llms.txt.
+
+## Commercial growth brief, Phase 1 (16 December 2026)
+
+Decisions from the owner, taken one by one before building:
+
+- **Analytics: none for now.** Enquiries are counted by Netlify Forms and search by Search Console. Key buttons carry `data-track` attributes (`call-request`, `next-step`, `flagship-demo`, `customise`, `enquiry-submit`) so a cookieless tool can be added later without touching templates.
+- **Discovery calls: no booking tool.** Visitors choose "Request a free 20-minute call" on the enquiry form and we reply by email to agree a time. The site promises a reply within one working day; keep that promise or remove the line.
+- **Anonymity: kept.** The site says "we" and describes the experience without a name. The owner introduces himself in the email reply.
+- **Support plans:** Hosted £39 (no hours), Supported £95 (1 hour a month), Managed £195 (2 hours a month plus a quarterly 45-minute review). Unused hours do not carry over. Extra work £85 an hour in 30-minute blocks, quoted first; over 4 hours quoted separately. Minimum term 3 months, then monthly with 1 month's notice. These must be written into the service schedule before the first plan is sold.
+- **Builds include two rounds of changes** within the agreed scope (new, proposed by Claude to meet the brief's "no unlimited revisions" requirement; confirm with the owner).
+- **Sector pages: all three** (construction and engineering, facilities management, manufacturing), in Phase 2. Owner to check his employment contract's outside-interests clause.
+- **Legacy URLs:** three `/business-tools/pricing-profitability/` tool URLs redirect to their current pages. `/case-studies/` returns 410 Gone until genuine case studies exist.
+- **Calculator calls to action** come from `src/data/next-steps.ts`, one per tool, pointing at the product that continues what the visitor has just done. The build fails if a live tool has no entry.

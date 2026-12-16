@@ -32,7 +32,7 @@ const jsonLd: Record<string, unknown>[] = [
 ];
 if (d.faqs.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
-<Base title={d.title} description={d.description} breadcrumbs={[{ label: 'Guides', href: '/guides/' }, { label: d.title }]} jsonLd={jsonLd}>
+<Base title={d.seoTitle ?? d.title} description={d.description} breadcrumbs={[{ label: 'Guides', href: '/guides/' }, { label: d.title }]} jsonLd={jsonLd}>
   <header class={`g-head tone-${tone}`}>
     <div class="wrap g-head-grid">
       <div>

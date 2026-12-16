@@ -13,6 +13,8 @@ import { withBase } from '../../../lib/paths';
 import pricingModel from '../../../assets/models/pricing-model.png';
 import forecastModel from '../../../assets/models/forecast-model.png';
 import GuideArt from '../../../components/GuideArt.astro';
+import { nextSteps } from '../../../data/next-steps';
+import { formatGBP0 } from '../../../data/site';
 
 export function getStaticPaths() {
   return liveTools.map((t) => ({ params: { category: t.category, tool: t.slug }, props: { tool: t } }));
@@ -21,6 +23,9 @@ const { tool } = Astro.props as { tool: Tool };
 const content = toolContent[tool.slug];
 if (!content) throw new Error(`Missing tool content for ${tool.slug}`);
 if (!mountedTools.has(tool.slug)) throw new Error(`Live tool ${tool.slug} has no component in ToolMount.astro`);
+const next = nextSteps[tool.slug];
+if (!next) throw new Error(`Missing next step for ${tool.slug} in src/data/next-steps.ts`);
+const callHref = `/contact/?type=call&tool=${tool.slug}`;
 const cat = categoryById(tool.category);
 const related = toolsIn(tool.category).filter((t) => t.slug !== tool.slug).slice(0, 3);
 const others = related.length < 3 ? liveTools.filter((t) => t.category !== tool.category && t.featured).slice(0, 3 - related.length) : [];
@@ -74,6 +79,18 @@ const scene = scenes[tool.slug];
       <p class="th-loaded no-print">Example figures are loaded. Replace them with your own; Reset brings them back.</p>
       <ToolMount slug={tool.slug} />
       <p class="print-disclaimer">Produced with the free {tool.name} at {site.url.replace('https://', '')}. Results are estimates based on the figures entered and the stated assumptions. They are not financial, tax or legal advice. See {site.url.replace('https://', '')}/calculator-disclaimer/</p>
+      <aside class={`next no-print tone-${cat.tone}`} aria-label="Next step">
+        <div class="next-copy">
+          <p class="next-k">{next.kicker}</p>
+          <h2 class="next-h">{next.heading}</h2>
+          <p>{next.text}</p>
+        </div>
+        <div class="next-act">
+          <a class="btn btn--primary" href={next.href} data-track="next-step" data-tool={tool.slug}>{next.label}</a>
+          <a class="btn btn--ghost" href={callHref} data-track="call-request" data-tool={tool.slug}>Book a free 20-minute call</a>
+          <p class="next-from">Built around your business from {formatGBP0(next.from)} plus VAT. The free tool stays free.</p>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -96,7 +113,7 @@ const scene = scenes[tool.slug];
             <h2 class="built-h">Need it built around your business?</h2>
             <p>{content.customise}</p>
             <div class="btn-row">
-              <a class="btn btn--primary" href={`/contact/?tool=${tool.slug}`}>Customise this tool</a>
+              <a class="btn btn--primary" href={`/contact/?type=quote&tool=${tool.slug}`} data-track="customise" data-tool={tool.slug}>Ask about a custom version</a>
               <a class="btn btn--ghost" href="/bespoke-solutions/">How bespoke works</a>
             </div>
           </div>
@@ -163,6 +180,14 @@ const scene = scenes[tool.slug];
   .th-jump a:hover { border-color: var(--tone-600); color: var(--tone-600); }
   .th-loaded { font-size: 0.85rem; color: var(--ink-3); margin-bottom: var(--s3); }
   .tool-section { padding-bottom: var(--s7); scroll-margin-top: 5rem; }
+  .next { display: grid; gap: var(--s5); margin-top: var(--s6); padding: var(--s5) var(--s6); background: var(--tone-50); border: 1px solid var(--tone-100); border-left: 4px solid var(--tone-600); border-radius: 0 10px 10px 0; align-items: center; }
+  @media (min-width: 62rem) { .next { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s7); } }
+  .next-k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone-600); margin: 0 0 var(--s2); }
+  .next-h { font-size: var(--step-2); margin: 0 0 var(--s2); }
+  .next-copy p:last-child { color: var(--ink-2); margin: 0; }
+  .next-act { display: grid; gap: var(--s3); }
+  .next-act .btn { justify-content: center; text-align: center; }
+  .next-from { font-size: 0.82rem; color: var(--ink-3); margin: 0; }
 
   .about-grid { display: grid; gap: var(--s7); align-items: start; }
   @media (min-width: 62rem) { .about-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
