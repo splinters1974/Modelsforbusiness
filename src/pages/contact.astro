@@ -1,35 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../data/site';
+import { site, developmentPrices, formatGBP0 } from '../data/site';
+import { solutions } from '../data/solutions';
+import { liveTools } from '../data/catalogue';
 
-const sectors = ['Construction', 'Engineering', 'Energy', 'Professional services', 'Recruitment', 'Manufacturing', 'Retail', 'Property', 'Facilities management', 'Hospitality', 'Technology', 'Business consultancy', 'Public sector', 'Other'];
-const toolTypes = [
-  ['review', 'A Commercial Model Review'],
-  ['commission-incentive-designer', 'Commission and Incentive Designer'],
-  ['quote-margin-guard', 'Quote Margin Guard'],
-  ['commercial-performance-hub', 'Commercial Performance Hub'],
-  ['investment-case-builder', 'Investment Case Builder'],
-  ['bespoke', 'A custom calculator or tool'],
-  ['spreadsheet', 'Rebuild an existing spreadsheet'],
-  ['dashboard', 'A management dashboard'],
-  ['model', 'A financial or commercial model'],
-  ['customer', 'A customer-facing calculator for our website'],
-  ['whitelabel', 'White-label tools for my clients'],
-  ['customise', 'Customise one of your free tools'],
-  ['estimate', 'Following up on my cost estimate'],
-  ['other', 'Not sure yet'],
+const reviewFrom = formatGBP0(developmentPrices.find((p) => p.service === 'Commercial Model Review')!.from as number);
+const intents = [
+  ['call', 'Request a free 20-minute call', 'We email you to agree a time.'],
+  ['quote', 'Ask about a tool for my business', 'Tell us roughly what you need and we reply with questions and a rough price.'],
+  ['review', `Book a Commercial Model Review (${reviewFrom})`, 'A written review of the spreadsheet or process you use today.'],
+  ['question', 'Ask a question', 'Anything else, by email.'],
 ];
-const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '£7,500 to £15,000', 'Over £15,000', 'Not sure yet'];
+// Names shown back to the visitor when they arrive from a product, service or calculator page.
+const interestNames: Record<string, string> = {
+  ...Object.fromEntries(solutions.map((x) => [x.slug, x.name])),
+  ...Object.fromEntries(liveTools.map((t) => [t.slug, `a custom version of the ${t.name}`])),
+  bespoke: 'a bespoke tool',
+  spreadsheet: 'rebuilding a spreadsheet',
+  whitelabel: 'white-label tools for your clients',
+  premium: 'a premium tool',
+  estimate: 'your cost estimate',
+};
 ---
 <Base
-  title="Contact Us: Talk to Us About a Custom Business Tool"
-  description="Tell us what you're trying to work out. We'll reply with questions, a rough price and, if it makes sense, a fixed-price proposal. No obligation."
+  title="Contact Us: Book a Free 20-Minute Call"
+  description="Request a free, no-obligation 20-minute call or ask about a tool for your business. Five quick fields, and we reply within one working day."
   breadcrumbs={[{ label: 'Contact' }]}
 >
-  <PageHero tone="mint" eyebrow="Contact" title="Tell us what you're working on" lede="What are you trying to calculate, track or improve? A few sentences is plenty to get started. We'll reply with questions and an honest view on whether a tool is the right answer." >
+  <PageHero tone="mint" eyebrow="Contact" title="Tell us what you're working on" lede="Request a free 20-minute call, or just tell us what you're trying to fix. A sentence or two is plenty. We'll ask the rest when we speak." >
     <Fragment slot="aside">
-      <p class="ph-k">Prefer email?</p>
+      <p class="ph-k">We reply within one working day</p>
       <p class="ph-sub"><a href={`mailto:${site.email}`}><strong>{site.email}</strong></a></p>
       <ul class="ph-ticks">
         <li>No obligation, and no sales pitch</li>
@@ -43,106 +44,88 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
     <div class="wrap contact-grid">
       <form name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" class="enq" id="enquiry-form">
         <input type="hidden" name="form-name" value="enquiry" />
-        <input type="hidden" name="tool" id="f-tool" />
+        <input type="hidden" name="interest" id="f-interest" />
+        <input type="hidden" name="from_page" id="f-from" />
         <p class="hp" aria-hidden="true"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label></p>
 
         <fieldset class="enq-set">
-          <legend>About you</legend>
+          <legend>How can we help?</legend>
+          <div class="intents">
+            {intents.map(([v, l, d], i) => (
+              <label class="intent">
+                <input type="radio" name="request" value={v} checked={i === 0} required />
+                <span><strong>{l}</strong><small>{d}</small></span>
+              </label>
+            ))}
+          </div>
+          <p class="interest-note" id="interest-note" hidden></p>
+        </fieldset>
+
+        <fieldset class="enq-set">
+          <legend>Your details</legend>
           <div class="grid grid--2">
             <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" name="name" required autocomplete="name" /></div>
-            <div class="field"><label for="f-company">Company name</label><input class="input" id="f-company" name="company" required autocomplete="organization" /></div>
-            <div class="field"><label for="f-email">Email address</label><input class="input" id="f-email" type="email" name="email" required autocomplete="email" /></div>
-            <div class="field"><label for="f-phone">Telephone <span class="opt">(optional)</span></label><input class="input" id="f-phone" type="tel" name="phone" autocomplete="tel" /></div>
+            <div class="field"><label for="f-email">Work email</label><input class="input" id="f-email" type="email" name="email" required autocomplete="email" /></div>
+            <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input class="input" id="f-company" name="company" autocomplete="organization" /></div>
+            <div class="field"><label for="f-phone">Phone <span class="opt">(optional, if you'd rather we rang)</span></label><input class="input" id="f-phone" type="tel" name="phone" autocomplete="tel" /></div>
           </div>
           <div class="field">
-            <label for="f-sector">Business sector</label>
-            <select class="select" id="f-sector" name="sector" required>
-              <option value="">Choose a sector</option>
-              {sectors.map((s) => <option>{s}</option>)}
-            </select>
+            <label for="f-message">What are you trying to fix?</label>
+            <span class="hint" id="h-message">A sentence or two is fine. For example: "Our quotes go out with different margins depending on who prices them."</span>
+            <textarea class="textarea textarea--sm" id="f-message" name="message" required aria-describedby="h-message"></textarea>
           </div>
         </fieldset>
 
-        <fieldset class="enq-set">
-          <legend>What you need</legend>
-          <div class="field">
-            <label for="f-type">What kind of tool do you need?</label>
-            <select class="select" id="f-type" name="tool_type" required>
-              <option value="">Choose one</option>
-              {toolTypes.map(([v, l]) => <option value={v}>{l}</option>)}
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-challenge">What's the problem you want to solve?</label>
-            <span class="hint" id="h-challenge">What are you trying to work out, track or decide, and who will use the tool?</span>
-            <textarea class="textarea" id="f-challenge" name="challenge" required aria-describedby="h-challenge"></textarea>
-          </div>
-          <div class="field">
-            <label for="f-current">Existing spreadsheet or process <span class="opt">(optional)</span></label>
-            <span class="hint" id="h-current">A quick description is fine: what it does, roughly how many tabs, who looks after it. Please don't paste confidential figures. If we need the file, we'll set up a secure way to share it.</span>
-            <textarea class="textarea textarea--sm" id="f-current" name="current_process" aria-describedby="h-current"></textarea>
-          </div>
-          <div class="grid grid--2">
-            <div class="field">
-              <label for="f-budget">Rough budget</label>
-              <select class="select" id="f-budget" name="budget"><option value="">Choose a range</option>{budgets.map((b) => <option>{b}</option>)}</select>
-            </div>
-            <div class="field">
-              <label for="f-date">When would you like it by? <span class="opt">(optional)</span></label>
-              <input class="input" id="f-date" type="month" name="completion" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-extra">Anything else we should know? <span class="opt">(optional)</span></label>
-            <textarea class="textarea textarea--sm" id="f-extra" name="additional"></textarea>
-          </div>
-        </fieldset>
-
-        <fieldset class="enq-set">
-          <legend>Consent</legend>
-          <p class="hint">We'll use your details to respond to this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
-          <label class="check"><input type="checkbox" name="marketing_consent" value="yes" /> <span>I'd also like occasional emails about new tools and articles. You can unsubscribe at any time. (Optional)</span></label>
-        </fieldset>
-
-        <button class="btn btn--primary" type="submit">Send enquiry</button>
+        <p class="hint">We'll use your details only to reply to you. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+        <label class="check"><input type="checkbox" name="marketing_consent" value="yes" /> <span>Send me occasional emails about new tools and guides. (Optional, unsubscribe any time.)</span></label>
+        <div class="btn-row mt-5">
+          <button class="btn btn--primary" type="submit" data-track="enquiry-submit">Send</button>
+          <span class="reply-note">We reply within one working day.</span>
+        </div>
       </form>
 
       <aside class="contact-aside">
         <h2>What happens next</h2>
         <ol>
-          <li>We read what you've sent and reply by email, usually with a few questions.</li>
-          <li>If it would help, we'll set up a short call to talk it through.</li>
-          <li>You get a rough price, or a written proposal with a fixed price.</li>
+          <li>We reply by email within one working day. If you asked for a call, we suggest a couple of times.</li>
+          <li>On the call we ask about the decision, how you handle it today and what it costs when it goes wrong. Twenty minutes, no slides.</li>
+          <li>If a tool would help, you get a rough price. If it needs a closer look, we suggest a <a href="/commercial-model-review/">Commercial Model Review</a> first.</li>
         </ol>
         <p>There's no obligation. And if a spreadsheet or an off-the-shelf product would suit you better, we'll tell you.</p>
         <hr />
-        <p>Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p class="hint">Not sure what you need? <a href="/business-tools/#finder">Find the right tool</a> or <a href="/pricing/#estimator">estimate the cost</a>.</p>
       </aside>
     </div>
   </section>
 </Base>
 
+<div id="interest-names" data-names={JSON.stringify(interestNames)} hidden></div>
+
 <script>
-  // Prefill from links such as /contact/?type=spreadsheet or ?tool=slug or the cost estimator.
-  // Values only populate visible fields the user can review before sending.
+  // Prefill from links such as /contact/?type=call&tool=slug or /contact/?type=quote-margin-guard.
+  // Values only set the visible choice and a hidden note the visitor can see before sending.
   const q = new URLSearchParams(location.search);
-  const typeSel = document.getElementById('f-type') as HTMLSelectElement | null;
-  const extra = document.getElementById('f-extra') as HTMLTextAreaElement | null;
-  const toolField = document.getElementById('f-tool') as HTMLInputElement | null;
-  const type = q.get('type');
-  const tool = q.get('tool');
-  if (typeSel && type && [...typeSel.options].some((o) => o.value === type)) typeSel.value = type;
-  if (tool && /^[a-z0-9-]{3,60}$/.test(tool)) {
-    if (typeSel) typeSel.value = 'customise';
-    if (toolField) toolField.value = tool;
-    if (extra) extra.value = `I'd like to discuss customising the ${tool.replace(/-/g, ' ')}.`;
+  const names = JSON.parse(document.getElementById('interest-names')?.dataset.names ?? '{}') as Record<string, string>;
+  const type = (q.get('type') ?? '').slice(0, 60);
+  const tool = (q.get('tool') ?? '').slice(0, 60);
+  const intentFor: Record<string, string> = { call: 'call', quote: 'quote', review: 'review', question: 'question' };
+  const intent = intentFor[type] ?? (type ? 'quote' : 'call');
+  const radio = document.querySelector<HTMLInputElement>(`input[name="request"][value="${intent}"]`);
+  if (radio) radio.checked = true;
+  const key = [tool, type].find((k) => k && /^[a-z0-9-]{3,60}$/.test(k) && names[k]);
+  const interestField = document.getElementById('f-interest') as HTMLInputElement | null;
+  const note = document.getElementById('interest-note');
+  if (key && interestField && note) {
+    interestField.value = names[key];
+    note.textContent = `You're asking about ${names[key]}.`;
+    note.hidden = false;
   }
+  const from = document.getElementById('f-from') as HTMLInputElement | null;
+  if (from && document.referrer.startsWith(location.origin)) from.value = new URL(document.referrer).pathname.slice(0, 120);
+  const msg = document.getElementById('f-message') as HTMLTextAreaElement | null;
   const est = q.get('estimate');
   const spec = q.get('spec');
-  if (extra && est && spec) {
-    extra.value = `Cost estimator: ${est.slice(0, 120)}\nRequirements: ${spec.slice(0, 600)}`;
-  }
+  if (msg && est && spec) msg.value = `Cost estimator: ${est.slice(0, 120)}\nRequirements: ${spec.slice(0, 600)}`;
 </script>
 
 <style>
@@ -156,4 +139,14 @@ const budgets = ['Under £1,500', '£1,500 to £3,500', '£3,500 to £7,500', '�
   .contact-aside { background: var(--paper); padding: var(--s6); border-top: 3px solid var(--teal); align-self: start; }
   .contact-aside h2 { font-size: var(--step-2); }
   .contact-aside ol { padding-left: 1.2em; color: var(--ink-2); }
+  .intents { display: grid; gap: var(--s3); }
+  @media (min-width: 40rem) { .intents { grid-template-columns: 1fr 1fr; } }
+  .intent { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4); border: 1px solid var(--rule-strong); border-radius: 8px; cursor: pointer; background: var(--white); }
+  .intent:has(input:checked) { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); background: var(--mint-50); }
+  .intent input { margin-top: 0.2rem; accent-color: var(--teal); }
+  .intent span { display: grid; gap: 0.2rem; }
+  .intent strong { font-family: var(--font-display); color: var(--navy); font-size: 0.98rem; }
+  .intent small { color: var(--ink-3); font-size: 0.85rem; }
+  .interest-note { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); background: var(--paper); border-left: 3px solid var(--teal); font-size: 0.92rem; }
+  .reply-note { font-size: 0.88rem; color: var(--ink-3); align-self: center; }
 </style>

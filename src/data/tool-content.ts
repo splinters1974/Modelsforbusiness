@@ -38,7 +38,7 @@ export const toolContent: Record<string, ToolContent> = {
     related: 'margin-vs-mark-up',
   },
   'break-even-calculator': {
-    title: 'Break-Even Calculator for UK Businesses',
+    title: 'Break-Even Calculator UK: Units, Revenue and Margin of Safety',
     description: 'Find your break-even point in units and revenue, the sales needed for a profit target, and your margin of safety. Free online calculator with chart.',
     intro: 'Break-even tells you the volume of sales at which revenue exactly covers costs. Below it you lose money; above it every sale adds profit. It is the quickest test of whether a product, service or new venture can work.',
     whoFor: 'Business owners, finance managers and anyone building a business case for a new product or service.',
@@ -76,7 +76,7 @@ export const toolContent: Record<string, ToolContent> = {
     related: 'margin-vs-mark-up',
   },
   'sales-commission-calculator': {
-    title: 'Sales Commission Calculator with Accelerators',
+    title: 'Sales Commission Calculator UK: Tiered, with Accelerators',
     description: 'Model tiered sales commission with revenue and gross profit weightings, thresholds, accelerators, caps and staged payments. Free, fully editable.',
     intro: 'A good commission plan is simple enough for a salesperson to work out in their head, and sturdy enough that it never pays for the wrong behaviour. This calculator lets you build and test a plan: thresholds, accelerators above target, caps and a split between revenue, gross profit and team performance.',
     whoFor: 'Sales directors, finance directors and HR teams designing or checking a commission scheme.',
@@ -134,7 +134,7 @@ export const toolContent: Record<string, ToolContent> = {
     customise: 'A custom version, built around your business, could cover multiple teams, regions or products, monthly reporting, gross profit alongside revenue, and a board-ready PDF.',
   },
   'business-investment-calculator': {
-    title: 'Business Investment Calculator: NPV, IRR and Payback',
+    title: 'Business Investment Calculator UK: NPV, IRR and Payback',
     description: 'Appraise a capital investment with payback, ROI, net present value and IRR, including inflation and sensitivity analysis. Free online tool.',
     intro: 'New equipment, software or an energy project should be judged on the value it creates over its life, as well as how quickly it pays back. This calculator gives you payback, return on investment, net present value and internal rate of return, with a sensitivity chart showing which assumptions matter most.',
     whoFor: 'Finance directors, business owners and managers preparing an investment case.',

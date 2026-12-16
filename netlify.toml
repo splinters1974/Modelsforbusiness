@@ -28,3 +28,32 @@
   to = "/guides/:splat"
   status = 301
   force = true
+
+# Legacy URLs from the previous version of the site, found returning 404 in
+# Google Search Console (December 2026). Each goes to its genuine replacement.
+[[redirects]]
+  from = "/business-tools/pricing-profitability/break-even-calculator/"
+  to = "/business-tools/finance-investment/break-even-calculator/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/business-tools/pricing-profitability/gross-profit-margin-calculator/"
+  to = "/business-tools/sales-commercial/gross-profit-margin-calculator/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/business-tools/pricing-profitability/project-pricing-calculator/"
+  to = "/business-tools/sales-commercial/project-pricing-calculator/"
+  status = 301
+  force = true
+
+# Case studies were removed because there were no real customer projects to
+# show. Tell search engines the page has gone rather than pointing it at
+# something unrelated. Remove this rule when genuine case studies are published.
+[[redirects]]
+  from = "/case-studies/*"
+  to = "/404.html"
+  status = 410
+  force = true

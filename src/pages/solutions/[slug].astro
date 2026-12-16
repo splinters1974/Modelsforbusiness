@@ -37,8 +37,8 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
           <h1>{s.name}</h1>
           <p class="lede">{s.short}</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href={`/contact/?type=${s.slug}`}>Talk to us about this</a>
-            <a class="btn btn--secondary" href="/commercial-model-review/">Start with a review</a>
+            <a class="btn btn--primary" href={`/contact/?type=call&tool=${s.slug}`} data-track="call-request" data-tool={s.slug}>Book a free 20-minute call</a>
+            <a class="btn btn--secondary" href={s.demo ? '#demo' : '#core'}>{s.demo ? 'Try the working demo' : 'Try the core models'}</a>
           </div>
         </div>
         <aside class="sol-aside">
@@ -56,8 +56,26 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
     </div>
   </section>
 
+  {s.example && (
+    <section class="section section--tight no-print">
+      <div class="wrap ex-grid">
+        <div>
+          <p class="eyebrow"><span>Worked example</span></p>
+          <h2>{s.example.heading}</h2>
+          <p class="ex-note">Fictional figures, to show the effect. Not a customer result.</p>
+        </div>
+        <div>
+          <table class="data-table ex-tbl">
+            <tbody>{s.example.rows.map(([k, v]) => <tr><th scope="row">{k}</th><td class="num">{v}</td></tr>)}</tbody>
+          </table>
+          <p class="ex-result">{s.example.result}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
   {s.demo ? (
-    <section class="section section--tight">
+    <section class="section section--tight" id="demo">
       <div class="wrap">
         <div class="demo-head no-print">
           <h2>Try the working demo</h2>
@@ -68,7 +86,7 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
       </div>
     </section>
   ) : (
-    <section class="section section--tight no-print">
+    <section class="section section--tight no-print" id="core">
       <div class="wrap">
         <h2>Try the core models</h2>
         <p class="lede">We build each hub from these working models. You can try them free right now.</p>
@@ -91,6 +109,16 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
     </div>
   </section>
 
+  {s.configure && (
+    <section class="section section--tight no-print">
+      <div class="wrap">
+        <h2 class="h-sm">How we configure it for you</h2>
+        <ol class="cfg">{s.configure.map((c) => <li>{c}</li>)}</ol>
+        <p class="nf-hint">It starts with a free 20-minute call. If your rules need a closer look first, a <a href="/commercial-model-review/">Commercial Model Review</a> sets them out in writing, and its fee is credited against the build.</p>
+      </div>
+    </section>
+  )}
+
   <section class="section section--tight no-print">
     <div class="wrap--narrow faq">
       <h2 class="h-sm">Common questions</h2>
@@ -107,7 +135,7 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
     </div>
   </section>
 
-  <CtaBand heading="Not sure where to start?" text="Send us the spreadsheet or process you use today. A Commercial Model Review tells you what's wrong with it and what a better tool would look like." primary={{ label: 'Book a Commercial Model Review', href: '/commercial-model-review/' }} secondary={{ label: 'Discuss your project', href: '/contact/' }} />
+  <CtaBand heading={`Would ${s.name} work for you?`} text="Book a free 20-minute call. We'll ask how you handle it today and tell you honestly whether it's worth building." primary={{ label: 'Book a free 20-minute call', href: `/contact/?type=call&tool=${s.slug}` }} secondary={{ label: 'Start with a Commercial Model Review', href: '/commercial-model-review/' }} />
 </Base>
 <style>
   .sol-hero { padding: 0 0 var(--s6); }
@@ -122,6 +150,17 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
   .sol-problem .lede { max-width: 50rem; margin: 0; }
   .demo-head { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); }
   .demo-head h2 { margin: 0; font-size: var(--step-3); }
+  .ex-grid { display: grid; gap: var(--s6); align-items: start; }
+  @media (min-width: 62rem) { .ex-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s7); } }
+  .ex-grid h2 { font-size: var(--step-3); }
+  .ex-note { font-size: 0.85rem; color: var(--ink-3); }
+  .ex-tbl th[scope='row'] { background: none; font-weight: 600; color: var(--ink-2); }
+  .ex-tbl td { text-align: right; font-weight: 700; color: var(--navy); }
+  .ex-result { margin-top: var(--s4); padding: var(--s4) var(--s5); background: var(--sand-50); border-left: 3px solid var(--sand-600); }
+  .cfg { counter-reset: c; list-style: none; padding: 0; display: grid; gap: var(--s3); }
+  @media (min-width: 56rem) { .cfg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cfg li { counter-increment: c; margin: 0; padding: var(--s4); border-top: 3px solid var(--teal); background: var(--paper); font-size: 0.94rem; }
+  .cfg li::before { content: counter(c, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 800; color: var(--teal-dark); margin-bottom: var(--s2); }
   .core-list { list-style: none; padding: 0; display: grid; gap: var(--s3); }
   .ticks { list-style: none; padding: 0; }
   .ticks li { padding-left: 1.5rem; position: relative; }

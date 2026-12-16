@@ -5,13 +5,16 @@ import Eyebrow from '../components/Eyebrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CostEstimator from '../components/CostEstimator';
 import '../styles/tools.css';
-import { developmentPrices, formatGBP0, supportPlans, site } from '../data/site';
+import { developmentPrices, discoveryCall, formatGBP0, supportPlans, supportTerms, site } from '../data/site';
 
 const from = (svc: string) => formatGBP0(developmentPrices.find((p) => p.service === svc)!.from as number);
 const faqs: [string, string][] = [
   ['How much does a custom business calculator cost?', `A focused calculator or decision tool built around your own rules starts from ${from('Focused decision tool')}. Rebuilding an existing spreadsheet as a web app starts from ${from('Spreadsheet transformation')}. All prices exclude VAT, and you get a fixed price in writing before any work starts.`],
   ['Why don\'t you publish fixed prices?', 'Because the work depends on your rules and how many there are. A simple quote calculator and a multi-plan commission tool are very different jobs. The starting prices tell you the floor; the proposal tells you the exact figure.'],
   ['Are there any ongoing costs?', `Only if you want us to host and look after the tool. Plans start from ${formatGBP0(supportPlans[0].from)} a month. Otherwise we hand it over and there's nothing more to pay.`],
+  ['What is the difference between a calculator, a configured application and multi-user software?', 'A browser-based calculator does one job for one person at a time, and nothing is saved. A configured application is one of our tested applications set up with your rules, branding and reports, and it reads data from files you import. Multi-user software adds named users, sign-in, stored records and connections to your other systems, which is why it is quoted after a review.'],
+  ['How many changes are included?', 'Every build includes two rounds of changes within the scope we agree in writing. New features or changes of direction after that are quoted separately, so you always know the cost before we do the work.'],
+  ['What do the support hours cover?', `Small changes such as updating rates, adding a product line, changing an approval limit or adjusting a report. Unused hours do not carry over. Extra work is charged at £${supportTerms.hourlyRate} an hour in ${supportTerms.billingBlock}, quoted before we start, and anything over ${supportTerms.quoteSeparatelyOverHours} hours is quoted as a separate piece of work.`],
 ];
 ---
 <Base
@@ -21,10 +24,11 @@ const faqs: [string, string][] = [
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}
 >
   <PageHero tone="sand" eyebrow="Pricing" title="What it costs, in plain numbers" lede={`Custom tools start from ${from('Focused decision tool')} and spreadsheet rebuilds from ${from('Spreadsheet transformation')}, plus VAT. Every project is different, so treat these as starting points. Before any build begins you'll have a written scope and a fixed price. If you're not sure where to start, a ${from('Commercial Model Review')} review is the lowest-cost way in.`}>
-    <div class="btn-row"><a class="btn btn--primary" href="/commercial-model-review/">Book a Commercial Model Review</a><a class="btn btn--secondary" href="#estimator">Estimate your project</a></div>
+    <div class="btn-row"><a class="btn btn--primary" href="/contact/?type=call" data-track="call-request">Book a free 20-minute call</a><a class="btn btn--secondary" href="#estimator">Estimate your project</a></div>
     <Fragment slot="aside">
       <p class="ph-k">Starting prices, ex VAT</p>
       <ul class="ph-rows">
+        <li><a href="/contact/?type=call"><span>Discovery call, 20 minutes</span></a><b>Free</b></li>
         <li><a href="/commercial-model-review/"><span>Commercial Model Review</span></a><b>{from('Commercial Model Review')}</b></li>
         <li><span>Focused decision tool</span><b>from {from('Focused decision tool')}</b></li>
         <li><a href="/spreadsheet-transformation/"><span>Spreadsheet rebuilt as a web app</span></a><b>from {from('Spreadsheet transformation')}</b></li>
@@ -39,16 +43,30 @@ const faqs: [string, string][] = [
     <div class="wrap">
       <Eyebrow idx="01" label="Development" />
       <h2>Building your tool</h2>
-      <table class="data-table price-tbl mt-5">
-        <thead><tr><th scope="col">Service</th><th scope="col">What it typically includes</th><th scope="col" class="r">Starting price</th></tr></thead>
-        <tbody>
-          {developmentPrices.map((p) => <tr><th scope="row">{p.service}</th><td>{p.detail}</td><td class="r num"><strong>{p.from === null ? 'Quoted' : p.service === 'Commercial Model Review' ? formatGBP0(p.from) : `from ${formatGBP0(p.from)}`}</strong></td></tr>)}
-        </tbody>
-      </table>
+      <p class="lede">Every price below is a starting point for a defined piece of work, not open-ended development. The main difference is how much the tool has to do: a calculator one person uses in the browser, a configured application with your rules and reports, or multi-user software with sign-in and stored data.</p>
+      <div class="pp-list mt-5">
+        <article class="pp pp--free">
+          <div class="pp-head"><p class="pp-kind">Start here</p><h3>{discoveryCall.service}</h3><p class="pp-price">Free</p></div>
+          <p class="pp-detail">{discoveryCall.detail}</p>
+          <p class="pp-limits"><a href="/contact/?type=call" data-track="call-request">Request a call</a></p>
+        </article>
+        {developmentPrices.map((p) => (
+          <article class="pp">
+            <div class="pp-head">
+              <p class="pp-kind">{p.kind}</p>
+              <h3>{p.href ? <a href={p.href}>{p.service}</a> : p.service}</h3>
+              <p class="pp-price">{p.from === null ? 'Quoted' : p.service === 'Commercial Model Review' ? formatGBP0(p.from) : <><small>from</small> {formatGBP0(p.from)}</>}</p>
+            </div>
+            <ul class="pp-inc">{p.includes.map((i) => <li>{i}</li>)}</ul>
+            <p class="pp-limits"><strong>Limits:</strong> {p.limits}</p>
+          </article>
+        ))}
+      </div>
       <ul class="small-print">
         <li>All prices exclude VAT.</li>
         <li>The Commercial Model Review fee is credited in full against a build that starts within 60 days.</li>
         <li>Tools that need data storage, connections to other systems, user sign-in or advanced security are quoted separately after a review.</li>
+        <li>Every build includes two rounds of changes within the agreed scope. Further changes are quoted before we do them.</li>
         <li>We agree the timescale in each proposal rather than promising a standard turnaround.</li>
       </ul>
     </div>
@@ -81,7 +99,12 @@ const faqs: [string, string][] = [
           </div>
         ))}
       </div>
-      <p class="note mt-5"><strong>What these plans don't include:</strong> unlimited development, unlimited support or guaranteed response times. Exact inclusions, response targets and notice periods are set out in your agreement. Prices exclude VAT.</p>
+      <ul class="small-print mt-5">
+        <li>Unused hours do not carry over to the next month.</li>
+        <li>Work beyond the allowance is £{supportTerms.hourlyRate} an hour, charged in {supportTerms.billingBlock} and quoted before we start. Anything over {supportTerms.quoteSeparatelyOverHours} hours, such as a new feature, is quoted as a separate piece of work.</li>
+        <li>Minimum term {supportTerms.minimumMonths} months, then rolling monthly with {supportTerms.noticeMonths} month's notice.</li>
+        <li>No plan includes unlimited development or unlimited support. Prices exclude VAT.</li>
+      </ul>
     </div>
   </section>
 
@@ -102,9 +125,24 @@ const faqs: [string, string][] = [
     </div>
   </section>
 
-  <CtaBand heading="Want an exact price?" text="Tell us what you need. We'll come back with a few questions and, where it makes sense, a written proposal with a fixed price." primary={{ label: 'Ask for a quote', href: '/contact/' }} secondary={{ label: 'How it works', href: '/how-it-works/' }} />
+  <CtaBand heading="Want an exact price?" text="Start with a free 20-minute call. We'll ask a few questions and, where it makes sense, follow up with a written proposal and a fixed price." primary={{ label: 'Book a free 20-minute call', href: '/contact/?type=call' }} secondary={{ label: 'How it works', href: '/how-it-works/' }} />
 </Base>
 <style>
+  .pp-list { display: grid; gap: var(--s4); }
+  @media (min-width: 48rem) { .pp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 72rem) { .pp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pp { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--navy); border-radius: 0 0 8px 8px; }
+  .pp--free { border-top-color: var(--teal); background: var(--mint-50); }
+  .pp-head { display: grid; gap: 0.2rem; }
+  .pp-kind { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); margin: 0; }
+  .pp h3 { font-size: 1.15rem; margin: 0; }
+  .pp h3 a { color: var(--navy); text-decoration: none; }
+  .pp h3 a:hover { color: var(--teal-dark); }
+  .pp-price { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--navy); margin: 0; }
+  .pp-price small { font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+  .pp-detail { color: var(--ink-2); font-size: 0.94rem; margin: 0; }
+  .pp-inc { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; color: var(--ink-2); flex: 1; }
+  .pp-limits { margin: 0; font-size: 0.85rem; color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: var(--s3); }
   .price-tbl th[scope='row'] { font-family: var(--font-display); color: var(--navy); background: none; white-space: nowrap; }
   .price-tbl td, .price-tbl th { padding: var(--s4) var(--s3); font-size: 0.95rem; }
   .price-tbl strong { font-family: var(--font-display); color: var(--navy); font-size: 1.1rem; white-space: nowrap; }

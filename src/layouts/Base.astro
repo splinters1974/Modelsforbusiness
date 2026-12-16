@@ -82,7 +82,7 @@ const ld = [orgLd, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
             {primaryNav.map((n) => (
               <li><a href={n.href} aria-current={path.startsWith(withBase(n.href)) ? 'page' : undefined}>{n.label}</a></li>
             ))}
-            <li class="nav-cta"><a class="btn btn--primary btn--small" href="/contact/?type=bespoke">Discuss a bespoke tool</a></li>
+            <li class="nav-cta"><a class="btn btn--primary btn--small" href="/contact/?type=call" data-track="call-request">Book a free call</a></li>
           </ul>
         </nav>
       </div>

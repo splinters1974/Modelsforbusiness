@@ -20,8 +20,11 @@
 - [Custom business tools](https://modelsforbusiness.co.uk/bespoke-solutions/): calculators, dashboards and models built around your rules, from £1,250
 - [Spreadsheet transformation](https://modelsforbusiness.co.uk/spreadsheet-transformation/): Excel spreadsheets rebuilt as protected web apps, from £1,950
 - [Commercial Model Review](https://modelsforbusiness.co.uk/commercial-model-review/): written review of a pricing, commission or forecast spreadsheet, £495
-- [Solutions](https://modelsforbusiness.co.uk/solutions/): Commission and Incentive Designer, Quote Margin Guard, Commercial Performance Hub, Investment Case Builder
-- [Pricing](https://modelsforbusiness.co.uk/pricing/)
+- [Quote Margin Guard](https://modelsforbusiness.co.uk/solutions/quote-margin-guard/): quote approval and margin control for project businesses, configured from £3,500
+- [Commission and Incentive Designer](https://modelsforbusiness.co.uk/solutions/commission-incentive-designer/): design, compare and cost commission plans before launch, configured from £3,500
+- [Commercial Performance Hub](https://modelsforbusiness.co.uk/solutions/commercial-performance-hub/): targets, pipeline and forecast dashboard, from £4,500
+- [Investment Case Builder](https://modelsforbusiness.co.uk/solutions/investment-case-builder/): consistent investment cases for boards and lenders, configured from £3,500
+- [Pricing](https://modelsforbusiness.co.uk/pricing/): free 20-minute discovery call; hosting from £39 a month, support with 1 or 2 hours of changes a month from £95 and £195
 
 ## Guides
 
@@ -37,4 +40,4 @@
 
 ## Contact
 
-- [Contact form](https://modelsforbusiness.co.uk/contact/) or enquiries@modelsforbusiness.co.uk
+- [Request a free 20-minute call](https://modelsforbusiness.co.uk/contact/?type=call) or email enquiries@modelsforbusiness.co.uk. Replies within one working day.

@@ -15,6 +15,8 @@ const guides = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
+    /** Optional page title for search results, when it should differ from the on-page headline. */
+    seoTitle: z.string().optional(),
     description: z.string(),
     /** One or two sentences that answer the question in the title. Shown first and used by answer engines. */
     answer: z.string(),
