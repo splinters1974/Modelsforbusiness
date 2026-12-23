@@ -46,6 +46,7 @@ export default function GrossMargin() {
 
   return (
     <ToolLayout
+      valid={!(r.discounted.grossProfit <= 0 && z(s.discount) > 0)}
       toolbar={<Toolbar onReset={reset} report={report} filename="gross-profit-margin" />}
       inputs={
         <>

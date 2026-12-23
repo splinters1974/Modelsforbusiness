@@ -3,7 +3,7 @@ import { budgetCalc, PROFILES, type BudgetLine, type Profile } from '../../lib/c
 import { gbp, MONTHS } from '../../lib/format';
 import { FieldGroup, NumberField, SelectField, Segmented } from '../ui/fields';
 import { BarChart, SERIES } from '../ui/charts';
-import { Explain, PrintSummary, Stat, StatRow, ToolLayout, Toolbar, downloadCsv, type ReportRow } from '../ui/shell';
+import { Explain, PrintSummary, Stat, StatRow, ToolLayout, Toolbar, downloadCsv, trackTool, type ReportRow } from '../ui/shell';
 import { uid, useToolState, z } from '../ui/hooks';
 
 type Line = Omit<BudgetLine, 'annual'> & { annual: number | null };
@@ -51,7 +51,7 @@ export default function Budget() {
   return (
     <div class="tool--wide">
       <ToolLayout
-        toolbar={<Toolbar onReset={reset} report={report} filename="budget-summary" extra={<button type="button" class="btn btn--ghost btn--small" onClick={exportPhasing}>Export phasing</button>} />}
+        toolbar={<Toolbar onReset={reset} report={report} filename="budget-summary" extra={<button type="button" class="btn btn--ghost btn--small" onClick={(e) => { exportPhasing(); trackTool(e.currentTarget as Element, 'report_export', { report_type: 'csv' }); }}>Export phasing</button>} />}
         inputs={
           <>
             <div class="grid grid--3">

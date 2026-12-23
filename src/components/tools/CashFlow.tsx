@@ -53,6 +53,7 @@ export default function CashFlow() {
 
   return (
     <ToolLayout
+      valid={!(r.monthsBelowZero > 0)}
       toolbar={<Toolbar onReset={reset} report={report} filename="cash-flow-forecast" />}
       inputs={
         <>

@@ -37,6 +37,7 @@ export default function BreakEven() {
 
   return (
     <ToolLayout
+      valid={r.valid}
       toolbar={<Toolbar onReset={reset} report={report} filename="break-even" />}
       inputs={
         <>

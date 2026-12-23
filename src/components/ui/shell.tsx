@@ -1,4 +1,6 @@
 /** @jsxImportSource preact */
+import { useEffect, useRef } from 'preact/hooks';
+import { hasUserChanged } from './hooks';
 import type { ComponentChildren } from 'preact';
 
 /** Results-side headline figure. */
@@ -36,9 +38,24 @@ export function Panel({ title, children, actions }: { title: string; children: C
 }
 
 /** Two-column tool layout: inputs left, results right. */
-export function ToolLayout({ inputs, results, toolbar }: { inputs: ComponentChildren; results: ComponentChildren; toolbar: ComponentChildren }) {
+/** Analytics: fixed event names and the tool's own id only. Never inputs, results or report contents. */
+function toolIdOf(el: Element | null): string | null {
+  return el?.closest('[data-ga-tool]')?.getAttribute('data-ga-tool') ?? null;
+}
+export function trackTool(el: Element | null, name: string, params: Record<string, string> = {}) {
+  try {
+    const a = (window as unknown as { siteAnalytics?: { track: (n: string, p: Record<string, string>, o?: { once?: string }) => void } }).siteAnalytics;
+    const id = toolIdOf(el);
+    if (a && id) a.track(name, { tool_id: id, ...params }, name === 'calculation_complete' ? { once: id } : undefined);
+  } catch { /* analytics must never break a tool */ }
+}
+
+export function ToolLayout({ inputs, results, toolbar, valid = true }: { inputs: ComponentChildren; results: ComponentChildren; toolbar: ComponentChildren; valid?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // After each render: once the visitor has changed an input and the tool shows a valid result, count it (once per page)
+  useEffect(() => { if (valid && hasUserChanged()) trackTool(ref.current, 'calculation_complete'); });
   return (
-    <div class="tool">
+    <div class="tool" ref={ref}>
       <div class="tool-bar no-print">{toolbar}</div>
       <div class="tool-grid">
         <div class="tool-inputs" aria-label="Inputs and assumptions">{inputs}</div>
@@ -75,8 +92,8 @@ export function Toolbar({ onReset, report, filename, extra }: { onReset: () => v
       <span class="tool-actions">
         {extra}
         <button type="button" class="btn btn--ghost btn--small" onClick={onReset}>Reset</button>
-        <button type="button" class="btn btn--ghost btn--small" onClick={() => downloadCsv(`${filename}.csv`, [['Section', 'Item', 'Value'], ...report().map((r) => [r.section, r.label, r.value])])}>Export CSV</button>
-        <button type="button" class="btn btn--ghost btn--small" onClick={() => window.print()}>Print or save PDF</button>
+        <button type="button" class="btn btn--ghost btn--small" onClick={(e) => { downloadCsv(`${filename}.csv`, [['Section', 'Item', 'Value'], ...report().map((r) => [r.section, r.label, r.value])]); trackTool(e.currentTarget as Element, 'report_export', { report_type: 'csv' }); }}>Export CSV</button>
+        <button type="button" class="btn btn--ghost btn--small" onClick={(e) => { trackTool(e.currentTarget as Element, 'report_export', { report_type: 'print_pdf' }); window.print(); }}>Print or save PDF</button>
       </span>
     </>
   );

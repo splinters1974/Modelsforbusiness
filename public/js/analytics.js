@@ -1,257 +1,232 @@
-/* Google Analytics 4 for this site: measurement ID G-EQEY7TMWNW, loaded directly with gtag.js (no Tag Manager).
-   Loaded straight after the gtag.js tag in <head>, so these rules apply from the first hit.
+/* Google Analytics 4, privacy-first, shared across the How Much Actually portfolio (version 2).
+   This copy is for Models for Business (measurement ID G-EQEY7TMWNW). gtag.js loads asynchronously in <head>;
+   this file is loaded straight after it and must never break the page: every call is wrapped and
+   becomes a no-op if analytics is blocked, offline or turned off.
 
-   What is sent: page views (with traffic source, referrer and utm_ campaign tags) and these events:
-     calculator_start      first time someone changes an input in a tool on this page   {tool_id}
-     tool_use              a file is chosen or dropped into a tool                       {tool_id, action}
-     calculation_complete  a tool produces a result                                      {tool_id}
-     file_download         a report, PDF, spreadsheet or document is downloaded/printed  {tool_id, file_extension, method}
-     contact_click         an email, phone or contact/enquiry link or button is used     {link_type, link_text}
-     generate_lead         an enquiry form is sent successfully                          {form_id}
-     sign_up               a newsletter or updates sign-up is sent successfully          {form_id}
-     outbound_link         a link to another website is followed                         {link_domain, link_url, social}
-   Never sent: anything typed into a form or calculator, results, file names or contents, email addresses,
-   the # part of addresses, or any query parameter other than utm_ campaign tags.
-   Advertising storage, Google Signals and ad personalisation are always off.
-   Opt-out: "Turn off analytics" on the privacy page stores mfb-analytics-off = 1 in local storage; GA is then disabled
-   in this browser (ga-disable flag), so nothing is sent at all. */
+   EVENTS (explicit: sent from the site's own code at the moment the thing happens)
+     calculator_start      visitor first changes an input in a calculator      tool_id | calculator_id, tool_category
+     calculation_complete  calculator produced a valid result                   tool_id | calculator_id, tool_category
+     tool_open             an interactive tool is opened                        tool_id, tool_category
+     tool_action           a named action inside a tool (fixed list)            tool_id | calculator_id, action
+     analysis_start        data processing starts                               tool_id, analysis_source
+     analysis_complete     data processing finished successfully                tool_id, analysis_source
+     report_export         a report was generated for export                    tool_id | calculator_id, report_type
+     share_result          a result-sharing feature was used                    tool_id | calculator_id, method
+     generate_lead         an enquiry was accepted by the form service          form_id
+     sign_up               a subscription was accepted                          form_id
+   EVENTS (from links, by what the link is, not by guessing)
+     file_download         link to an existing file (pdf, xlsx, docx...)        file_extension, link_type
+     contact_click         email, phone or contact-page link, or [data-ga-contact]   link_type
+     outbound_link         link to another website                              link_domain, social, link_type
+     internal_link         link from one tool to another on this site           link_type, tool_id | calculator_id
+
+   Only the event names and parameters listed above can be sent. Every value must be a short fixed
+   identifier (lower case letters, numbers, _ . -); anything else is dropped before it leaves the page.
+   Never sent: inputs, results, meter data, file names, form contents, emails, phone numbers, the # part
+   of addresses, or any query parameter except recognised utm_ campaign tags with safe values.
+
+   Links to sister websites carry utm_source=<this site>, utm_medium=referral, utm_campaign=portfolio
+   and utm_content=<header|footer|body>, so each property can see which site sent the visit. No
+   cross-domain linking of visitor identities. Advertising storage, Google Signals and ad
+   personalisation are always off. Opt-out: the privacy page button stores mfb-analytics-off = 1 locally and
+   GA is then disabled in that browser, so nothing is sent and links are left untouched. */
 (function () {
-  var ID = 'G-EQEY7TMWNW';
-  var KEY = 'mfb-analytics-off';
+  if (window.siteAnalytics) return;               // never load twice
+  var SITE = {"id": "G-EQEY7TMWNW", "key": "mfb-analytics-off", "domain": "modelsforbusiness.co.uk", "contactPath": "^/contact/?$", "toolPath": "^/business-tools/[a-z0-9-]+/([a-z0-9-]+)/?$", "groups": [["^/business-tools/[a-z0-9-]+/[a-z0-9-]+", "tools"], ["^/business-tools", "tool_index"], ["^/solutions", "solutions"], ["^/guides", "guides"], ["^/(contact|thank-you)", "contact"], ["^/(bespoke-solutions|spreadsheet-transformation|commercial-model-review|pricing)", "services"], ["^/$", "home"], [".", "about"]], "sisters": ["howmuchactually.com", "hhinsights.co.uk", "uksolarcalculator.co.uk", "hospitalenergy.co.uk", "cityenergypartnerships.co.uk", "kinetic-energy.co.uk"]};
+  var ID = SITE.id, KEY = SITE.key;
   var off = false;
   try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
   if (off) window['ga-disable-' + ID] = true;
 
   window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  window.gtag = gtag;
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
 
-  // Addresses: keep utm_ campaign tags, drop every other parameter and the # part
+  // ---- Addresses: only recognised campaign tags with safe values survive ----
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id'];
+  var SAFE_UTM = /^[A-Za-z0-9 ._+|:()\/-]{1,100}$/;
+  function personal(v) { return v.indexOf('@') > -1 || /\d[\d ()+-]{7,}\d/.test(v); }
   function clean(href) {
     try {
       var u = new URL(href, location.href), keep = new URLSearchParams();
-      u.searchParams.forEach(function (v, k) { if (/^utm_/i.test(k)) keep.append(k, v); });
+      u.searchParams.forEach(function (v, k) {
+        k = k.toLowerCase();
+        if (UTM.indexOf(k) > -1 && SAFE_UTM.test(v) && !personal(v)) keep.append(k, v);
+      });
       var q = keep.toString();
       return u.origin + u.pathname + (q ? '?' + q : '');
     } catch (e) { return ''; }
   }
   var ref = '';
   try { if (document.referrer) { var r = new URL(document.referrer); ref = r.origin + r.pathname; } } catch (e) {}
+  var path = location.pathname;
+  function group() { for (var i = 0; i < (SITE.groups || []).length; i++) if (new RegExp(SITE.groups[i][0]).test(path)) return SITE.groups[i][1]; return 'other'; }
 
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: off ? 'denied' : 'granted' });
-  gtag('js', new Date());
-  gtag('config', ID, { page_location: clean(location.href), page_referrer: ref, allow_google_signals: false, allow_ad_personalization_signals: false });
+  var cfg = { page_location: clean(location.href), page_referrer: ref, content_group: group(), allow_google_signals: false, allow_ad_personalization_signals: false };
+  if (SITE.edition) cfg.site_edition = SITE.edition;
+  try {
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: off ? 'denied' : 'granted' });
+    gtag('js', new Date());
+    gtag('config', ID, cfg);
+  } catch (e) {}
 
-  function send(name, params) { if (!off) gtag('event', name, params || {}); }
-  window.gaEvent = send;
+  // ---- The one way events are sent ----
+  var EVENTS = {
+    calculator_start: ['tool_id', 'calculator_id', 'tool_category'],
+    calculation_complete: ['tool_id', 'calculator_id', 'tool_category'],
+    tool_open: ['tool_id', 'tool_category'],
+    tool_action: ['tool_id', 'calculator_id', 'action'],
+    analysis_start: ['tool_id', 'analysis_source'],
+    analysis_complete: ['tool_id', 'analysis_source'],
+    report_export: ['tool_id', 'calculator_id', 'report_type'],
+    share_result: ['tool_id', 'calculator_id', 'method'],
+    generate_lead: ['form_id'],
+    sign_up: ['form_id'],
+    file_download: ['file_extension', 'link_type'],
+    contact_click: ['link_type'],
+    outbound_link: ['link_domain', 'social', 'link_type'],
+    internal_link: ['link_type', 'tool_id', 'calculator_id']
+  };
+  var FIXED = /^[a-z0-9_.-]{1,60}$/;
+  var HOST = /^[a-z0-9.-]{1,100}$/;
+  var once = {};
+  function loaded() { return !!(window.google_tag_manager || window.google_tag_data); }
 
-  var page = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/';
-  function toolId(el) {
-    var t = el && el.closest && el.closest('[data-ga-tool],[data-tool],form[id],[id$="calculator"],[id$="Calculator"]');
-    var id = t && (t.getAttribute('data-ga-tool') || t.getAttribute('data-tool') || t.id);
-    return (id || page).slice(0, 80);
+  /* track(name, params, opts)
+       opts.once  key: send at most once per page view for this key
+       opts.then  function to run after the hit is handed over (or straight away when analytics is
+                  off or blocked), used before navigating away so the hit isn't lost */
+  function track(name, params, opts) {
+    opts = opts || {};
+    var done = false;
+    function go() { if (done) return; done = true; if (typeof opts.then === 'function') { try { opts.then(); } catch (e) { setTimeout(function () { throw e; }); } } }
+    try {
+      var allowed = EVENTS[name];
+      if (!allowed || off) return go();
+      if (opts.once) { var k = name + '|' + opts.once; if (once[k]) return go(); once[k] = 1; }
+      var p = {};
+      for (var key in (params || {})) {
+        if (allowed.indexOf(key) < 0) continue;
+        var v = String(params[key]).toLowerCase();
+        if (key === 'link_domain' ? HOST.test(v) : FIXED.test(v)) p[key] = v;
+      }
+      if (typeof opts.then === 'function') {
+        if (!loaded()) { gtag('event', name, p); return go(); }
+        p.transport_type = 'beacon';
+        p.event_callback = go;
+        p.event_timeout = 800;
+        setTimeout(go, 900);
+      }
+      gtag('event', name, p);
+      if (typeof opts.then !== 'function') go();
+    } catch (e) { go(); }
   }
-  function txt(el) { return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  window.siteAnalytics = { track: track, enabled: function () { return !off; } };
 
-  // ---- Forms: enquiry and sign-up forms are never treated as tools, and their contents are never read ----
-  function isLeadForm(f) {
-    if (!f || f.tagName !== 'FORM') return false;
-    var a = (f.getAttribute('action') || '').toLowerCase();
-    return /formspree|netlify|thank|thanks/.test(a) || f.hasAttribute('data-netlify') || f.hasAttribute('data-formspree') ||
-      /enquir|contact|signup|sign-up|updates|newsletter/i.test((f.id || '') + ' ' + (f.getAttribute('name') || '') + ' ' + (f.className || '')) ||
-      !!(f.querySelector('input[type=email]') && f.querySelector('textarea'));
+  // ---- Calculators declared in the page: <div data-ga-tool="id" data-ga-category="..."> ----
+  // calculator_start is sent on the first real change inside a declared calculator. Completion is
+  // always sent by the calculator's own code (it alone knows when a result is valid).
+  function onFirstInput(e) {
+    try {
+      if (!e.isTrusted) return;
+      var el = e.target; if (!el || !el.closest || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) || el.type === 'file') return;
+      var t = el.closest('[data-ga-tool]'); if (!t || t.getAttribute('data-ga-start') === 'off') return;
+      var id = t.getAttribute('data-ga-tool'), cat = t.getAttribute('data-ga-category');
+      track('calculator_start', cat ? { tool_id: id, tool_category: cat } : { tool_id: id }, { once: id });
+    } catch (err) {}
   }
-  function formKind(f) { return /signup|sign-up|updates|newsletter/i.test((f.id || '') + ' ' + (f.getAttribute('name') || '') + ' ' + (f.className || '')) ? 'sign_up' : 'generate_lead'; }
-  function formName(f) { return (f.getAttribute('name') || f.id || 'enquiry').slice(0, 40); }
+  document.addEventListener('input', onFirstInput, true);
+  document.addEventListener('change', onFirstInput, true);
 
-  // Netlify forms (and any form that posts to a thank-you page): count it when the thank-you page loads,
-  // which only happens when the submission was accepted.
+  // ---- Forms that confirm success by loading a thank-you page (Netlify forms) ----
+  // <form data-ga-form="enquiry" data-ga-event="generate_lead" data-ga-success="page">
   var PENDING = 'ga-pending-form';
   document.addEventListener('submit', function (e) {
-    var f = e.target;
-    if (!e.isTrusted || !isLeadForm(f)) return;
-    var a = f.getAttribute('action') || '';
-    if (f.hasAttribute('data-netlify') || (/thank/i.test(a) && !/formspree/.test(a)) || (a && a.charAt(0) === '/' && !/formspree/.test(a))) {
-      try { sessionStorage.setItem(PENDING, JSON.stringify({ kind: formKind(f), id: formName(f), to: a })); } catch (err) {}
-    } else if (/formspree\.io/.test(a) && !f.hasAttribute('data-formspree') && !f.hasAttribute('data-ga-ajax')) {
-      // A plain post to Formspree leaves the site, so success can't be seen here; record the attempt.
-      send('form_submit', { form_id: formName(f) });
-    }
+    try {
+      var f = e.target;
+      if (!e.isTrusted || !f.getAttribute || f.getAttribute('data-ga-success') !== 'page') return;
+      var to = new URL(f.getAttribute('action') || location.href, location.href).pathname;
+      sessionStorage.setItem(PENDING, JSON.stringify({ ev: f.getAttribute('data-ga-event') || 'generate_lead', id: f.getAttribute('data-ga-form') || 'enquiry', to: to.replace(/(index)?\.html$/, '').replace(/\/$/, ''), at: Date.now() }));
+    } catch (err) {}
   }, true);
   try {
     var pend = JSON.parse(sessionStorage.getItem(PENDING) || 'null');
     if (pend) {
       sessionStorage.removeItem(PENDING);
-      var landed = location.pathname.replace(/\/$/, '');
-      var target = String(pend.to || '').replace(/^\.?\//, '/').replace(/\/$/, '');
-      if (!target || landed.indexOf(target.replace(/\.html$/, '')) > -1 || /thank/i.test(landed)) send(pend.kind, { form_id: pend.id });
+      var here = path.replace(/(index)?\.html$/, '').replace(/\/$/, '');
+      if (Date.now() - pend.at < 60000 && here === pend.to) track(pend.ev, { form_id: pend.id });
     }
   } catch (e) {}
 
-  // Forms sent in the background (Formspree with fetch, EmailJS report emails): count only a successful reply
-  if (window.fetch) {
-    var _fetch = window.fetch;
-    window.fetch = function (input, init) {
-      var url = typeof input === 'string' ? input : (input && input.url) || '';
-      var p = _fetch.apply(this, arguments);
-      if (/formspree\.io|api\.emailjs\.com/.test(url)) {
-        var f = document.activeElement && document.activeElement.closest ? document.activeElement.closest('form') : null;
-        p.then(function (res) {
-          if (res && res.ok) {
-            if (/emailjs/.test(url)) send('generate_lead', { form_id: 'report_email' });
-            else send(f ? formKind(f) : 'generate_lead', { form_id: f ? formName(f) : 'enquiry' });
-          }
-        }).catch(function () {});
-      }
-      return p;
-    };
-  }
-
-  // Older EmailJS and Formspree libraries use XMLHttpRequest rather than fetch
-  if (window.XMLHttpRequest) {
-    var _open = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function (m, url) {
-      try {
-        if (/formspree\.io|api\.emailjs\.com/.test(String(url))) {
-          var isEmail = /emailjs/.test(String(url));
-          this.addEventListener('load', function () { if (this.status >= 200 && this.status < 300) send('generate_lead', { form_id: isEmail ? 'report_email' : 'enquiry' }); });
-        }
-      } catch (e) {}
-      return _open.apply(this, arguments);
-    };
-  }
-
-  // ---- Tools and calculators ----
-  var started = {}, completed = {}, timers = {}, uploads = {};
-  function complete(id) { if (completed[id]) return; completed[id] = 1; send('calculation_complete', { tool_id: id }); }
-  window.gaComplete = function (id) { complete(id || page); };
-  var CALC_BUTTON = /calculat|see (my |the )?results|show (my |the )?results|get (my |the |an )?(results|estimate|quote)|analys|work (it )?out|run (the )?(model|analysis)/i;
-  var hasButton = {};
-
-  function onInput(e) {
-    if (!e.isTrusted) return;
-    var el = e.target;
-    if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
-    if (el.type === 'search' || el.closest('[role=search],[data-search]')) return;
-    var f = el.closest('form');
-    if (isLeadForm(f)) return;
-    var id = toolId(el);
-    if (el.type === 'file') {
-      if (e.type === 'change' && el.files && el.files.length) { uploads[id] = 1; send('tool_use', { tool_id: id, action: 'file_upload' }); watchResults(id); }
-      return;
-    }
-    if (!started[id]) { started[id] = 1; send('calculator_start', { tool_id: id }); }
-    // Only a visible Calculate button counts: some tools show one on phones and update as you type on desktop
-    var root = el.closest('[data-ga-tool],[data-tool],form,main') || document.body;
-    hasButton[id] = Array.prototype.some.call(root.querySelectorAll('button,input[type=submit],input[type=button]'), function (bt) { return bt.offsetParent !== null && CALC_BUTTON.test(txt(bt) || bt.value || ''); });
-    // Tools that update as you type: a result is "complete" two seconds after the last change
-    if (!hasButton[id]) { clearTimeout(timers[id]); timers[id] = setTimeout(function () { complete(id); }, 2000); }
-  }
-  document.addEventListener('input', onInput, true);
-  document.addEventListener('change', onInput, true);
-
-  // Tools with a "Calculate" / "See my results" / "Analyse" button
-  document.addEventListener('click', function (e) {
-    if (!e.isTrusted) return;
-    var b = e.target.closest && e.target.closest('button,input[type=submit],input[type=button]');
-    if (!b || isLeadForm(b.closest('form')) || !CALC_BUTTON.test(txt(b) || b.value || '')) return;
-    var id = toolId(b);
-    if (!started[id]) { started[id] = 1; send('calculator_start', { tool_id: id }); }
-    setTimeout(function () {
-      var err = document.querySelector('[role=alert]:not(:empty),.error:not(:empty),.field-error:not(:empty)');
-      if (!err || !err.offsetParent) complete(id);
-    }, 800);
-  }, true);
-
-  // Dropped files (the half-hourly analysers): only the fact of an upload is sent, never the file
-  document.addEventListener('drop', function (e) {
-    if (!e.isTrusted || !e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
-    var id = toolId(e.target); uploads[id] = 1; send('tool_use', { tool_id: id, action: 'file_upload' }); watchResults(id);
-  }, true);
-
-  // After an upload, the analysis is complete when new result sections (headings or charts) appear and settle
-  function watchResults(id) {
-    if (!window.MutationObserver || completed[id]) return;
-    var before = document.querySelectorAll('main h2, main h3, main canvas, main svg').length, t;
-    var mo = new MutationObserver(function () {
-      clearTimeout(t);
-      t = setTimeout(function () {
-        var now = document.querySelectorAll('main h2, main h3, main canvas, main svg').length;
-        if (now > before + 1) { mo.disconnect(); complete(id); }
-      }, 1200);
-    });
-    mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 120000);
-  }
-
-  // ---- Downloads: links to files, generated reports (PDF, CSV, Excel) and Print / Save as PDF ----
-  var FILE = /\.(pdf|csv|xlsx?|docx?|pptx?|zip|txt|json|ics)$/i;
-  function extOf(a) {
-    var d = a.getAttribute('download') || '', h = a.getAttribute('href') || '';
-    var m = (d.match(FILE) || (h.indexOf('blob:') === 0 || h.indexOf('data:') === 0 ? null : h.split(/[?#]/)[0].match(FILE)));
-    if (m) return m[1].toLowerCase();
-    var dm = h.match(/^data:([a-z]+\/[a-z0-9.+-]+)/i);
-    if (dm) return /pdf/.test(dm[1]) ? 'pdf' : /csv/.test(dm[1]) ? 'csv' : /sheet|excel/.test(dm[1]) ? 'xlsx' : 'file';
-    return a.hasAttribute('download') ? 'file' : '';
-  }
-  var lastDl = 0;
-  function download(a, how) {
-    var ext = extOf(a); if (!ext) return false;
-    var now = Date.now(); if (now - lastDl < 700) return true; lastDl = now;
-    send('file_download', { tool_id: toolId(a), file_extension: ext, method: how });
-    return true;
-  }
-  // Reports made in the browser click a temporary link that may never be on the page
-  var _click = HTMLAnchorElement.prototype.click;
-  HTMLAnchorElement.prototype.click = function () { try { if (this.hasAttribute('download')) download(this, 'generated'); } catch (e) {} return _click.apply(this, arguments); };
-  var _dispatch = EventTarget.prototype.dispatchEvent;
-  EventTarget.prototype.dispatchEvent = function (ev) {
-    try { if (this instanceof HTMLAnchorElement && ev && ev.type === 'click' && this.hasAttribute('download') && !document.contains(this)) download(this, 'generated'); } catch (e) {}
-    return _dispatch.apply(this, arguments);
-  };
-  if (window.print) {
-    var _print = window.print;
-    window.print = function () { var n = Date.now(); if (n - lastDl > 700) { lastDl = n; send('file_download', { tool_id: page, file_extension: 'pdf', method: 'print' }); } return _print.apply(this, arguments); };
-  }
-
-  // ---- Link clicks: downloads, contact, outbound ----
+  // ---- Links ----
   var SOCIAL = /(^|\.)(facebook|fb|instagram|x|twitter|t|linkedin|lnkd|tiktok|youtube|youtu|reddit|whatsapp|wa|threads|bsky|pinterest)\.(com|be|me|net|app|co)$/;
-  var CONTACT_TEXT = /contact|enquir|get in touch|talk to us|request a call|book a call|speak to|email us|call us/i;
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('a[href],button');
-    if (!el) return;
-    if (el.tagName === 'BUTTON') {
-      if (e.isTrusted && !el.closest('form') && CONTACT_TEXT.test(txt(el))) send('contact_click', { link_type: 'button', link_text: txt(el) });
-      return;
-    }
-    var href = el.getAttribute('href') || '';
-    if (/^mailto:/i.test(href)) { send('contact_click', { link_type: 'email', link_text: 'email' }); return; }
-    if (/^tel:/i.test(href)) { send('contact_click', { link_type: 'phone', link_text: 'phone' }); return; }
-    if (download(el, 'link')) return;
-    var u; try { u = new URL(el.href, location.href); } catch (err) { return; }
-    if (!/^https?:$/.test(u.protocol)) return;
-    if (u.hostname === location.hostname) {
-      if (/contact|enquir/i.test(u.pathname) || CONTACT_TEXT.test(txt(el))) send('contact_click', { link_type: 'contact_page', link_text: txt(el) });
-      return;
-    }
-    send('outbound_link', { link_domain: u.hostname, link_url: u.origin + u.pathname, social: SOCIAL.test(u.hostname) ? 'yes' : 'no' });
+  var FILE = /\.(pdf|csv|xlsx?|docx?|pptx?|zip|ics)$/i;
+  var SISTERS = SITE.sisters || [];
+  function sister(host) { host = host.replace(/^www\./, ''); for (var i = 0; i < SISTERS.length; i++) if (host === SISTERS[i]) return true; return false; }
+  function placement(a) { return a.closest('header,nav') ? 'header' : a.closest('footer') ? 'footer' : 'body'; }
+  function tag(a, u) {
+    // Campaign tags on links between the sites, added at the moment of the click
+    if (off || u.searchParams.has('utm_source')) return;
+    u.searchParams.set('utm_source', SITE.domain);
+    u.searchParams.set('utm_medium', 'referral');
+    u.searchParams.set('utm_campaign', 'portfolio');
+    u.searchParams.set('utm_content', placement(a));
+    a.href = u.toString();
+  }
+  function toolOf(p) { var m = SITE.toolPath ? p.match(new RegExp(SITE.toolPath)) : null; return m ? m[1] : null; }
+  function onLink(e) {
+    try {
+      var a = e.target.closest && e.target.closest('a[href],[data-ga-contact]');
+      if (!a) return;
+      if (a.hasAttribute('data-ga-contact')) { track('contact_click', { link_type: a.getAttribute('data-ga-contact') || 'button' }); return; }
+      var href = a.getAttribute('href') || '';
+      if (/^mailto:/i.test(href)) { track('contact_click', { link_type: 'email' }); return; }
+      if (/^tel:/i.test(href)) { track('contact_click', { link_type: 'phone' }); return; }
+      var u = new URL(a.href, location.href);
+      if (!/^https?:$/.test(u.protocol)) return;
+      var m = u.pathname.match(FILE);
+      if (m && !a.hasAttribute('data-ga-skip')) { track('file_download', { file_extension: m[1].toLowerCase(), link_type: u.hostname === location.hostname ? 'resource' : 'external' }); return; }
+      if (u.hostname === location.hostname) {
+        if (SITE.contactPath && new RegExp(SITE.contactPath).test(u.pathname)) { track('contact_click', { link_type: 'contact_page' }); return; }
+        var from = toolOf(path), to = toolOf(u.pathname);
+        if (to && (from ? from !== to : a.hasAttribute('data-ga-link'))) {
+          var lt = a.getAttribute('data-ga-link') || (a.closest('[data-ga-related]') ? 'related' : 'tool_to_tool');
+          track('internal_link', SITE.calculatorIds ? { link_type: lt, calculator_id: to } : { link_type: lt, tool_id: to });
+        }
+        return;
+      }
+      if (sister(u.hostname)) { tag(a, u); track('outbound_link', { link_domain: u.hostname.replace(/^www\./, ''), social: 'no', link_type: 'sister_site' }); return; }
+      var soc = SOCIAL.test(u.hostname);
+      track('outbound_link', { link_domain: u.hostname.replace(/^www\./, ''), social: soc ? 'yes' : 'no', link_type: soc ? 'social' : (a.getAttribute('data-ga-link') || 'external') });
+    } catch (err) {}
+  }
+  document.addEventListener('click', onLink, true);
+  // Middle-click and "open in new tab" don't fire click; tag sister links before they open
+  document.addEventListener('mousedown', function (e) {
+    try {
+      if (e.button !== 1) return;
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var u = new URL(a.href, location.href); if (sister(u.hostname)) tag(a, u);
+    } catch (err) {}
   }, true);
 
   // ---- Privacy page switch ----
   function wire() {
-    var btn = document.querySelector('[data-analytics-toggle]'), state = document.querySelector('[data-analytics-state]');
-    if (!btn) return;
-    function show() {
-      var isOff = false; try { isOff = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      btn.textContent = isOff ? 'Turn analytics back on' : 'Turn off analytics';
-      if (state) state.textContent = isOff ? 'Analytics is off on this device.' : 'Analytics is on on this device.';
-    }
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      try { if (localStorage.getItem(KEY) === '1') localStorage.removeItem(KEY); else localStorage.setItem(KEY, '1'); } catch (e) {}
+    try {
+      var btn = document.querySelector('[data-analytics-toggle]'), state = document.querySelector('[data-analytics-state]');
+      if (!btn) return;
+      var show = function () {
+        var isOff = false; try { isOff = localStorage.getItem(KEY) === '1'; } catch (e) {}
+        btn.textContent = isOff ? 'Turn analytics back on' : 'Turn off analytics';
+        if (state) state.textContent = isOff ? 'Analytics is off on this device.' : 'Analytics is on on this device.';
+      };
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        try { if (localStorage.getItem(KEY) === '1') localStorage.removeItem(KEY); else localStorage.setItem(KEY, '1'); } catch (e) {}
+        show();
+      });
       show();
-    });
-    show();
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
