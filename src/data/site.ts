@@ -45,6 +45,7 @@ export const footerNav = {
     { label: 'Privacy Policy', href: '/privacy-policy/' },
     { label: 'Terms of Use', href: '/terms-of-use/' },
     { label: 'Cookie Policy', href: '/cookie-policy/' },
+    { label: 'Analytics settings', href: '/cookie-policy/#analytics' },
     { label: 'Accessibility', href: '/accessibility/' },
     { label: 'Calculator Disclaimer', href: '/calculator-disclaimer/' },
   ],

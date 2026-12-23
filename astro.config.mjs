@@ -21,13 +21,15 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
         "font-src 'self' data:",
-        "connect-src 'self'",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
       ],
+      // Google Analytics 4 (gtag.js) is the only outside script
+      scriptDirective: { resources: ["'self'", 'https://www.googletagmanager.com'] },
     },
   },
 });

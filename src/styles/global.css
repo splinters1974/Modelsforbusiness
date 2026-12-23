@@ -322,3 +322,6 @@ td.strong { font-weight: 600; }
 .photo { border-radius: var(--radius-lg); overflow: hidden; margin: 0; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo figcaption { font-size: 0.78rem; color: var(--ink-3); padding-top: var(--s2); }
+
+/* Analytics wrapper round each tool: adds no box of its own */
+.ga-tool { display: contents; }

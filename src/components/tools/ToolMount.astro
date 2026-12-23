@@ -17,6 +17,7 @@ import QuoteGuard from './QuoteGuard';
 interface Props { slug: string }
 const { slug } = Astro.props;
 ---
+<div data-ga-tool={slug} class="ga-tool">
 {slug === 'sales-commission-calculator' && <Commission client:load />}
 {slug === 'sales-pipeline-forecast' && <Pipeline client:load />}
 {slug === 'gross-profit-margin-calculator' && <GrossMargin client:load />}
@@ -29,3 +30,4 @@ const { slug } = Astro.props;
 {slug === 'business-budget-planner' && <Budget client:load />}
 {slug === 'commission-incentive-designer' && <CommissionDesigner client:load />}
 {slug === 'quote-margin-guard' && <QuoteGuard client:load />}
+</div>
