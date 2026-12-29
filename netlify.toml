@@ -57,3 +57,11 @@
   to = "/404.html"
   status = 410
   force = true
+
+# IndexNow: after each successful production deploy, tells Bing and other participating search engines about new,
+# changed and removed pages. Previews never send anything. The key file is 6dab469ae3172e848c4846643da28677.txt; don't delete it.
+[[plugins]]
+  package = "./netlify-plugins/indexnow"
+  [plugins.inputs]
+    host = "modelsforbusiness.co.uk"
+    key = "6dab469ae3172e848c4846643da28677"
