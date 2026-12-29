@@ -7,7 +7,7 @@
 //   scripts, menus and footers don't count, so a redesign or a rebuild doesn't re-send every page.
 // - What was last accepted is kept in Netlify's build cache. A copy, /indexnow-state.json, goes out with the site,
 //   so clearing the build cache doesn't re-send everything. If a submission fails, those pages go next time.
-// - Previews never send. Their copy of /indexnow-state.json shows the last accepted submission, for checking.
+// - Previews never send. Their copy of /indexnow-state.json shows the last accepted submission, and any failure since.
 // - Nothing in here can fail or delay a deploy going live.
 const fs = require('fs');
 const path = require('path');
@@ -165,7 +165,7 @@ module.exports = {
       const { source, ...state } = before;
       fs.writeFileSync(path.join(pub, STATE_FILE), JSON.stringify(state));
       if (process.env.CONTEXT !== 'production') {
-        return report(utils, `preview only, nothing sent. ${Object.keys(pages).length} public pages found, ${skipped.length} skipped`, [`Last accepted submission (${source}): ${JSON.stringify(state.lastSubmission)}`, ...skipped].join('\n'));
+        return report(utils, `preview only, nothing sent. ${Object.keys(pages).length} public pages found, ${skipped.length} skipped`, [`Last accepted submission (${source}): ${JSON.stringify(state.lastSubmission)}`, ...(state.lastFailure ? [`Last attempt failed: ${JSON.stringify(state.lastFailure)}`] : []), ...skipped].join('\n'));
       }
       run = { host, key, origin, pages, skipped, before };
     } catch (e) { report(utils, `could not prepare (the deploy is unaffected): ${e.message}`); }
@@ -187,7 +187,12 @@ module.exports = {
         await save({ pages: before.pages, lastSubmission: before.lastSubmission });
         return report(utils, `no public pages changed, nothing sent (${Object.keys(pages).length} checked)`, notes.join('\n'));
       }
-      if (!(await keyIsLive(origin, key))) return report(utils, 'nothing sent: the key file is not live yet. Will retry on the next deploy');
+      // Failures are kept too, so a refusal can't go unnoticed: they show in the next deploy's /indexnow-state.json.
+      const fail = async (reason, text) => {
+        await save({ pages: before.pages, lastSubmission: before.lastSubmission, lastFailure: { at: new Date().toISOString(), reason } });
+        return report(utils, `${reason}. Will retry on the next deploy`, text);
+      };
+      if (!(await keyIsLive(origin, key))) return fail('nothing sent: the key file is not live');
       const live = await checkLive(changes);
       const after = { ...before.pages };
       live.forget.forEach((u) => delete after[u]);
@@ -195,7 +200,7 @@ module.exports = {
       let lastSubmission = before.lastSubmission; let summary = 'nothing sent: no changed page passed the live check';
       if (urls.length) {
         const result = await submit(host, key, urls);
-        if (!result.ok) return report(utils, `submission failed, will retry on the next deploy: ${result.status}`, urls.join('\n'));
+        if (!result.ok) return fail(`submission failed: ${result.status}`, urls.join('\n'));
         urls.forEach((u) => { if (u in pages) after[u] = pages[u]; else delete after[u]; });
         lastSubmission = { at: new Date().toISOString(), status: result.status, urls: urls.length };
         const n = (list) => list.filter((u) => urls.includes(u)).length;

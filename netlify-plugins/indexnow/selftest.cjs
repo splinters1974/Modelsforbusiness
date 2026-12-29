@@ -56,7 +56,8 @@ test('noindex pages and pages with another canonical are never announced; turnin
   s.pages['/a'] = page('/a', 'alpha', '<meta name="robots" content="noindex">'); assert.deepEqual(await s.deploy(), ['/a']);
 });
 test('a failed submission is retried on the next deploy', async () => {
-  const s = site(); await s.deploy(); s.pages['/a'] = page('/a', 'v2'); s.status = 403; await s.deploy(); assert.match(s.last, /failed/);
+  const s = site(); await s.deploy(); s.pages['/a'] = page('/a', 'v2'); s.status = 403; await s.deploy(); assert.match(s.last, /failed/); await s.deploy('deploy-preview');
+  assert.match(fs.readFileSync(path.join(s.dir, 'pub', 'indexnow-state.json'), 'utf8'), /lastFailure.*HTTP 403/);
   s.status = 202; assert.deepEqual(await s.deploy(), ['/a']); assert.deepEqual(await s.deploy(), []);
 });
 test('clearing the build cache does not re-send pages', async () => {
