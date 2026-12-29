@@ -1,0 +1,8 @@
+name: netlify-plugin-indexnow-changes
+inputs:
+  - name: host
+    description: The site's live domain, exactly as used in canonical tags and the sitemap
+    required: true
+  - name: key
+    description: This site's own IndexNow key. The file <key>.txt must sit at the site root
+    required: true
